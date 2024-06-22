@@ -173,35 +173,32 @@ export default function Home() {
           </Col>
         </Row>
         <Header headerTitle="گالری تصاویر قالی شویی" />
-        <div className={styles.galleryContainer}>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-          <div className={styles.imageGallery}>
-            <Image src={gallery} alt={"قالی شویی روژین"} />
-          </div>
-        </div>
+        <Container>
+          <Row>
+            <Col xs={6} md={3}>
+              <div className={styles.imageGallery}>
+                <Image src={gallery} alt={"قالی شویی روژین"} />
+              </div>
+            </Col>
+
+            <Col xs={6} md={3}>
+              <div className={styles.imageGallery}>
+                <Image src={gallery} alt={"قالی شویی روژین"} />
+              </div>
+            </Col>
+
+            <Col xs={6} md={3}>
+              <div className={styles.imageGallery}>
+                <Image src={gallery} alt={"قالی شویی روژین"} />
+              </div>
+            </Col>
+            <Col xs={6} md={3}>
+              <div className={styles.imageGallery}>
+                <Image src={gallery} alt={"قالی شویی روژین"} />
+              </div>
+            </Col>
+          </Row>
+        </Container>
       </Container>
     </main>
   );
