@@ -1,6 +1,12 @@
 import styles from "./navbar.module.scss";
 import Image from "next/image";
 import supportImage from "../../assets/images/support.svg";
+import {
+  faArrowLeftLong,
+  faSearchPlus,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 export default function Navbar() {
   return (
     <div className={styles.navbarWrapper}>
@@ -12,9 +18,9 @@ export default function Navbar() {
         <li>درباره ما</li>
         <li>
           <div className={styles.navSupportIcon}>
-            <div>
+            <div className={styles.iconSupportImage}>
               <Image
-                width={40}
+                height={35}
                 src={supportImage}
                 alt={"تماس با قالی شویی روژین"}
               />
@@ -27,7 +33,13 @@ export default function Navbar() {
             </div>
           </div>
         </li>
-        <li className={styles.orderCarpet}></li>
+        <li className={styles.orderCarpet}>
+          سفارش قالی شویی
+          <FontAwesomeIcon icon={faArrowLeftLong} />
+        </li>
+        <li className={styles.searchMenuIcon}>
+          <FontAwesomeIcon icon={faSearchPlus} />
+        </li>
       </ul>
     </div>
   );

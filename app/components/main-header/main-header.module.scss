@@ -1,0 +1,19 @@
+@import "../../assets/styles/variables";
+
+.mainHeader {
+  height: 100vh;
+  background-color: $headerPurple;
+  position: relative;
+  .headerBuildingItem {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 50vh;
+    opacity: 0.1;
+    width: 100vw;
+    overflow: hidden;
+    background-image: url("/images/header-pattern.png");
+    background-size: 100vh;
+    background-position: center;
+  }
+}
