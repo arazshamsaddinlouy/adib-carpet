@@ -16,6 +16,28 @@
     line-height: 35px;
   }
 }
+.galleryContainer {
+  display: flex;
+  flex-wrap: wrap;
+  .imageGallery {
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+    border: 1px solid $menuPurple;
+    flex-basis: 12.5%;
+    height: 0;
+    padding-bottom: 12.5%;
+
+    img {
+      position: absolute;
+      height: 100% !important;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 100% !important;
+    }
+  }
+}
 .ghalishooyiWrapper {
   img {
     max-width: 100%;

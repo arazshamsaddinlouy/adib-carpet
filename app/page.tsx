@@ -14,6 +14,8 @@ import carpet from "./assets/images/carpet.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBell } from "@fortawesome/free-solid-svg-icons";
 import ghaliShooyi from "./assets/images/ghalishooi.jpeg";
+import gallery from "./assets/images/gallery.jpg";
+
 export default function Home() {
   return (
     <main className={styles.main}>
@@ -170,6 +172,36 @@ export default function Home() {
             </table>
           </Col>
         </Row>
+        <Header headerTitle="گالری تصاویر قالی شویی" />
+        <div className={styles.galleryContainer}>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+          <div className={styles.imageGallery}>
+            <Image src={gallery} alt={"قالی شویی روژین"} />
+          </div>
+        </div>
       </Container>
     </main>
   );
