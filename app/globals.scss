@@ -5,6 +5,15 @@
   src: url("/fonts/IRANSansWeb.woff");
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 * {
   font-family: "iransans";
+}
+
+body {
+  background-color: #240175;
 }
