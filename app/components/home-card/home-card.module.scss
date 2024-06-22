@@ -1,0 +1,24 @@
+@import "../../assets/styles/variables";
+.cardWrapper {
+  background-color: $headerPurple;
+  border: 1px solid $menuPurple;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+
+  .title {
+    color: #fff;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    font-size: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    text-align: center;
+    color: #ccc;
+  }
+}
