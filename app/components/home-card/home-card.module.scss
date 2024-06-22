@@ -2,9 +2,9 @@
 .cardWrapper {
   background-color: $headerPurple;
   border: 1px solid $menuPurple;
-  padding: 10px;
+  padding: 20px 15px;
   border-radius: 8px;
-  margin-top: 15px;
+  margin-top: 30px;
   margin-bottom: 15px;
 
   .title {
@@ -13,7 +13,13 @@
     padding-bottom: 10px;
     font-size: 15px;
     text-align: center;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid $menuPurple;
+  }
+
+  .icon {
+    text-align: center;
+    margin: 10px auto 20px auto;
+    margin-top: -10px;
   }
 
   .subtitle {

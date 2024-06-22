@@ -5,6 +5,11 @@ import Navbar from "./components/navbar";
 import styles from "./page.module.scss";
 import Header from "./components/header/header";
 import HomeCard from "./components/home-card";
+import rishe from "./assets/images/rishe.png";
+import farsh from "./assets/images/farsh.png";
+import rofoo from "./assets/images/rofoo.png";
+import mobl from "./assets/images/mobl.png";
+
 export default function Home() {
   return (
     <main className={styles.main}>
@@ -24,24 +29,28 @@ export default function Home() {
         <Row>
           <Col xs={6} md={3}>
             <HomeCard
+              icon={rishe}
               title={"خدمات ریشه"}
               subtitle={"ریشه بافی، شیرازه بافی، چرم دوزی و کاور ریشه"}
             />
           </Col>
           <Col xs={6} md={3}>
             <HomeCard
+              icon={mobl}
               title={"خشکشویی مبلمان"}
               subtitle={"خشکشویی مبلمان،خوشخواب، صندلی، فرش وموکت"}
             />
           </Col>
           <Col xs={6} md={3}>
             <HomeCard
+              icon={farsh}
               title={"شستشوی فرش"}
               subtitle={"شستشوی انواع فرش ماشینی و دستبافت، موکت"}
             />
           </Col>
           <Col xs={6} md={3}>
             <HomeCard
+              icon={rofoo}
               title={"ترمیم و رفوگری"}
               subtitle={"ترمیم و رفوگری فرش دستبافت وماشینی، رنگرزی"}
             />
