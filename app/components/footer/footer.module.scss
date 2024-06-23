@@ -1,0 +1,49 @@
+@import "../../assets/styles/variables";
+
+.footer {
+  height: 300px;
+  overflow: hidden;
+  .footerWrapper {
+    width: 400vw;
+    border-radius: 200vw;
+    background-color: $headerPurple;
+    border-top: 1px solid $menuPurple;
+    min-height: 400vw;
+    margin-left: -147vw;
+    direction: rtl;
+    .footerContainer {
+      padding-top: 80px;
+
+      .footerTitle {
+        color: #fff;
+        margin-bottom: 15px;
+        > span {
+          height: 1px;
+          width: 30px;
+          display: inline-block;
+          position: relative;
+          top: -3px;
+          margin-right: 8px;
+          background-color: #fff;
+        }
+      }
+
+      .footerList {
+        list-style: none;
+        color: #fff;
+        padding-right: 0;
+
+        li {
+          color: #ccc;
+          font-size: 12px;
+          padding: 7px 0;
+
+          .footerContent {
+            display: inline-block;
+            margin-right: 5px;
+          }
+        }
+      }
+    }
+  }
+}
