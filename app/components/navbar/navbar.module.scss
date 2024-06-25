@@ -19,11 +19,15 @@
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
 
     li {
-      color: #fff;
       font-size: 14px;
       padding: 10px;
       transition: all 0.2s linear;
       border-radius: 4px;
+      color: #fff;
+      a {
+        text-decoration: none;
+        color: #fff;
+      }
 
       &:hover {
         background-color: $headerPurple;

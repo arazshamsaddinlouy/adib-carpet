@@ -6,13 +6,16 @@ import {
   faSearchPlus,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 
 export default function Navbar() {
   return (
     <div className={styles.navbarWrapper}>
       <ul className={styles.menuList}>
         <li>صفحه اصلی</li>
-        <li>خدمات</li>
+        <li>
+          <Link href={"/services"}>خدمات</Link>
+        </li>
         <li>مقالات</li>
         <li>شماره تلفن شعب</li>
         <li>درباره ما</li>
