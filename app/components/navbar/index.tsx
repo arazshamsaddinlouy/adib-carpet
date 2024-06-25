@@ -12,11 +12,15 @@ export default function Navbar() {
   return (
     <div className={styles.navbarWrapper}>
       <ul className={styles.menuList}>
-        <li>صفحه اصلی</li>
+        <li>
+          <Link href={"/"}>صفحه اصلی</Link>
+        </li>
         <li>
           <Link href={"/services"}>خدمات</Link>
         </li>
-        <li>مقالات</li>
+        <li>
+          <Link href={"/articles"}>مقالات</Link>
+        </li>
         <li>شماره تلفن شعب</li>
         <li>درباره ما</li>
         <li>
