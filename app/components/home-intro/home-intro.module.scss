@@ -1,0 +1,70 @@
+@import "../../assets/styles/variables";
+.headerContainer {
+  position: relative;
+
+  .leftBell {
+    position: absolute;
+    left: 40px;
+    top: 30px;
+    opacity: 0.2;
+    transform: rotate(-45deg);
+
+    svg {
+      height: 70px !important;
+    }
+  }
+  .rightBell {
+    position: absolute;
+    right: 40px;
+    top: 30px;
+    opacity: 0.2;
+    transform: rotate(45deg);
+
+    svg {
+      height: 70px !important;
+    }
+  }
+  .circleMiddleOne {
+    position: absolute;
+    left: 30px;
+    top: 50px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background-color: $menuPurple;
+    filter: blur(12px);
+    opacity: 0.8;
+  }
+
+  .circleMiddleTwo {
+    position: absolute;
+    right: -200px;
+    top: 120px;
+    width: 200px;
+    height: 200px;
+    border-radius: 100px;
+    background-color: $yellowCircleHeader;
+    filter: blur(4px);
+    opacity: 0.3;
+  }
+}
+.contentForIntro {
+  color: #ccc;
+  text-align: center;
+  font-size: 13px;
+  line-height: 22px;
+  max-width: 50%;
+  margin: 0 auto;
+
+  &FullRight {
+    width: 100%;
+    direction: rtl !important;
+    text-align: right !important;
+    color: #fff;
+    font-size: 14px;
+    line-height: 35px;
+  }
+}
+.rowForCards {
+  margin-top: 25px;
+}

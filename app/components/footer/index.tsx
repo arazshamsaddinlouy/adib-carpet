@@ -7,6 +7,7 @@ import {
   faLocation,
   faClock,
   faSms,
+  faCircle,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function Footer() {
@@ -54,7 +55,30 @@ export default function Footer() {
                 </li>
               </ul>
             </Col>
-            <Col xs={12} md={4}></Col>
+            <Col xs={12} md={4}>
+              <div className={styles.footerTitle}>
+                درباره کارخانه روژین
+                <span className={styles.leftIcon} />
+              </div>
+              <ul className={styles.footerList}>
+                <li>
+                  <FontAwesomeIcon icon={faCircle} />{" "}
+                  <span className={styles.footerContent}>درباره کارخانه</span>
+                </li>
+                <li>
+                  <FontAwesomeIcon icon={faCircle} />{" "}
+                  <span className={styles.footerContent}>ثبت سفارش</span>
+                </li>
+                <li>
+                  <FontAwesomeIcon icon={faCircle} />{" "}
+                  <span className={styles.footerContent}>خدمات</span>
+                </li>
+                <li>
+                  <FontAwesomeIcon icon={faCircle} />{" "}
+                  <span className={styles.footerContent}>مقالات</span>
+                </li>
+              </ul>
+            </Col>
             <Col xs={12} md={4}></Col>
           </Row>
         </Container>

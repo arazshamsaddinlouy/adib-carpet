@@ -1,0 +1,52 @@
+@import "../../assets/styles/variables";
+.contentForIntro {
+  color: #ccc;
+  text-align: center;
+  font-size: 13px;
+  line-height: 22px;
+  max-width: 50%;
+  margin: 0 auto;
+
+  &FullRight {
+    width: 100%;
+    direction: rtl !important;
+    text-align: right !important;
+    color: #fff;
+    font-size: 14px;
+    line-height: 35px;
+  }
+}
+
+.tablePrice {
+  width: 100%;
+  direction: rtl;
+  margin-top: 40px;
+  thead {
+    height: 60px;
+    color: #fff;
+    background-color: $menuPurple;
+    tr {
+      th {
+        padding: 0 10px;
+        text-align: center;
+      }
+    }
+  }
+  tbody {
+    tr {
+      td {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        color: #fff;
+        font-size: 13px;
+        text-align: center;
+      }
+      &:nth-child(odd) {
+        background-color: $headerPurple;
+      }
+      &:nth-child(even) {
+        background-color: $menuPurple;
+      }
+    }
+  }
+}
