@@ -3,6 +3,7 @@
 .footer {
   height: 300px;
   overflow: hidden;
+  margin-top: 60px;
   .footerWrapper {
     width: 400vw;
     border-radius: 200vw;
@@ -37,7 +38,9 @@
           color: #ccc;
           font-size: 12px;
           padding: 7px 0;
-
+          svg {
+            max-width: 10px;
+          }
           .footerContent {
             display: inline-block;
             margin-right: 5px;

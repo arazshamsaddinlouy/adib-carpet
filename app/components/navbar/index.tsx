@@ -21,8 +21,12 @@ export default function Navbar() {
         <li>
           <Link href={"/articles"}>مقالات</Link>
         </li>
-        <li>شماره تلفن شعب</li>
-        <li>درباره ما</li>
+        <li>
+          <Link href={"/branches"}>شماره تلفن شعب</Link>
+        </li>
+        <li>
+          <Link href={"/about"}>درباره ما</Link>
+        </li>
         <li>
           <div className={styles.navSupportIcon}>
             <div className={styles.iconSupportImage}>
@@ -41,8 +45,10 @@ export default function Navbar() {
           </div>
         </li>
         <li className={styles.orderCarpet}>
-          سفارش قالی شویی
-          <FontAwesomeIcon icon={faArrowLeftLong} />
+          <Link href={"/order"}>
+            سفارش قالی شویی
+            <FontAwesomeIcon icon={faArrowLeftLong} />
+          </Link>
         </li>
         <li className={styles.searchMenuIcon}>
           <FontAwesomeIcon icon={faSearchPlus} />

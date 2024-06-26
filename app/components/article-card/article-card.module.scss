@@ -1,0 +1,73 @@
+@import "../../assets/styles/variables";
+
+.articleBoxWrapper {
+  background-color: $headerPurple;
+  padding: 10px;
+  border: 1px solid $menuPurple;
+  direction: rtl;
+  text-align: right;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  .articleImage {
+    border-radius: 10px;
+    width: 100%;
+    height: 0;
+    padding-bottom: 50%;
+    position: relative;
+    margin-bottom: 10px;
+    overflow: hidden;
+
+    img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: unset !important;
+    }
+  }
+  .articleTitle {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 5px;
+    line-height: 25px;
+  }
+  .articleSubTitle {
+    color: #ccc;
+    font-size: 12px;
+    line-height: 25px;
+  }
+  .articleFooterInfo {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid $menuPurple;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+
+    .date {
+      font-size: 12px;
+      color: #ccc;
+      white-space: pre;
+    }
+
+    svg {
+      max-width: 10px !important;
+    }
+
+    a {
+      background-color: $menuPurple;
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #fff;
+      text-decoration: none;
+      width: 60px;
+      svg {
+        margin-right: 5px;
+      }
+    }
+  }
+}

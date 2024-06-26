@@ -1,6 +1,7 @@
 import { Col, Container, Row } from "react-bootstrap";
 import Header from "../components/header/header";
 import OtherPageLayout from "../components/other-pages-layout/_layout";
+import ArticleCard from "../components/article-card";
 
 export default function articles() {
   return (
@@ -8,7 +9,11 @@ export default function articles() {
       <Header headerTitle="مقالات" />
       <Container>
         <Row>
-          <Col xs={6} md={4} lg={3}></Col>
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((item) => (
+            <Col xs={6} md={4} lg={3} key={`article-${item}`}>
+              <ArticleCard />
+            </Col>
+          ))}
         </Row>
       </Container>
     </OtherPageLayout>

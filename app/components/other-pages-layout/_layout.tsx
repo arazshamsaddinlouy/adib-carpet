@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Navbar from "../navbar";
 import styles from "./layout.module.scss";
+import Footer from "../footer";
 export default function OtherPageLayout({ children }: { children: ReactNode }) {
   return (
     <>
@@ -8,6 +9,7 @@ export default function OtherPageLayout({ children }: { children: ReactNode }) {
         <Navbar />
       </div>
       <main>{children}</main>
+      <Footer />
     </>
   );
 }
