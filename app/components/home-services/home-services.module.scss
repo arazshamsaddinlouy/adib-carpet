@@ -15,6 +15,10 @@
     font-size: 14px;
     line-height: 35px;
   }
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
 }
 .headerContainer {
   position: relative;
@@ -70,6 +74,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 12px;
+  max-width: 100% !important;
 
   .hoverImage {
     background-color: rgba(69, 26, 155, 0.6);
@@ -91,11 +96,23 @@
 
   &.boxReverse {
     flex-direction: row-reverse;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
   }
 
   .listOfItems {
     width: calc(100% - 510px);
     margin-right: 10px;
+
+    @media (max-width: 768px) {
+      width: 100%;
+    }
     ul {
       list-style-type: square;
       direction: rtl;

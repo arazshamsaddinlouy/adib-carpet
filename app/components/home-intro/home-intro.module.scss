@@ -64,6 +64,10 @@
     font-size: 14px;
     line-height: 35px;
   }
+
+  @media (max-width: 990px) {
+    max-width: 100%;
+  }
 }
 .rowForCards {
   margin-top: 25px;

@@ -4,6 +4,11 @@
   height: 300px;
   overflow: hidden;
   margin-top: 60px;
+
+  @media (max-width: 990px) {
+    height: unset;
+    border-top: 1px solid $menuPurple;
+  }
   .footerWrapper {
     width: 400vw;
     border-radius: 200vw;
@@ -12,8 +17,15 @@
     min-height: 400vw;
     margin-left: -147vw;
     direction: rtl;
+
+    @media (max-width: 990px) {
+      width: 100%;
+      min-height: unset;
+      margin-left: unset;
+      border-radius: 0 !important;
+    }
     .footerContainer {
-      padding-top: 80px;
+      padding-top: 30px;
 
       .footerTitle {
         color: #fff;

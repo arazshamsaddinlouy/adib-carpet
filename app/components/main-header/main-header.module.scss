@@ -5,10 +5,22 @@
   background-color: $headerPurple;
   position: relative;
 
+  @media (max-width: 990px) {
+    height: 1000px;
+  }
+
+  .rowHeaderReverse {
+    flex-direction: row-reverse;
+  }
   .webTitle {
     padding-top: 200px;
     direction: rtl;
     position: relative;
+
+    @media (max-width: 990px) {
+      padding-top: 110px;
+      text-align: center;
+    }
     .webTitleInfo {
       font-size: 12px;
       display: block;
@@ -22,6 +34,11 @@
         font-weight: bold;
         color: $yellowCircleHeader;
       }
+
+      @media (max-width: 990px) {
+        font-size: 22px !important;
+        line-height: 40px !important;
+      }
     }
   }
   .personInfo {
@@ -30,6 +47,10 @@
     left: -270px;
     z-index: 2;
     top: 140px;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
   }
   .formContainer {
     background-color: $yellowCircleHeader;
@@ -42,6 +63,12 @@
     z-index: 20;
     direction: rtl;
     border-radius: 12px 12px 0 0;
+
+    @media (max-width: 768px) {
+      margin-top: 20px;
+      border-radius: 12px !important;
+      max-width: 100%;
+    }
 
     .appointmentTitle {
       font-size: 25px;
@@ -103,6 +130,10 @@
     font-size: 12px;
     line-height: 25px;
     width: 400px;
+
+    @media (max-width: 768px) {
+      max-width: 100%;
+    }
   }
   .circleOne {
     width: 300px;

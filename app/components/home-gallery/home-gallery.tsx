@@ -14,7 +14,7 @@ export default function HomeGallery() {
           <Col xs={12} md={9}>
             <Row>
               {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
-                <Col xs={4} md={3} key={`gallery-${item}`}>
+                <Col xs={6} md={3} key={`gallery-${item}`}>
                   <div className={styles.imageGallery} key={`gallery-${item}`}>
                     <div className={styles.overlayIcon}>قالی شویی مشتری</div>
                     <Image src={gallery} alt={"قالی شویی روژین"} />

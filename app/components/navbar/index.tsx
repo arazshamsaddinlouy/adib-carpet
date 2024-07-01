@@ -3,57 +3,94 @@ import Image from "next/image";
 import supportImage from "../../assets/images/support.svg";
 import {
   faArrowLeftLong,
+  faNavicon,
   faSearchPlus,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
+// import component 👇
+import Drawer from "react-modern-drawer";
+//import styles 👇
+import "react-modern-drawer/dist/index.css";
+import { useState } from "react";
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const toggleDrawer = () => {
+    setIsOpen((prevState) => !prevState);
+  };
   return (
-    <div className={styles.navbarWrapper}>
-      <ul className={styles.menuList}>
-        <li>
-          <Link href={"/"}>صفحه اصلی</Link>
-        </li>
-        <li>
-          <Link href={"/services"}>خدمات</Link>
-        </li>
-        <li>
-          <Link href={"/articles"}>مقالات</Link>
-        </li>
-        <li>
-          <Link href={"/branches"}>شماره تلفن شعب</Link>
-        </li>
-        <li>
-          <Link href={"/about"}>درباره ما</Link>
-        </li>
-        <li>
-          <div className={styles.navSupportIcon}>
-            <div className={styles.iconSupportImage}>
-              <Image
-                height={35}
-                src={supportImage}
-                alt={"تماس با قالی شویی روژین"}
-              />
-            </div>
-            <div className={styles.supportInfo}>
-              <div className={styles.topSupportTitle}>
-                تماس با پشتیبانی روژین
+    <>
+      <div className={styles.navbarWrapper}>
+        <button className={styles.navMenu} onClick={toggleDrawer}>
+          <FontAwesomeIcon icon={faNavicon} />
+        </button>
+
+        <ul className={styles.menuList}>
+          <li>
+            <Link href={"/"}>صفحه اصلی</Link>
+          </li>
+          <li>
+            <Link href={"/services"}>خدمات</Link>
+          </li>
+          <li>
+            <Link href={"/articles"}>مقالات</Link>
+          </li>
+          <li>
+            <Link href={"/branches"}>شماره تلفن شعب</Link>
+          </li>
+          <li>
+            <Link href={"/about"}>درباره ما</Link>
+          </li>
+          <li>
+            <div className={styles.navSupportIcon}>
+              <div className={styles.iconSupportImage}>
+                <Image
+                  height={35}
+                  src={supportImage}
+                  alt={"تماس با قالی شویی روژین"}
+                />
               </div>
-              <div className={styles.supportPhone}>2704 - 021</div>
+              <div className={styles.supportInfo}>
+                <div className={styles.topSupportTitle}>
+                  تماس با پشتیبانی روژین
+                </div>
+                <div className={styles.supportPhone}>2704 - 021</div>
+              </div>
             </div>
-          </div>
-        </li>
-        <li className={styles.orderCarpet}>
-          <Link href={"/order"}>
-            سفارش قالی شویی
-            <FontAwesomeIcon icon={faArrowLeftLong} />
-          </Link>
-        </li>
-        <li className={styles.searchMenuIcon}>
-          <FontAwesomeIcon icon={faSearchPlus} />
-        </li>
-      </ul>
-    </div>
+          </li>
+          <li className={styles.orderCarpet}>
+            <Link href={"/order"}>
+              سفارش قالی شویی
+              <FontAwesomeIcon icon={faArrowLeftLong} />
+            </Link>
+          </li>
+          <li className={styles.searchMenuIcon}>
+            <FontAwesomeIcon icon={faSearchPlus} />
+          </li>
+        </ul>
+      </div>
+      <Drawer
+        open={isOpen}
+        onClose={toggleDrawer}
+        direction="right"
+        className={styles.menuListMobile}
+      >
+        <ul>
+          <li>
+            <Link href={"/"}>صفحه اصلی</Link>
+          </li>
+          <li>
+            <Link href={"/services"}>خدمات</Link>
+          </li>
+          <li>
+            <Link href={"/articles"}>مقالات</Link>
+          </li>
+          <li>
+            <Link href={"/branches"}>شماره تلفن شعب</Link>
+          </li>
+        </ul>
+      </Drawer>
+    </>
   );
 }

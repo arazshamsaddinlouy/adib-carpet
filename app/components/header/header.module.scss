@@ -11,10 +11,18 @@
     color: #fff;
     display: inline-block;
     z-index: 2;
+    @media (max-width: 768px) {
+      font-size: 12px;
+    }
     .titleText {
       background-color: $bodyBg;
       padding-left: 10px;
       padding-right: 10px;
+
+      @media (max-width: 768px) {
+        position: relative;
+        top: -10px;
+      }
     }
 
     .borderThrough {

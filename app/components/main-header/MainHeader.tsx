@@ -10,22 +10,8 @@ export default function MainHeader() {
       <div className={styles.circleTwo}></div>
       <div className={styles.circleThree}></div>
       <Container>
-        <Row>
-          <Col xs={6}>
-            <div className={styles.formContainer}>
-              <div className={styles.appointmentTitle}>تماس</div>
-              <div className={styles.appointmentSubTitle}>
-                با متخصصان قالی شویی
-              </div>
-              <input placeholder="نام" />
-              <input placeholder="نام خانوادگی" />
-              <input placeholder="شماره تماس" />
-              <input placeholder="آدرس" />
-              <textarea placeholder="توضیحات"></textarea>
-              <button>ثبت سفارش</button>
-            </div>
-          </Col>
-          <Col xs={6}>
+        <Row className={styles.rowHeaderReverse}>
+          <Col xs={12} md={6}>
             <div className={styles.webTitle}>
               <div className={styles.personInfo}>
                 <Image src={person} alt={"قالی شویی روژین"} height={600} />
@@ -44,6 +30,20 @@ export default function MainHeader() {
                 میباشد. با پر کردن فرم روبرو میتوانید متخصصان ما را در اسرع وقت
                 آگاه و منتظر تماس پشتیبانی باشید.
               </p>
+            </div>
+          </Col>
+          <Col xs={12} md={6}>
+            <div className={styles.formContainer}>
+              <div className={styles.appointmentTitle}>تماس</div>
+              <div className={styles.appointmentSubTitle}>
+                با متخصصان قالی شویی
+              </div>
+              <input placeholder="نام" />
+              <input placeholder="نام خانوادگی" />
+              <input placeholder="شماره تماس" />
+              <input placeholder="آدرس" />
+              <textarea placeholder="توضیحات"></textarea>
+              <button>ثبت سفارش</button>
             </div>
           </Col>
         </Row>
