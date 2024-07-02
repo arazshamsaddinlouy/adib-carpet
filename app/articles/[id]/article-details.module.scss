@@ -1,0 +1,53 @@
+@import "../../assets/styles/variables";
+
+.imageWrapper {
+  background-color: $headerPurple;
+  border: 1px solid $menuPurple;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  .imageHolder {
+    height: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    padding-bottom: 30%;
+
+    img {
+      width: 100%;
+      height: unset;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+  .moreInfo {
+    list-style: none;
+    padding: 15px 15px;
+    display: flex;
+    gap: 15px;
+    direction: rtl;
+    margin-bottom: 0;
+
+    li {
+      color: #fff;
+      font-size: 12px;
+    }
+  }
+}
+.content {
+  direction: rtl;
+  text-align: justify;
+  color: #f9f9f9;
+  line-height: 30px;
+  font-size: 13px;
+}
+.header {
+  font-size: 26px;
+  color: #fff;
+  direction: rtl;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid $menuPurple;
+}
