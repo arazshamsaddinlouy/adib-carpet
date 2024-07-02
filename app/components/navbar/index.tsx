@@ -1,16 +1,16 @@
+"use client";
 import styles from "./navbar.module.scss";
 import Image from "next/image";
 import supportImage from "../../assets/images/support.svg";
 import {
   faArrowLeftLong,
   faNavicon,
+  faSearch,
   faSearchPlus,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-// import component 👇
 import Drawer from "react-modern-drawer";
-//import styles 👇
 import "react-modern-drawer/dist/index.css";
 import { useState } from "react";
 
@@ -74,7 +74,7 @@ export default function Navbar() {
         open={isOpen}
         onClose={toggleDrawer}
         direction="right"
-        className={styles.menuListMobile}
+        className={"drawer-module-list"}
       >
         <ul>
           <li>
@@ -90,6 +90,18 @@ export default function Navbar() {
             <Link href={"/branches"}>شماره تلفن شعب</Link>
           </li>
         </ul>
+        <div className="order-carpet-wash-wrapper">
+          <div className={"order-carpet-wash"}>
+            <Link href={"/order"}>
+              سفارش قالی شویی
+              <FontAwesomeIcon icon={faArrowLeftLong} />
+            </Link>
+          </div>
+        </div>
+        <div className="search-drawer-input">
+          <input type={"search"} placeholder="جستجو" />
+          <FontAwesomeIcon icon={faSearch} />
+        </div>
       </Drawer>
     </>
   );

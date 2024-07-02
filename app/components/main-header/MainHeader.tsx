@@ -11,7 +11,7 @@ export default function MainHeader() {
       <div className={styles.circleThree}></div>
       <Container>
         <Row className={styles.rowHeaderReverse}>
-          <Col xs={12} md={6}>
+          <Col xs={12} lg={6}>
             <div className={styles.webTitle}>
               <div className={styles.personInfo}>
                 <Image src={person} alt={"قالی شویی روژین"} height={600} />
@@ -32,7 +32,7 @@ export default function MainHeader() {
               </p>
             </div>
           </Col>
-          <Col xs={12} md={6}>
+          <Col xs={12} lg={6}>
             <div className={styles.formContainer}>
               <div className={styles.appointmentTitle}>تماس</div>
               <div className={styles.appointmentSubTitle}>

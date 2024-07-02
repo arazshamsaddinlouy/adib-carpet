@@ -16,7 +16,7 @@
     line-height: 35px;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 990px) {
     max-width: 100%;
   }
 }
@@ -97,12 +97,12 @@
   &.boxReverse {
     flex-direction: row-reverse;
 
-    @media (max-width: 768px) {
+    @media (max-width: 990px) {
       flex-direction: column;
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 990px) {
     flex-direction: column;
   }
 
@@ -110,7 +110,7 @@
     width: calc(100% - 510px);
     margin-right: 10px;
 
-    @media (max-width: 768px) {
+    @media (max-width: 990px) {
       width: 100%;
     }
     ul {

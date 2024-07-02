@@ -20,7 +20,7 @@ export default function ArticleCard() {
           <FontAwesomeIcon icon={faCalendar} /> تاریخ انتشار : ۲۲ خرداد ۱۴۰۳
         </div>
         <div className={styles.more}>
-          <Link href={"/"}>
+          <Link href={"/articles/1"}>
             مطالعه
             <FontAwesomeIcon icon={faArrowLeft} />
           </Link>

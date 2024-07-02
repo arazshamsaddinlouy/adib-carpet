@@ -18,3 +18,68 @@ body {
 body {
   background-color: $bodyBg;
 }
+.drawer-module-list {
+  ul {
+    padding-right: 0;
+    list-style: none;
+    direction: rtl;
+
+    li {
+      padding: 10px;
+      border-bottom: 1px solid #e0e0e0;
+
+      a {
+        font-size: 13px;
+        color: #333;
+        text-decoration: none;
+      }
+    }
+  }
+}
+.search-drawer-input {
+  position: relative;
+  padding: 15px 10px;
+  input {
+    display: block;
+    border: none;
+    width: 100%;
+    height: 40px;
+    border-radius: 4px;
+    background-color: #f7f7f7;
+    direction: rtl;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-size: 12px;
+  }
+  svg {
+    position: absolute;
+    left: 25px;
+    top: 25px;
+    color: #666;
+    fill: #666;
+    font-size: 18px;
+  }
+}
+.order-carpet-wash-wrapper {
+  padding: 0 15px;
+}
+.order-carpet-wash {
+  background-color: $headerPurple;
+  padding: 7px 24px;
+  border-radius: 24px !important;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px !important;
+  direction: rtl;
+  a {
+    color: #fff;
+    text-decoration: none;
+  }
+  svg {
+    height: 14px !important;
+    display: inline-block;
+    margin-right: 4px;
+    position: relative;
+    top: 2px;
+  }
+}
