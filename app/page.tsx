@@ -8,6 +8,7 @@ import HomeServices from "./components/home-services/home-services";
 import HomeFeatures from "./components/home-services/home-features";
 import HomePrices from "./components/home-prices/home-prices";
 import HomeGallery from "./components/home-gallery/home-gallery";
+import { SessionProvider } from "next-auth/react";
 
 export default function Home() {
   return (
