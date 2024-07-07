@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.scss";
+import { NextAuthProvider } from "./components/next-auth-provider";
+import { ReduxProviders } from "./components/redux-provider";
 
 export const metadata: Metadata = {
   title: "قالی شویی روژین",
@@ -13,7 +15,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <NextAuthProvider>
+          <ReduxProviders>{children}</ReduxProviders>
+        </NextAuthProvider>
+      </body>
     </html>
   );
 }
