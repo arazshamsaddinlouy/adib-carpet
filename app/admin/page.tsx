@@ -1,13 +1,13 @@
 "use client";
 
-import { signOut, useSession } from "next-auth/react";
 import OtherPageLayout from "../components/other-pages-layout/_layout";
+import AdminLayout from "./admin-layout/admin-layout";
 export default function Admin() {
-  const { data: session } = useSession();
-
   return (
     <OtherPageLayout>
-      <button onClick={() => signOut()}>logout</button>
+      <AdminLayout>
+        <h1>hello</h1>
+      </AdminLayout>
     </OtherPageLayout>
   );
 }
