@@ -1,12 +1,13 @@
 "use client";
 
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 export default function Admin() {
-  const { data: session, status } = useSession();
+  const { data: session } = useSession();
 
-  if (status === "authenticated") {
-    return <p>Signed in as {session?.user?.email}</p>;
-  }
-
-  return <a href="/api/auth/signin">Sign in</a>;
+  return (
+    <div>
+      {session?.user?.name}
+      <button onClick={() => signOut()}>logout</button>
+    </div>
+  );
 }
