@@ -67,7 +67,7 @@ export default function AdminUsers() {
     <OtherPageLayout>
       <AdminLayout activeMenu={"users"}>
         <div className={styles.headerContent}>
-          <div className={styles.adminName}>
+          <div className={styles.tableTitle}>
             <FontAwesomeIcon icon={faUser} /> لیست مدیران
           </div>
         </div>
