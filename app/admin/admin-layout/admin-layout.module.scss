@@ -168,11 +168,33 @@
 }
 .tableTitle {
   margin-top: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   padding: 10px 15px;
   display: flex;
+  flex-direction: row-reverse;
+  background-color: $adminPurple;
+  color: #fff;
+  border-radius: 6px;
+  align-items: center;
 
   svg {
-    height: 10px;
+    display: inline-block;
+    margin-left: 10px;
+    height: 20px;
   }
+}
+.btnsWrapper {
+  gap: 10px;
+  display: flex;
+  align-items: center;
+}
+.deleteBtn {
+  background-color: rgb(239, 74, 74);
+  border: 1px solid rgb(239, 74, 74);
+  color: #fff !important;
+}
+.editBtn {
+  background-color: rgb(18, 197, 18);
+  border: 1px solid rgb(18, 197, 18);
+  color: #fff !important;
 }

@@ -4,8 +4,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import OtherPageLayout from "../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
 import styles from "./admin-users.module.scss";
-import { Table } from "antd";
-import { faUser } from "@fortawesome/free-solid-svg-icons";
+import { Button, Table } from "antd";
+import { faEdit, faRemove, faUser } from "@fortawesome/free-solid-svg-icons";
 export default function AdminUsers() {
   const dataSource = [
     {
@@ -61,6 +61,23 @@ export default function AdminUsers() {
       title: "Address",
       dataIndex: "address",
       key: "address",
+    },
+    {
+      title: "Actions",
+      dataIndex: "actions",
+      key: "actions",
+      render: () => (
+        <div className={styles.btnsWrapper}>
+          <Button className={styles.deleteBtn} type="dashed">
+            <FontAwesomeIcon icon={faRemove} />
+            حذف
+          </Button>
+          <Button className={styles.editBtn} type="primary">
+            <FontAwesomeIcon icon={faEdit} />
+            ویرایش
+          </Button>
+        </div>
+      ),
     },
   ];
   return (
