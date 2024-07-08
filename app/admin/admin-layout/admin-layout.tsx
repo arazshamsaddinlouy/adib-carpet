@@ -8,8 +8,11 @@ import {
   faNewspaper,
   faImages,
   faList,
+  faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
+import { ConfigProvider } from "antd";
+import faIR from "antd/locale/fa_IR";
 
 export default function AdminLayout({
   children,
@@ -20,49 +23,63 @@ export default function AdminLayout({
 }) {
   const { data: session } = useSession();
   return (
-    <div className="container">
-      <div className={styles.adminWrapper}>
-        <div className={styles.adminNameWrapper}>
-          <div>{session?.user?.name} خوش آمدید</div>
+    <ConfigProvider locale={faIR}>
+      <div className="container">
+        <div className={styles.adminWrapper}>
+          <div className={styles.adminNameWrapper}>
+            <div>{session?.user?.name} خوش آمدید</div>
 
-          <div>
-            <button onClick={() => signOut()}>
-              <FontAwesomeIcon icon={faSignOut} className={styles.logoutIcon} />
-              خروج
-            </button>
-          </div>
-        </div>
-        <div className={styles.adminContainer}>
-          <div className={styles.adminContent}>{children}</div>
-          <div className={styles.adminSidebar}>
-            <div className={styles.headerSidebar}>
-              <FontAwesomeIcon icon={faList} />
-              منوی پنل مدیریت
+            <div>
+              <button onClick={() => signOut()}>
+                <FontAwesomeIcon
+                  icon={faSignOut}
+                  className={styles.logoutIcon}
+                />
+                خروج
+              </button>
             </div>
-            <ul className={styles.sidebarMenu}>
-              <li className={activeMenu === "orders" ? styles.activeMenu : ""}>
-                <Link href={"/admin/orders"}>
-                  <FontAwesomeIcon icon={faBasketShopping} /> فرم سفارشات
-                </Link>
-              </li>
-              <li
-                className={activeMenu === "articles" ? styles.activeMenu : ""}
-              >
-                <Link href={"/admin/articles"}>
-                  <FontAwesomeIcon icon={faNewspaper} /> مقالات
-                </Link>
-              </li>
-              <li
-                className={activeMenu === "galleries" ? styles.activeMenu : ""}
-              >
-                <Link href={"/admin/galleries"}>
-                  <FontAwesomeIcon icon={faImages} /> گالری تصاویر
-                </Link>
-              </li>
-            </ul>
+          </div>
+          <div className={styles.adminContainer}>
+            <div className={styles.adminContent}>{children}</div>
+            <div className={styles.adminSidebar}>
+              <div className={styles.headerSidebar}>
+                <FontAwesomeIcon icon={faList} />
+                منوی پنل مدیریت
+              </div>
+              <ul className={styles.sidebarMenu}>
+                <li
+                  className={activeMenu === "orders" ? styles.activeMenu : ""}
+                >
+                  <Link href={"/admin/orders"}>
+                    <FontAwesomeIcon icon={faBasketShopping} /> فرم سفارشات
+                  </Link>
+                </li>
+                <li
+                  className={activeMenu === "articles" ? styles.activeMenu : ""}
+                >
+                  <Link href={"/admin/articles"}>
+                    <FontAwesomeIcon icon={faNewspaper} /> مقالات
+                  </Link>
+                </li>
+                <li
+                  className={
+                    activeMenu === "galleries" ? styles.activeMenu : ""
+                  }
+                >
+                  <Link href={"/admin/galleries"}>
+                    <FontAwesomeIcon icon={faImages} /> گالری تصاویر
+                  </Link>
+                </li>
+                <li className={activeMenu === "users" ? styles.activeMenu : ""}>
+                  <Link href={"/admin/users"}>
+                    <FontAwesomeIcon icon={faUsers} /> لیست مدیران
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </ConfigProvider>
   );
 }

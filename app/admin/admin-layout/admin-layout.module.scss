@@ -106,6 +106,63 @@
       margin-right: 15px;
       background-color: $menuPurple;
       border-radius: 8px;
+      padding: 30px;
     }
+  }
+}
+@import "../../assets/styles/variables";
+.table {
+  direction: rtl;
+
+  thead {
+    background: $headerPurple;
+    tr {
+      background: $headerPurple;
+      th {
+        background: $headerPurple !important;
+        color: #fff !important;
+        border-bottom: 1px solid $adminPurple !important;
+
+        &:before {
+          background-color: $adminPurple !important;
+        }
+      }
+    }
+  }
+  tbody {
+    tr:nth-child(odd) {
+      background-color: $menuPurple;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background-color: $adminPurple;
+      color: #fff;
+    }
+    tr {
+      td {
+        border-bottom: 1px solid $adminPurple !important;
+      }
+      &:hover {
+        td {
+          background-color: $adminPurple !important;
+        }
+      }
+    }
+  }
+  ul {
+    direction: ltr !important;
+    li {
+      border: 1px solid $menuPurple !important;
+      background-color: $adminPurple !important;
+      color: #fff !important;
+
+      svg {
+        color: #fff !important;
+      }
+    }
+  }
+  .adminName {
+    display: flex;
+    color: #fff;
   }
 }
