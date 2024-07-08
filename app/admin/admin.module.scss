@@ -1,0 +1,22 @@
+.adminMainInfo {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .adminPanelHeader {
+    text-align: center;
+    font-size: 28px;
+    color: #fff;
+    width: 400px;
+  }
+  .adminPanelSubHeader {
+    text-align: center;
+    font-size: 13px;
+    color: #ccc;
+    margin-top: 15px;
+    line-height: 25px;
+    width: 400px;
+  }
+}

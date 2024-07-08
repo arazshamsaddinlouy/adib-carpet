@@ -1,19 +1,66 @@
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import styles from "./admin-layout.module.scss";
 import { ReactNode } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faSignOut,
+  faBasketShopping,
+  faNewspaper,
+  faImages,
+  faList,
+} from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+export default function AdminLayout({
+  children,
+  activeMenu,
+}: {
+  children: ReactNode;
+  activeMenu?: string;
+}) {
   const { data: session } = useSession();
   return (
     <div className="container">
       <div className={styles.adminWrapper}>
         <div className={styles.adminNameWrapper}>
-          <span>{session?.user?.name} خوش آمدید</span>
+          <div>{session?.user?.name} خوش آمدید</div>
+
+          <div>
+            <button onClick={() => signOut()}>
+              <FontAwesomeIcon icon={faSignOut} className={styles.logoutIcon} />
+              خروج
+            </button>
+          </div>
         </div>
         <div className={styles.adminContainer}>
-          <div className={styles.adminSidbar}></div>
-
-          <div className={styles.adminContent}></div>
+          <div className={styles.adminContent}>{children}</div>
+          <div className={styles.adminSidebar}>
+            <div className={styles.headerSidebar}>
+              <FontAwesomeIcon icon={faList} />
+              منوی پنل مدیریت
+            </div>
+            <ul className={styles.sidebarMenu}>
+              <li className={activeMenu === "orders" ? styles.activeMenu : ""}>
+                <Link href={"/admin/orders"}>
+                  <FontAwesomeIcon icon={faBasketShopping} /> فرم سفارشات
+                </Link>
+              </li>
+              <li
+                className={activeMenu === "articles" ? styles.activeMenu : ""}
+              >
+                <Link href={"/admin/articles"}>
+                  <FontAwesomeIcon icon={faNewspaper} /> مقالات
+                </Link>
+              </li>
+              <li
+                className={activeMenu === "galleries" ? styles.activeMenu : ""}
+              >
+                <Link href={"/admin/galleries"}>
+                  <FontAwesomeIcon icon={faImages} /> گالری تصاویر
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
