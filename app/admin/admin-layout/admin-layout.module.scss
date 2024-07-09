@@ -189,12 +189,24 @@
   align-items: center;
 }
 .deleteBtn {
-  background-color: rgb(239, 74, 74);
-  border: 1px solid rgb(239, 74, 74);
+  background-color: $deleteRed;
+  border: 1px solid $deleteRedHover;
   color: #fff !important;
+  transition: all 0.2s linear;
+
+  &:hover {
+    background: $deleteRedHover !important;
+    border-color: $deleteRedHover !important;
+  }
 }
 .editBtn {
-  background-color: rgb(18, 197, 18);
-  border: 1px solid rgb(18, 197, 18);
+  background-color: $greenEdit;
+  border: 1px solid $greenEditHover;
   color: #fff !important;
+  transition: all 0.2s linear;
+
+  &:hover {
+    background: $greenEditHover !important;
+    border-color: $greenEditHover !important;
+  }
 }
