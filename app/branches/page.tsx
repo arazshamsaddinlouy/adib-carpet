@@ -1,3 +1,5 @@
+"use client";
+
 import { Col, Container, Row } from "react-bootstrap";
 import Header from "../components/header/header";
 import OtherPageLayout from "../components/other-pages-layout/_layout";
@@ -5,14 +7,6 @@ import styles from "./branches.module.scss";
 import BranchesCard from "../components/branches-card";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: {
-    template: "%s | قالی شویی روژین",
-    default: "شعبات",
-  },
-  description: "شعبات قالی شویی روژین",
-  metadataBase: new URL("https://rozhincarpet.com"),
-};
 export default function branches() {
   return (
     <OtherPageLayout>

@@ -1,3 +1,5 @@
+"use client";
+
 import OtherPageLayout from "@/app/components/other-pages-layout/_layout";
 import styles from "./article-details.module.scss";
 import { Metadata } from "next";
@@ -8,14 +10,6 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendar, faEye } from "@fortawesome/free-solid-svg-icons";
 
-export const metadata: Metadata = {
-  title: {
-    template: "%s | قالی شویی روژین",
-    default: "مقاله",
-  },
-  description: "مقاله قالی شویی روژین",
-  metadataBase: new URL("https://rozhincarpet.com"),
-};
 export default function ArticleDetails() {
   return (
     <OtherPageLayout>

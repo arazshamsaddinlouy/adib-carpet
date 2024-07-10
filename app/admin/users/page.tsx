@@ -160,7 +160,7 @@ export default function AdminUsers() {
       key: "actions",
       render: () => (
         <div className={styles.btnsWrapper}>
-          <Popover content={content} title="حذف کاربر" trigger="hover">
+          <Popover content={content} title="حذف کاربر" trigger="click">
             <Button className={styles.deleteBtn} type="dashed">
               <FontAwesomeIcon icon={faRemove} />
               حذف

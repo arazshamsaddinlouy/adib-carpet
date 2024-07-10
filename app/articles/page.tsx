@@ -1,17 +1,11 @@
+"use client";
+
 import { Col, Container, Row } from "react-bootstrap";
 import Header from "../components/header/header";
 import OtherPageLayout from "../components/other-pages-layout/_layout";
 import ArticleCard from "../components/article-card";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: {
-    template: "%s | قالی شویی روژین",
-    default: "لیست مقالات",
-  },
-  description: "لیست مقالات قالی شویی روژین",
-  metadataBase: new URL("https://rozhincarpet.com"),
-};
 export default function articles() {
   return (
     <OtherPageLayout>

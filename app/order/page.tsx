@@ -1,3 +1,5 @@
+"use client";
+
 import { Col, Container, Row } from "react-bootstrap";
 import styles from "./order.module.scss";
 import OtherPageLayout from "../components/other-pages-layout/_layout";
@@ -6,14 +8,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: {
-    template: "%s | قالی شویی روژین",
-    default: "سفارش آنلاین",
-  },
-  description: "سفارش آنلاین قالی شویی روژین",
-  metadataBase: new URL("https://rozhincarpet.com"),
-};
 export default function order() {
   return (
     <OtherPageLayout>
