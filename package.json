@@ -23,6 +23,7 @@
     "next": "14.0.2",
     "next-auth": "^4.24.7",
     "next-gallery": "^2.1.0",
+    "nextjs-toploader": "^1.6.12",
     "react": "^18",
     "react-bootstrap": "^2.10.3",
     "react-dom": "^18",

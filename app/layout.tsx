@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.scss";
 import { NextAuthProvider } from "./components/next-auth-provider";
 import { ReduxProviders } from "./components/redux-provider";
+import NextTopLoader from "nextjs-toploader";
 
 export const metadata: Metadata = {
   title: "قالی شویی روژین",
@@ -17,7 +18,10 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <NextAuthProvider>
-          <ReduxProviders>{children}</ReduxProviders>
+          <ReduxProviders>
+            <NextTopLoader showSpinner={false} />
+            {children}
+          </ReduxProviders>
         </NextAuthProvider>
       </body>
     </html>

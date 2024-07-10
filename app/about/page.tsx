@@ -1,18 +1,11 @@
-import { Col, Container, Row } from "react-bootstrap";
+"use client";
+
+import { Container, Row } from "react-bootstrap";
 import Header from "../components/header/header";
 import OtherPageLayout from "../components/other-pages-layout/_layout";
 import styles from "./about.module.scss";
 import HomeGallery from "../components/home-gallery/home-gallery";
-import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: {
-    template: "%s | قالی شویی روژین",
-    default: "درباره ما",
-  },
-  description: "درباره قالی شویی روژین",
-  metadataBase: new URL("https://rozhincarpet.com"),
-};
 export default function about() {
   return (
     <OtherPageLayout>
