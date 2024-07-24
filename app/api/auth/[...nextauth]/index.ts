@@ -4,6 +4,10 @@ import { NextAuthOptions } from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { Prisma } from "@prisma/client";
 import { Adapter } from "next-auth/adapters";
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcrypt";
+
+const prisma = new PrismaClient();
 export const authOptions: NextAuthOptions = {
   // Secret for Next-auth, without this JWT encryption/decryption won't work
   secret: process.env.NEXTAUTH_SECRET,
@@ -34,7 +38,7 @@ export const authOptions: NextAuthOptions = {
     verifyRequest: "/auth/verify-request", // (used for check email message)
     newUser: "/auth/new-user", // New users will be directed here on first sign in (leave the property out if not of interest)
   },
-  adapter: PrismaAdapter(Prisma) as Adapter,
+  adapter: PrismaAdapter(prisma) as Adapter,
   // Configure one or more authentication providers
   providers: [
     CredentialsProvider({
@@ -50,7 +54,20 @@ export const authOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         // Add logic here to look up the user from the credentials supplied
-        const user = { id: "1", name: "J Smith", email: "jsmith@example.com" };
+        const user = await prisma.admin.findFirst({
+          where: {
+            email: credentials?.username,
+            password: bcrypt.hash(credentials?.password + "", 10),
+          },
+        });
+
+        if (user !== null) {
+          return user;
+        } else {
+          throw new Error(
+            "User does not exists. Please make sure you insert the correct email & password."
+          );
+        }
 
         if (user) {
           // Any object returned will be saved in `user` property of the JWT
