@@ -1,10 +1,10 @@
 "use client";
 
 import { Col, Container, Row } from "react-bootstrap";
-import Header from "../components/header/header";
-import OtherPageLayout from "../components/other-pages-layout/_layout";
+import Header from "../../components/header/header";
+import OtherPageLayout from "../../components/other-pages-layout/_layout";
 import styles from "./branches.module.scss";
-import BranchesCard from "../components/branches-card";
+import BranchesCard from "../../components/branches-card";
 import { Metadata } from "next";
 
 export default function branches() {

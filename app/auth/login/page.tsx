@@ -2,8 +2,10 @@
 
 import styles from "./page.module.scss";
 import OtherPageLayout from "@/app/components/other-pages-layout/_layout";
-import { signIn } from "next-auth/react";
+import { signIn, SignInResponse } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
+import { showToast } from "react-next-toast";
 
 type formInputs = {
   email: string;
@@ -11,11 +13,25 @@ type formInputs = {
 };
 
 export default function LoginPage() {
-  const { register, handleSubmit, watch, formState } = useForm<formInputs>({
+  const router = useRouter();
+  const { register, handleSubmit, getValues, formState } = useForm<formInputs>({
     mode: "onChange",
   });
   const onSubmit: SubmitHandler<formInputs> = (data) => {
-    signIn("credentials");
+    const formValues = getValues();
+    signIn("credentials", {
+      redirect: false,
+      username: formValues.email,
+      email: formValues.email,
+      password: formValues.password,
+    }).then((res?: SignInResponse) => {
+      if (res && res.ok) {
+        router.push("/admin");
+        showToast.success("با موفقیت وارد شدید!");
+      } else {
+        showToast.error("نام کاربری یا رمز عبور اشتباه میباشد.");
+      }
+    });
   };
 
   return (

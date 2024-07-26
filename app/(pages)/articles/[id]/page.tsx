@@ -2,10 +2,9 @@
 
 import OtherPageLayout from "@/app/components/other-pages-layout/_layout";
 import styles from "./article-details.module.scss";
-import { Metadata } from "next";
 import Header from "@/app/components/header/header";
 import { Col, Container, Row } from "react-bootstrap";
-import articleImage from "../../assets/images/ghalishooi.jpeg";
+import articleImage from "../../../assets/images/ghalishooi.jpeg";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendar, faEye } from "@fortawesome/free-solid-svg-icons";

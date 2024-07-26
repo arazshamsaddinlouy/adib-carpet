@@ -2,11 +2,10 @@
 
 import { Col, Container, Row } from "react-bootstrap";
 import styles from "./order.module.scss";
-import OtherPageLayout from "../components/other-pages-layout/_layout";
-import Header from "../components/header/header";
+import OtherPageLayout from "../../components/other-pages-layout/_layout";
+import Header from "../../components/header/header";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
-import { Metadata } from "next";
 
 export default function order() {
   return (

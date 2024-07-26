@@ -1,10 +1,9 @@
 "use client";
 
 import { Col, Container, Row } from "react-bootstrap";
-import Header from "../components/header/header";
-import OtherPageLayout from "../components/other-pages-layout/_layout";
-import ArticleCard from "../components/article-card";
-import { Metadata } from "next";
+import Header from "../../components/header/header";
+import OtherPageLayout from "../../components/other-pages-layout/_layout";
+import ArticleCard from "../../components/article-card";
 
 export default function articles() {
   return (
