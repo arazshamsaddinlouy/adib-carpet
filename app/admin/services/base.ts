@@ -1,0 +1,39 @@
+import axios from "axios";
+export enum RequestMethods {
+  DELETE = "delete",
+  POST = "post",
+  GET = "get",
+  PUT = "put",
+}
+export const objectToQueryString = (queryParameters: any) => {
+  return queryParameters
+    ? Object.entries(queryParameters).reduce(
+        (queryString, [key, val], index) => {
+          const symbol = queryString.length === 0 ? "?" : "&";
+          queryString +=
+            typeof val === "string" ? `${symbol}${key}=${val}` : "";
+          return queryString;
+        },
+        ""
+      )
+    : "";
+};
+export default function sendRequest(
+  url: string,
+  method?: RequestMethods,
+  params?: any
+) {
+  if (method === RequestMethods.POST) {
+    return axios.post(`${process.env.BASE_API_URL}${url}`, params);
+  } else if (method === RequestMethods.PUT) {
+    return axios.put(`${process.env.BASE_API_URL}${url}`, params);
+  } else if (method === RequestMethods.DELETE) {
+    return axios.delete(`${process.env.BASE_API_URL}${url}`, params);
+  } else {
+    return axios.get(
+      `${process.env.BASE_API_URL}${url}${
+        params ? objectToQueryString(params) : ""
+      }`
+    );
+  }
+}

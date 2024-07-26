@@ -6,16 +6,24 @@ import AdminLayout from "../admin-layout/admin-layout";
 import styles from "./admin-users.module.scss";
 import { Button, Modal, Popover, Table } from "antd";
 import { faEdit, faRemove, faUser } from "@fortawesome/free-solid-svg-icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getAdmins } from "../services/admin";
+import useSWR from "swr";
+import { User } from "next-auth";
 const content = (
   <div>
     <p>Content</p>
     <p>Content</p>
   </div>
 );
+const fetcher = (url: string) => fetch(url).then((res) => res.json());
 export default function AdminUsers() {
+  const [page, setPage] = useState<number>(1);
+  const { data, error } = useSWR(
+    `${process.env.BASE_API_URL}/user?page=${page}`,
+    fetcher
+  );
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-
   const showModal = () => {
     setIsModalOpen(true);
   };
@@ -27,132 +35,23 @@ export default function AdminUsers() {
   const handleCancel = () => {
     setIsModalOpen(false);
   };
-  const dataSource = [
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-    {
-      key: "1",
-      name: "Mike",
-      age: 32,
-      address: "10 Downing Street",
-    },
-    {
-      key: "2",
-      name: "John",
-      age: 42,
-      address: "10 Downing Street",
-    },
-  ];
+
+  useEffect(() => {
+    if (page > 1) {
+      getAdmins(page).then(({ data }: { data: { data: User[] } }) => {});
+    }
+  }, [page]);
 
   const columns = [
     {
-      title: "Name",
+      title: "نام",
       dataIndex: "name",
       key: "name",
     },
     {
-      title: "Age",
-      dataIndex: "age",
-      key: "age",
-    },
-    {
-      title: "Address",
-      dataIndex: "address",
-      key: "address",
+      title: "پست الکترونیک",
+      dataIndex: "email",
+      key: "email",
     },
     {
       title: "Actions",
@@ -192,11 +91,13 @@ export default function AdminUsers() {
             <FontAwesomeIcon icon={faUser} /> لیست مدیران
           </div>
         </div>
-        <Table
-          dataSource={dataSource}
-          columns={columns}
-          className={styles.table}
-        />
+        {data && data.data && data.data.length > 0 && (
+          <Table
+            dataSource={data?.data || []}
+            columns={columns}
+            className={styles.table}
+          />
+        )}
       </AdminLayout>
     </OtherPageLayout>
   );
