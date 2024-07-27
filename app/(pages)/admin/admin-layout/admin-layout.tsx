@@ -23,7 +23,7 @@ export default function AdminLayout({
 }) {
   const { data: session } = useSession();
   return (
-    <ConfigProvider locale={faIR}>
+    <ConfigProvider locale={faIR} direction="rtl">
       <div className="container">
         <div className={styles.adminWrapper}>
           <div className={styles.adminNameWrapper}>

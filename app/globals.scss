@@ -36,6 +36,15 @@ body {
     }
   }
 }
+.ant-pagination {
+  flex-direction: row-reverse;
+  gap: 5px;
+
+  li {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
 .search-drawer-input {
   position: relative;
   padding: 15px 10px;
