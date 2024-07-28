@@ -47,8 +47,7 @@ export default function AdminUsers() {
         }
       })
       .catch((e) => {
-        console.log("error", e);
-        showToast.error(e.errors[0]);
+        showToast.error(e.response.data.errors[0]);
       });
   };
   const content = (id: string) => {
@@ -105,14 +104,20 @@ export default function AdminUsers() {
       createdAt: new Date(),
       updatedAt: new Date(),
     };
-    createAdmins(user).then((data) => {
-      if (data.status === 200 || data.status === 201) {
-        isSubmitLoading(false);
-        setIsAddAdminModalOpen(false);
-        showToast.success("ادمین با موفیت اضافه شد.");
-        fetchAdmin();
-      }
-    });
+    createAdmins(user)
+      .then((data) => {
+        if (data.status === 200 || data.status === 201) {
+          isSubmitLoading(false);
+          setIsAddAdminModalOpen(false);
+          showToast.success("ادمین با موفیت اضافه شد.");
+          fetchAdmin();
+        } else {
+          showToast.error(data.data.error[0]);
+        }
+      })
+      .catch((e) => {
+        showToast.error(e.response.data.errors[0]);
+      });
   };
   const fetchAdmin = () => {
     setLoading(true);
