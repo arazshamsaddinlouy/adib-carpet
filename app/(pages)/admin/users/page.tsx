@@ -30,7 +30,7 @@ export default function AdminUsers() {
   const { register, handleSubmit, getValues, formState } = useForm<User>({
     mode: "onChange",
   });
-
+  const [editUser, setEditUser] = useState<User | undefined>();
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(true);
@@ -42,12 +42,15 @@ export default function AdminUsers() {
           fetchAdmin();
           showToast.success("کاربر حذف شد");
         } else {
-          console.log(data);
-          showToast.error(data.data.errors[0]);
+          showToast.error(data.data.message);
         }
       })
       .catch((e) => {
-        showToast.error(e.response.data.errors[0]);
+        showToast.error(
+          e?.response?.data?.errors
+            ? e?.response?.data?.errors[0]
+            : e.response.data.message
+        );
       });
   };
   const content = (id: string) => {
@@ -106,17 +109,23 @@ export default function AdminUsers() {
     };
     createAdmins(user)
       .then((data) => {
+        isSubmitLoading(false);
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsAddAdminModalOpen(false);
           showToast.success("ادمین با موفیت اضافه شد.");
           fetchAdmin();
         } else {
-          showToast.error(data.data.error[0]);
+          showToast.error(data.data.message);
         }
       })
       .catch((e) => {
-        showToast.error(e.response.data.errors[0]);
+        isSubmitLoading(false);
+        showToast.error(
+          e?.response?.data?.errors
+            ? e?.response?.data?.errors[0]
+            : e.response.data.message
+        );
       });
   };
   const fetchAdmin = () => {
@@ -165,7 +174,10 @@ export default function AdminUsers() {
           <Button
             className={styles.editBtn}
             type="primary"
-            onClick={showEditAdminModal}
+            onClick={() => {
+              setEditUser(record);
+              showEditAdminModal();
+            }}
           >
             <FontAwesomeIcon icon={faEdit} />
             ویرایش
@@ -235,6 +247,14 @@ export default function AdminUsers() {
                     value: 6,
                     message: "حداقل طول رمز عبور ۶ کاراکتر است",
                   },
+                  maxLength: {
+                    value: 22,
+                    message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                  },
+                  pattern: {
+                    value: /^[a-zA-Z0-9_]{6,22}$/i,
+                    message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
+                  },
                 }}
               />
             </div>
@@ -249,7 +269,7 @@ export default function AdminUsers() {
                 !formState.isDirty || !formState.isValid || submitLoading
               }
             >
-              ورود
+              ثبت
             </Button>
           </form>
         </Modal>
@@ -259,9 +279,82 @@ export default function AdminUsers() {
           onOk={handleEditAdminOk}
           onCancel={handleEditAdminCancel}
         >
-          <p>Some contents...</p>
-          <p>Some contents...</p>
-          <p>Some contents...</p>
+          <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
+            <div>
+              <CustomInput
+                icon={<UserOutlined />}
+                placeholder="نام"
+                name={"name"}
+                defaultValue={editUser?.name + ""}
+                formState={formState}
+                register={register}
+                validations={{
+                  required: "نام اجباری است",
+                  minLength: {
+                    value: 3,
+                    message: "حداقل طول نام ۳ کاراکتر است",
+                  },
+                  pattern: {
+                    value: /^[a-zA-Z]+$/i,
+                    message: "نام فقط کاراکتر های انگلیسی باشد",
+                  },
+                }}
+              />
+            </div>
+            <div>
+              <CustomInput
+                icon={<MailOutlined />}
+                placeholder="ایمیل"
+                name={"email"}
+                defaultValue={editUser?.email + ""}
+                formState={formState}
+                register={register}
+                validations={{
+                  required: "ایمیل اجباری است",
+                  pattern: {
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                    message: "ایمیل معتبر نمیباشد",
+                  },
+                }}
+              />
+            </div>
+            <div>
+              <CustomInput
+                icon={<LockOutlined />}
+                placeholder="رمز عبور"
+                name={"password"}
+                formState={formState}
+                register={register}
+                validations={{
+                  minLength: {
+                    value: 6,
+                    message: "حداقل طول رمز عبور ۶ کاراکتر است",
+                  },
+                  maxLength: {
+                    value: 22,
+                    message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                  },
+                  pattern: {
+                    value: /^[a-zA-Z0-9_]{6,22}$/i,
+                    message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
+                  },
+                }}
+              />
+            </div>
+            <Button
+              type="primary"
+              htmlType="submit"
+              block
+              loading={submitLoading}
+              className={styles.submitBtn}
+              icon={<SendOutlined />}
+              disabled={
+                !formState.isDirty || !formState.isValid || submitLoading
+              }
+            >
+              ویرایش
+            </Button>
+          </form>
         </Modal>
         <div className={styles.headerContent}>
           <div className={styles.tableTitle}>

@@ -8,6 +8,7 @@ export default function CustomInput({
   formState,
   validations,
   register,
+  defaultValue,
 }: {
   icon: ReactNode;
   name: string;
@@ -15,6 +16,7 @@ export default function CustomInput({
   register: any;
   placeholder: string;
   validations: any;
+  defaultValue?: string;
 }) {
   return (
     <div>
@@ -24,6 +26,7 @@ export default function CustomInput({
           placeholder={placeholder}
           type={name}
           id={name}
+          value={defaultValue || ""}
           aria-invalid={formState.errors.name ? "true" : "false"}
           {...register(name, validations)}
         />

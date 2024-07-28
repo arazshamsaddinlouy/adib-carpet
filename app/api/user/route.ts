@@ -2,6 +2,7 @@ import { prisma } from "../lib/prisma";
 import * as Yup from "yup";
 import { SHA256 as sha256 } from "crypto-js";
 import { Prisma } from "@prisma/client";
+import bcrypt from "bcrypt";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 // We hash the user entered password using crypto.js
@@ -11,14 +12,25 @@ export const hashPassword = (password: string) => {
 export async function DELETE(req: NextRequest) {
   const body = await req.json();
   const errors = [];
-  if (!body.id) {
-    errors.push("شناسه اجباری است.");
-    return NextResponse.json({ errors }, { status: 400 });
+  if (body.id !== "1") {
+    const validationSchema = Yup.object().shape({
+      id: Yup.string().required("کلید اجباری است").min(3, "کلید صحیح نمیباشد"),
+    });
+    try {
+      await validationSchema.validate(body);
+    } catch (e: any) {
+      return NextResponse.json({ message: e.message }, { status: 400 });
+    }
+    if (!body.id) {
+      errors.push("شناسه اجباری است.");
+      return NextResponse.json({ errors }, { status: 400 });
+    }
   }
   if (body.id === "1") {
     errors.push("این کاربر پاک شدنی نیست");
     return NextResponse.json({ errors }, { status: 400 });
   }
+
   const deleteUsers = await prisma.user.deleteMany({
     where: { id: body.id },
   });
@@ -31,10 +43,15 @@ export async function POST(req: NextRequest) {
     let errors = [];
     const body = await req.json();
     const validationSchema = Yup.object().shape({
-      name: Yup.string().trim().required("نام اجباری است"),
+      name: Yup.string()
+        .trim()
+        .required("نام اجباری است")
+        .matches(/^[a-zA-Z]+$/i, "کلید صحیح نمیباشد"),
       password: Yup.string()
         .trim()
+        .matches(/^[a-zA-Z0-9_]{6,22}$/i, "رمز عبور صحیح نمیباشد")
         .min(6, "رمز عبور باید حداقل ۶ کاراکتر باشد")
+        .max(22, "رمز عبور حداکثر ۲۲ کاراکتر است")
         .required("رمز عبور اجباری است"),
       email: Yup.string().email("ایمیل صحیح نیست").required("ایمیل اجباری است"),
     });
@@ -51,7 +68,7 @@ export async function POST(req: NextRequest) {
         errors.push("کاربری با این ایمیل موجود است.");
         return NextResponse.json({ errors }, { status: 400 });
       }
-    } catch (e) {}
+    } catch (e: any) {}
     try {
       const user = await prisma.user.create({
         data: { ...body, password: bcrypt.hashSync(body.password, 10) },

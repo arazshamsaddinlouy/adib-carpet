@@ -69,8 +69,16 @@ export default function LoginPage() {
               {...register("password", {
                 required: "رمز عبور اجباری است",
                 minLength: {
-                  value: 5,
-                  message: "حداقل طول رمز عبور ۵ کاراکتر است",
+                  value: 6,
+                  message: "حداقل طول رمز عبور ۶ کاراکتر است",
+                },
+                maxLength: {
+                  value: 22,
+                  message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[a-zA-Z0-9_]{6,22}$/i,
+                  message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
                 },
               })}
             />
