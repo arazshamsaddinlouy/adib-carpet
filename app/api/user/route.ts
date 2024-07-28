@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       name: Yup.string()
         .trim()
         .required("نام اجباری است")
-        .matches(/^[a-zA-Z]+$/i, "کلید صحیح نمیباشد"),
+        .matches(/^[a-zA-Z\s]+$/i, "کلید صحیح نمیباشد"),
       password: Yup.string()
         .trim()
         .matches(/^[a-zA-Z0-9_]{6,22}$/i, "رمز عبور صحیح نمیباشد")
@@ -110,7 +110,7 @@ export async function PATCH(req: NextRequest) {
       name: Yup.string()
         .trim()
         .required("نام اجباری است")
-        .matches(/^[a-zA-Z]+$/i, "کلید صحیح نمیباشد"),
+        .matches(/^[a-zA-Z\s]+$/i, "کلید صحیح نمیباشد"),
       email: Yup.string().email("ایمیل صحیح نیست").required("ایمیل اجباری است"),
     };
     if (body.password && body.password.length > 0) {
@@ -144,7 +144,7 @@ export async function PATCH(req: NextRequest) {
     } catch (e: any) {}
     try {
       if (body.password) {
-        const user = await prisma.user.update({
+        const user = await prisma.user.updateMany({
           where: { id: body.id },
           data: { ...body, password: bcrypt.hashSync(body.password, 10) },
         });
@@ -153,7 +153,8 @@ export async function PATCH(req: NextRequest) {
       } else {
         const name = body.name;
         const email = body.email;
-        const user = await prisma.user.update({
+
+        const user = await prisma.user.updateMany({
           where: { id: body.id },
           data: {
             email: email,

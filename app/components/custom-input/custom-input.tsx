@@ -10,9 +10,6 @@ export default function CustomInput({
   formState,
   validations,
   register,
-  defaultValue,
-  setValue,
-  getValues,
 }: {
   icon: ReactNode;
   name: string;
@@ -20,17 +17,7 @@ export default function CustomInput({
   register: any;
   placeholder: string;
   validations: any;
-  defaultValue?: string;
-  setValue: any;
-  getValues: any;
 }) {
-  useEffect(() => {
-    if (defaultValue) {
-      setValue(name, defaultValue);
-    } else {
-      setValue(name, "");
-    }
-  }, [defaultValue]);
   return (
     <div>
       <div className={styles.rowForInput}>
@@ -39,10 +26,7 @@ export default function CustomInput({
           placeholder={placeholder}
           type={name}
           id={name}
-          onInput={(e) => {
-            setValue(name, (e.target as any).value);
-          }}
-          value={defaultValue ? getValues(name) : ""}
+          autoComplete={name === "password" ? "new-password" : "off"}
           aria-invalid={formState.errors[name] ? "true" : "false"}
           {...register(name, validations)}
         />

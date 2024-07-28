@@ -32,13 +32,13 @@ import { User } from "@prisma/client";
 import CustomInput from "@/app/components/custom-input/custom-input";
 
 export default function AdminUsers() {
-  const { register, handleSubmit, getValues, formState, setValue } =
+  const { register, handleSubmit, getValues, formState, setValue, resetField } =
     useForm<User>({
       mode: "onChange",
     });
-  const [editUser, setEditUser] = useState<User | undefined>();
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
+  const [editId, setEditId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const [dataSource, setDataSource] = useState<User[]>([]);
   const deleteUserAccount = (id: string) => {
@@ -98,6 +98,8 @@ export default function AdminUsers() {
   };
 
   const showAddAdminModal = () => {
+    setValue("name", "");
+    setValue("email", "");
     setIsAddAdminModalOpen(true);
   };
   const onSubmit: SubmitHandler<User> = (data) => {
@@ -137,9 +139,7 @@ export default function AdminUsers() {
   const onEditSubmit: SubmitHandler<User> = (data) => {
     const formValues = getValues();
     isSubmitLoading(true);
-    const id = dataSource.find(
-      (item: User) => item.email === formValues.email
-    )?.id;
+    const id = editId;
     const user: User = {
       id: id + "",
       name: formValues.name,
@@ -218,7 +218,10 @@ export default function AdminUsers() {
             className={styles.editBtn}
             type="primary"
             onClick={() => {
-              setEditUser(record);
+              setValue("name", record.name);
+              setValue("email", record.email);
+              setEditId(record.id);
+              resetField("password");
               showEditAdminModal();
             }}
           >
@@ -246,9 +249,7 @@ export default function AdminUsers() {
                 icon={<UserOutlined />}
                 placeholder="نام"
                 name={"name"}
-                setValue={setValue}
                 formState={formState}
-                getValues={getValues}
                 register={register}
                 validations={{
                   required: "نام اجباری است",
@@ -257,7 +258,7 @@ export default function AdminUsers() {
                     message: "حداقل طول نام ۳ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z]+$/i,
+                    value: /^[a-zA-Z\s]+$/i,
                     message: "نام فقط کاراکتر های انگلیسی باشد",
                   },
                 }}
@@ -268,9 +269,7 @@ export default function AdminUsers() {
                 icon={<MailOutlined />}
                 placeholder="ایمیل"
                 name={"email"}
-                setValue={setValue}
                 formState={formState}
-                getValues={getValues}
                 register={register}
                 validations={{
                   required: "ایمیل اجباری است",
@@ -286,9 +285,7 @@ export default function AdminUsers() {
                 icon={<LockOutlined />}
                 placeholder="رمز عبور"
                 name={"password"}
-                setValue={setValue}
                 formState={formState}
-                getValues={getValues}
                 register={register}
                 validations={{
                   required: "رمز عبور اجباری است",
@@ -338,10 +335,7 @@ export default function AdminUsers() {
                 icon={<UserOutlined />}
                 placeholder="نام"
                 name={"name"}
-                defaultValue={editUser?.name + ""}
                 formState={formState}
-                setValue={setValue}
-                getValues={getValues}
                 register={register}
                 validations={{
                   required: "نام اجباری است",
@@ -350,7 +344,7 @@ export default function AdminUsers() {
                     message: "حداقل طول نام ۳ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z]+$/i,
+                    value: /^[a-zA-Z\s]+$/i,
                     message: "نام فقط کاراکتر های انگلیسی باشد",
                   },
                 }}
@@ -361,10 +355,7 @@ export default function AdminUsers() {
                 icon={<MailOutlined />}
                 placeholder="ایمیل"
                 name={"email"}
-                defaultValue={editUser?.email + ""}
                 formState={formState}
-                getValues={getValues}
-                setValue={setValue}
                 register={register}
                 validations={{
                   required: "ایمیل اجباری است",
@@ -380,22 +371,15 @@ export default function AdminUsers() {
                 icon={<LockOutlined />}
                 placeholder="رمز عبور"
                 name={"password"}
-                defaultValue={""}
                 formState={formState}
-                setValue={setValue}
                 register={register}
-                getValues={getValues}
                 validations={{
-                  minLength: {
-                    value: 6,
-                    message: "حداقل طول رمز عبور ۶ کاراکتر است",
-                  },
                   maxLength: {
                     value: 22,
                     message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z0-9_]{6,22}$/i,
+                    value: /^[a-zA-Z0-9_]{0,22}$/i,
                     message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
                   },
                 }}
