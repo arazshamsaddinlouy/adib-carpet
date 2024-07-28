@@ -9,7 +9,7 @@ const nextConfig = {
     ],
   },
   env: {
-    NEXTAUTH_SECRET: "mQ46qpFwfE1BHuqMC+qlm19qBAD9fVPgh28werwe3ASFlAfnKjM=",
+    NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
     BASE_API_URL: process.env.BASE_API_URL,
   },
 };

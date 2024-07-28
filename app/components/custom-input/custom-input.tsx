@@ -17,17 +17,19 @@ export default function CustomInput({
   validations: any;
 }) {
   return (
-    <div className={styles.rowForInput}>
-      <span className={styles.prefix}>{icon}</span>
-      <input
-        placeholder={placeholder}
-        type={name}
-        id={name}
-        aria-invalid={formState.errors.name ? "true" : "false"}
-        {...register(name, validations)}
-      />
-      {formState.errors.name?.message && (
-        <span className={styles.error}>{formState.errors.name?.message}</span>
+    <div>
+      <div className={styles.rowForInput}>
+        <span className={styles.prefix}>{icon}</span>
+        <input
+          placeholder={placeholder}
+          type={name}
+          id={name}
+          aria-invalid={formState.errors.name ? "true" : "false"}
+          {...register(name, validations)}
+        />
+      </div>
+      {formState.errors[name]?.message && (
+        <span className={styles.error}>{formState.errors[name]?.message}</span>
       )}
     </div>
   );

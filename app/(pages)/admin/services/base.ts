@@ -28,7 +28,7 @@ export default function sendRequest(
   } else if (method === RequestMethods.PUT) {
     return axios.put(`${process.env.BASE_API_URL}${url}`, params);
   } else if (method === RequestMethods.DELETE) {
-    return axios.delete(`${process.env.BASE_API_URL}${url}`, params);
+    return axios.delete(`${process.env.BASE_API_URL}${url}`, { data: params });
   } else {
     return axios.get(
       `${process.env.BASE_API_URL}${url}${

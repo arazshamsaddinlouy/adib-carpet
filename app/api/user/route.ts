@@ -1,5 +1,5 @@
 import { prisma } from "../lib/prisma";
-import { NextApiRequest, NextApiResponse } from "next";
+import * as Yup from "yup";
 import { SHA256 as sha256 } from "crypto-js";
 import { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
@@ -8,21 +8,53 @@ import { getServerSession } from "next-auth";
 export const hashPassword = (password: string) => {
   return sha256(password).toString();
 };
-export async function DELETE(req: NextApiRequest) {}
+export async function DELETE(req: NextRequest) {
+  const body = await req.json();
+  const errors = [];
+  if (!body.id) {
+    errors.push("شناسه اجباری است.");
+    return NextResponse.json({ errors }, { status: 400 });
+  }
+  if (body.id === "1") {
+    errors.push("این کاربر پاک شدنی نیست");
+    return NextResponse.json({ errors }, { status: 400 });
+  }
+  const deleteUsers = await prisma.user.deleteMany({
+    where: { id: body.id },
+  });
+  return NextResponse.json({ deleteUsers }, { status: 200 });
+}
 // function to create user in our database
-export async function POST(req: NextApiRequest) {
+export async function POST(req: NextRequest) {
   const session = await getServerSession();
   if (session) {
     let errors = [];
-    const { name, email, password } = req.body;
-
-    if (password.length < 6) {
-      errors.push("password length should be more than 6 characters");
-      return NextResponse.json({ errors }, { status: 400 });
+    const body = await req.json();
+    const validationSchema = Yup.object().shape({
+      name: Yup.string().trim().required("نام اجباری است"),
+      password: Yup.string()
+        .trim()
+        .min(6, "رمز عبور باید حداقل ۶ کاراکتر باشد")
+        .required("رمز عبور اجباری است"),
+      email: Yup.string().email("ایمیل صحیح نیست").required("ایمیل اجباری است"),
+    });
+    try {
+      await validationSchema.validate(body);
+    } catch (e: any) {
+      return NextResponse.json({ message: e.message }, { status: 400 });
     }
     try {
+      const userExists = await prisma.user.findFirstOrThrow({
+        where: { email: body.email },
+      });
+      if (userExists) {
+        errors.push("کاربری با این ایمیل موجود است.");
+        return NextResponse.json({ errors }, { status: 400 });
+      }
+    } catch (e) {}
+    try {
       const user = await prisma.user.create({
-        data: { ...req.body, password: hashPassword(req.body.password) },
+        data: { ...body, password: bcrypt.hashSync(body.password, 10) },
       });
       return NextResponse.json({ user }, { status: 201 });
     } catch (e) {

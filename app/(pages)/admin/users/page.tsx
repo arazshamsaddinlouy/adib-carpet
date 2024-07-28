@@ -1,5 +1,6 @@
 "use client";
 
+import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import OtherPageLayout from "../../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
@@ -11,31 +12,58 @@ import {
   faUser,
   faPlus,
 } from "@fortawesome/free-solid-svg-icons";
-import { UserOutlined, MailOutlined, LockOutlined } from "@ant-design/icons";
+import {
+  UserOutlined,
+  MailOutlined,
+  LockOutlined,
+  SendOutlined,
+} from "@ant-design/icons";
 
-import { useForm, SubmitHandler, Controller } from "react-hook-form";
+import { useForm, SubmitHandler } from "react-hook-form";
 import { useEffect, useState } from "react";
-import { getAdmins } from "../services/admin";
+import { createAdmins, deleteUser, getAdmins } from "../services/admin";
 import { showToast } from "react-next-toast";
 import { User } from "@prisma/client";
 import CustomInput from "@/app/components/custom-input/custom-input";
-const content = (
-  <div>
-    <p>Content</p>
-    <p>Content</p>
-  </div>
-);
+
 export default function AdminUsers() {
   const { register, handleSubmit, getValues, formState } = useForm<User>({
     mode: "onChange",
   });
-  const onSubmit: SubmitHandler<User> = (data) => {
-    const formValues = getValues();
-  };
 
+  const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(true);
   const [dataSource, setDataSource] = useState<User[]>([]);
+  const deleteUserAccount = (id: string) => {
+    deleteUser(id)
+      .then((data) => {
+        if (data.status === 200 || data.status === 201) {
+          fetchAdmin();
+          showToast.success("کاربر حذف شد");
+        } else {
+          console.log(data);
+          showToast.error(data.data.errors[0]);
+        }
+      })
+      .catch((e) => {
+        console.log("error", e);
+        showToast.error(e.errors[0]);
+      });
+  };
+  const content = (id: string) => {
+    return (
+      <div>
+        آیا از حذف این کاربر اطمینان دارید؟
+        <div className={styles.removeRowBtn}>
+          <Button type="primary" onClick={() => deleteUserAccount(id)}>
+            بله
+          </Button>
+          <Button>خیر</Button>
+        </div>
+      </div>
+    );
+  };
   const [isAddAdminModalOpen, setIsAddAdminModalOpen] =
     useState<boolean>(false);
   const [isEditAdminModalOpen, setIsEditAdminModalOpen] =
@@ -53,10 +81,6 @@ export default function AdminUsers() {
     setIsEditAdminModalOpen(false);
   };
 
-  const showAddAdminModal = () => {
-    setIsAddAdminModalOpen(true);
-  };
-
   const handleAddAdminOk = () => {
     setIsAddAdminModalOpen(false);
   };
@@ -65,7 +89,32 @@ export default function AdminUsers() {
     setIsAddAdminModalOpen(false);
   };
 
-  useEffect(() => {
+  const showAddAdminModal = () => {
+    setIsAddAdminModalOpen(true);
+  };
+  const onSubmit: SubmitHandler<User> = (data) => {
+    const formValues = getValues();
+    isSubmitLoading(true);
+    const user: User = {
+      id: uuidv4(),
+      name: formValues.name,
+      email: formValues.email,
+      password: formValues.password,
+      emailVerified: new Date(),
+      image: "",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    createAdmins(user).then((data) => {
+      if (data.status === 200 || data.status === 201) {
+        isSubmitLoading(false);
+        setIsAddAdminModalOpen(false);
+        showToast.success("ادمین با موفیت اضافه شد.");
+        fetchAdmin();
+      }
+    });
+  };
+  const fetchAdmin = () => {
     setLoading(true);
     getAdmins(page)
       .then(({ data }: { data: { data: User[] } }) => {
@@ -76,6 +125,9 @@ export default function AdminUsers() {
         showToast.error("خطا در بارگذاری اطلاعات");
         setLoading(false);
       });
+  };
+  useEffect(() => {
+    fetchAdmin();
   }, [page]);
 
   const columns = [
@@ -93,9 +145,13 @@ export default function AdminUsers() {
       title: "Actions",
       dataIndex: "actions",
       key: "actions",
-      render: () => (
+      render: (text: string, record: User) => (
         <div className={styles.btnsWrapper}>
-          <Popover content={content} title="حذف کاربر" trigger="click">
+          <Popover
+            content={() => content(record.id)}
+            title="حذف کاربر"
+            trigger="click"
+          >
             <Button className={styles.deleteBtn} type="dashed">
               <FontAwesomeIcon icon={faRemove} />
               حذف
@@ -122,6 +178,7 @@ export default function AdminUsers() {
           open={isAddAdminModalOpen}
           onOk={handleAddAdminOk}
           onCancel={handleAddAdminCancel}
+          footer={null}
         >
           <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
             <div>
@@ -176,12 +233,19 @@ export default function AdminUsers() {
                 }}
               />
             </div>
-            <button
-              type="submit"
-              disabled={!formState.isDirty || !formState.isValid}
+            <Button
+              type="primary"
+              htmlType="submit"
+              block
+              loading={submitLoading}
+              className={styles.submitBtn}
+              icon={<SendOutlined />}
+              disabled={
+                !formState.isDirty || !formState.isValid || submitLoading
+              }
             >
               ورود
-            </button>
+            </Button>
           </form>
         </Modal>
         <Modal
