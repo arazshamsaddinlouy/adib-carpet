@@ -21,15 +21,21 @@ import {
 
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useEffect, useState } from "react";
-import { createAdmins, deleteUser, getAdmins } from "../services/admin";
+import {
+  createAdmins,
+  deleteUser,
+  getAdmins,
+  updateAdmins,
+} from "../services/admin";
 import { showToast } from "react-next-toast";
 import { User } from "@prisma/client";
 import CustomInput from "@/app/components/custom-input/custom-input";
 
 export default function AdminUsers() {
-  const { register, handleSubmit, getValues, formState } = useForm<User>({
-    mode: "onChange",
-  });
+  const { register, handleSubmit, getValues, formState, setValue } =
+    useForm<User>({
+      mode: "onChange",
+    });
   const [editUser, setEditUser] = useState<User | undefined>();
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
@@ -128,6 +134,43 @@ export default function AdminUsers() {
         );
       });
   };
+  const onEditSubmit: SubmitHandler<User> = (data) => {
+    const formValues = getValues();
+    isSubmitLoading(true);
+    const id = dataSource.find(
+      (item: User) => item.email === formValues.email
+    )?.id;
+    const user: User = {
+      id: id + "",
+      name: formValues.name,
+      email: formValues.email,
+      password: formValues.password,
+      emailVerified: new Date(),
+      image: "",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    updateAdmins(user)
+      .then((data) => {
+        isSubmitLoading(false);
+        if (data.status === 200 || data.status === 201) {
+          isSubmitLoading(false);
+          setIsEditAdminModalOpen(false);
+          showToast.success("ادمین با موفیت ویرایش شد.");
+          fetchAdmin();
+        } else {
+          showToast.error(data.data.message);
+        }
+      })
+      .catch((e) => {
+        isSubmitLoading(false);
+        showToast.error(
+          e?.response?.data?.errors
+            ? e?.response?.data?.errors[0]
+            : e.response.data.message
+        );
+      });
+  };
   const fetchAdmin = () => {
     setLoading(true);
     getAdmins(page)
@@ -203,7 +246,9 @@ export default function AdminUsers() {
                 icon={<UserOutlined />}
                 placeholder="نام"
                 name={"name"}
+                setValue={setValue}
                 formState={formState}
+                getValues={getValues}
                 register={register}
                 validations={{
                   required: "نام اجباری است",
@@ -223,7 +268,9 @@ export default function AdminUsers() {
                 icon={<MailOutlined />}
                 placeholder="ایمیل"
                 name={"email"}
+                setValue={setValue}
                 formState={formState}
+                getValues={getValues}
                 register={register}
                 validations={{
                   required: "ایمیل اجباری است",
@@ -239,7 +286,9 @@ export default function AdminUsers() {
                 icon={<LockOutlined />}
                 placeholder="رمز عبور"
                 name={"password"}
+                setValue={setValue}
                 formState={formState}
+                getValues={getValues}
                 register={register}
                 validations={{
                   required: "رمز عبور اجباری است",
@@ -278,8 +327,12 @@ export default function AdminUsers() {
           open={isEditAdminModalOpen}
           onOk={handleEditAdminOk}
           onCancel={handleEditAdminCancel}
+          footer={null}
         >
-          <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
+          <form
+            className={styles.loginForm}
+            onSubmit={handleSubmit(onEditSubmit)}
+          >
             <div>
               <CustomInput
                 icon={<UserOutlined />}
@@ -287,6 +340,8 @@ export default function AdminUsers() {
                 name={"name"}
                 defaultValue={editUser?.name + ""}
                 formState={formState}
+                setValue={setValue}
+                getValues={getValues}
                 register={register}
                 validations={{
                   required: "نام اجباری است",
@@ -308,6 +363,8 @@ export default function AdminUsers() {
                 name={"email"}
                 defaultValue={editUser?.email + ""}
                 formState={formState}
+                getValues={getValues}
+                setValue={setValue}
                 register={register}
                 validations={{
                   required: "ایمیل اجباری است",
@@ -323,8 +380,11 @@ export default function AdminUsers() {
                 icon={<LockOutlined />}
                 placeholder="رمز عبور"
                 name={"password"}
+                defaultValue={""}
                 formState={formState}
+                setValue={setValue}
                 register={register}
+                getValues={getValues}
                 validations={{
                   minLength: {
                     value: 6,

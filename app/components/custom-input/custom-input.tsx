@@ -1,5 +1,7 @@
+"use client";
+
 import styles from "./custom-input.module.scss";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 export default function CustomInput({
   icon,
@@ -9,6 +11,8 @@ export default function CustomInput({
   validations,
   register,
   defaultValue,
+  setValue,
+  getValues,
 }: {
   icon: ReactNode;
   name: string;
@@ -17,7 +21,16 @@ export default function CustomInput({
   placeholder: string;
   validations: any;
   defaultValue?: string;
+  setValue: any;
+  getValues: any;
 }) {
+  useEffect(() => {
+    if (defaultValue) {
+      setValue(name, defaultValue);
+    } else {
+      setValue(name, "");
+    }
+  }, [defaultValue]);
   return (
     <div>
       <div className={styles.rowForInput}>
@@ -26,8 +39,11 @@ export default function CustomInput({
           placeholder={placeholder}
           type={name}
           id={name}
-          value={defaultValue || ""}
-          aria-invalid={formState.errors.name ? "true" : "false"}
+          onInput={(e) => {
+            setValue(name, (e.target as any).value);
+          }}
+          value={defaultValue ? getValues(name) : ""}
+          aria-invalid={formState.errors[name] ? "true" : "false"}
           {...register(name, validations)}
         />
       </div>

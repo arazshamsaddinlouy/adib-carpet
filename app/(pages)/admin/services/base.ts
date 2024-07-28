@@ -4,6 +4,7 @@ export enum RequestMethods {
   POST = "post",
   GET = "get",
   PUT = "put",
+  PATCH = "patch",
 }
 export const objectToQueryString = (queryParameters: any) => {
   return queryParameters
@@ -27,6 +28,8 @@ export default function sendRequest(
     return axios.post(`${process.env.BASE_API_URL}${url}`, params);
   } else if (method === RequestMethods.PUT) {
     return axios.put(`${process.env.BASE_API_URL}${url}`, params);
+  } else if (method === RequestMethods.PATCH) {
+    return axios.patch(`${process.env.BASE_API_URL}${url}`, params);
   } else if (method === RequestMethods.DELETE) {
     return axios.delete(`${process.env.BASE_API_URL}${url}`, { data: params });
   } else {

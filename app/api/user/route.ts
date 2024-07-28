@@ -105,18 +105,23 @@ export async function PATCH(req: NextRequest) {
   if (session) {
     let errors = [];
     const body = await req.json();
-    const validationSchema = Yup.object().shape({
+    const schema: any = {
       id: Yup.string().trim().required("کلید اجباری است"),
       name: Yup.string()
         .trim()
         .required("نام اجباری است")
         .matches(/^[a-zA-Z]+$/i, "کلید صحیح نمیباشد"),
-      password: Yup.string()
+      email: Yup.string().email("ایمیل صحیح نیست").required("ایمیل اجباری است"),
+    };
+    if (body.password && body.password.length > 0) {
+      schema.password = Yup.string()
         .trim()
         .matches(/^[a-zA-Z0-9_]{6,22}$/i, "رمز عبور صحیح نمیباشد")
         .min(6, "رمز عبور باید حداقل ۶ کاراکتر باشد")
-        .max(22, "رمز عبور حداکثر ۲۲ کاراکتر است"),
-      email: Yup.string().email("ایمیل صحیح نیست").required("ایمیل اجباری است"),
+        .max(22, "رمز عبور حداکثر ۲۲ کاراکتر است");
+    }
+    const validationSchema = Yup.object().shape({
+      ...schema,
     });
     try {
       await validationSchema.validate(body);
@@ -130,6 +135,11 @@ export async function PATCH(req: NextRequest) {
       if (!userExists) {
         errors.push("کاربر موجود نیست.");
         return NextResponse.json({ errors }, { status: 400 });
+      } else {
+        if (userExists.id !== body.id) {
+          errors.push("ایمیل قبلا ثبت شده است");
+          return NextResponse.json({ errors }, { status: 400 });
+        }
       }
     } catch (e: any) {}
     try {

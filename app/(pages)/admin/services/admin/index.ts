@@ -12,3 +12,7 @@ export const deleteUser = (id: string) => {
 export const createAdmins = (user: User) => {
   return sendRequest("/user", RequestMethods.POST, { ...user });
 };
+
+export const updateAdmins = (user: User) => {
+  return sendRequest("/user", RequestMethods.PATCH, { ...user });
+};
