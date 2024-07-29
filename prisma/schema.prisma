@@ -55,6 +55,16 @@ model VerificationRequest {
   @@unique([identifier, token])
 }
 
+model Article {
+  id            String    @id @default(cuid())
+  title         String
+  brief         String   
+  content       String
+  image         String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
 generator client {
   provider = "prisma-client-js"
 }

@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       name: Yup.string()
         .trim()
         .required("نام اجباری است")
-        .matches(/^[a-zA-Z\s]+$/i, "کلید صحیح نمیباشد"),
+        .matches(/@"^([\u0600-\u06FF]+\s?)+$"/, "نام صحیح نمیباشد"),
       password: Yup.string()
         .trim()
         .matches(/^[a-zA-Z0-9_]{6,22}$/i, "رمز عبور صحیح نمیباشد")
@@ -110,7 +110,7 @@ export async function PATCH(req: NextRequest) {
       name: Yup.string()
         .trim()
         .required("نام اجباری است")
-        .matches(/^[a-zA-Z\s]+$/i, "کلید صحیح نمیباشد"),
+        .matches(/@"^([\u0600-\u06FF]+\s?)+$"/, "نام صحیح نمیباشد"),
       email: Yup.string().email("ایمیل صحیح نیست").required("ایمیل اجباری است"),
     };
     if (body.password && body.password.length > 0) {

@@ -1,6 +1,15 @@
 // lib/prisma.ts
 import { PrismaClient } from "@prisma/client";
-import { pagination } from "prisma-extension-pagination";
+import { paginate } from "prisma-extension-pagination";
 
-const prisma = new PrismaClient().$extends(pagination());
+const prisma = new PrismaClient().$extends({
+  model: {
+    user: {
+      paginate,
+    },
+    article: {
+      paginate,
+    },
+  },
+});
 export { prisma };

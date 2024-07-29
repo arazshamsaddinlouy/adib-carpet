@@ -46,7 +46,7 @@ export default function AdminUsers() {
       .then((data) => {
         if (data.status === 200 || data.status === 201) {
           fetchAdmin();
-          showToast.success("کاربر حذف شد");
+          showToast.success("مدیر حذف شد");
         } else {
           showToast.error(data.data.message);
         }
@@ -62,7 +62,7 @@ export default function AdminUsers() {
   const content = (id: string) => {
     return (
       <div>
-        آیا از حذف این کاربر اطمینان دارید؟
+        آیا از حذف این مدیر اطمینان دارید؟
         <div className={styles.removeRowBtn}>
           <Button type="primary" onClick={() => deleteUserAccount(id)}>
             بله
@@ -199,14 +199,14 @@ export default function AdminUsers() {
       key: "email",
     },
     {
-      title: "Actions",
+      title: "عملیات",
       dataIndex: "actions",
       key: "actions",
       render: (text: string, record: User) => (
         <div className={styles.btnsWrapper}>
           <Popover
             content={() => content(record.id)}
-            title="حذف کاربر"
+            title="حذف مدیر"
             trigger="click"
           >
             <Button className={styles.deleteBtn} type="dashed">
@@ -258,8 +258,8 @@ export default function AdminUsers() {
                     message: "حداقل طول نام ۳ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z\s]+$/i,
-                    message: "نام فقط کاراکتر های انگلیسی باشد",
+                    value: /@"^([\u0600-\u06FF]+\s?)+$"/,
+                    message: "نام فقط کاراکتر های فارسی باشد",
                   },
                 }}
               />
@@ -320,7 +320,7 @@ export default function AdminUsers() {
           </form>
         </Modal>
         <Modal
-          title="ویرایش کاربر"
+          title="ویرایش مدیر"
           open={isEditAdminModalOpen}
           onOk={handleEditAdminOk}
           onCancel={handleEditAdminCancel}
@@ -344,8 +344,8 @@ export default function AdminUsers() {
                     message: "حداقل طول نام ۳ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z\s]+$/i,
-                    message: "نام فقط کاراکتر های انگلیسی باشد",
+                    value: /@"^([\u0600-\u06FF]+\s?)+$"/,
+                    message: "نام فقط کاراکتر های فارسی باشد",
                   },
                 }}
               />
