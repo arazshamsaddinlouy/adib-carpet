@@ -273,7 +273,7 @@ export default function AdminArticles() {
                     message: "حداقل طول عنوان ۶۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /@"^([\u0600-\u06FFa-zA-Z0-9]+\s?)+$"/,
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
                     message: "عنوان صحیح نمیباشد",
                   },
                 }}
@@ -297,8 +297,8 @@ export default function AdminArticles() {
                     message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /@"^([\u0600-\u06FFa-zA-Z0-9]+\s?)+$"/,
-                    message: "خلاصه صحیح نمیباشد",
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
+                    message: "عنوان صحیح نمیباشد",
                   },
                 }}
               />
@@ -317,8 +317,8 @@ export default function AdminArticles() {
                     message: "حداقل طول توضیحات ۲۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /@"^([\u0600-\u06FFa-zA-Z0-9]+\s?)+$"/,
-                    message: "خلاصه صحیح نمیباشد",
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
+                    message: "عنوان صحیح نمیباشد",
                   },
                 }}
               />
