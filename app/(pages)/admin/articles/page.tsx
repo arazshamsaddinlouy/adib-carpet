@@ -34,7 +34,7 @@ import CustomTextArea from "@/app/components/custom-textarea/custom-textarea";
 import ImageUploader from "@/app/components/image-uploader/image-uploader";
 
 export default function AdminArticles() {
-  const { register, handleSubmit, getValues, formState, setValue, resetField } =
+  const { register, handleSubmit, getValues, formState, setValue } =
     useForm<Article>({
       mode: "onChange",
     });
