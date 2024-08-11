@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { PlusOutlined } from "@ant-design/icons";
-import { Image, Upload } from "antd";
+import { Upload } from "antd";
 import type { GetProp, UploadFile, UploadProps } from "antd";
+import { removeFile } from "@/app/(pages)/admin/services/upload";
+import { showToast } from "react-next-toast";
 
 type FileType = Parameters<GetProp<UploadProps, "beforeUpload">>[0];
 
@@ -13,7 +15,7 @@ const getBase64 = (file: FileType): Promise<string> =>
     reader.onerror = (error) => reject(error);
   });
 
-const ImageUploader = () => {
+const ImageUploader = ({ fileUploaded }: { fileUploaded: Function }) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
   const [fileList, setFileList] = useState<UploadFile[]>([]);
@@ -27,11 +29,21 @@ const ImageUploader = () => {
     setPreviewOpen(true);
   };
 
-  const handleChange: UploadProps["onChange"] = ({ fileList: newFileList }) =>
-    setFileList(newFileList);
-
+  const handleChange: UploadProps["onChange"] = (info) => {
+    if (info.file.status === "done") {
+      fileUploaded(info.file.response.data.filename);
+    }
+    setFileList(info.fileList);
+  };
   const onRemove: UploadProps["onRemove"] = (file) => {
-    file.response.data.filename;
+    const fileName = file.response.data.filename;
+    removeFile(fileName)
+      .then(() => {
+        showToast.success("فایل حذف شد!");
+      })
+      .catch((e) => {
+        showToast.error("خطا در حذف فایل");
+      });
   };
   const uploadButton = (
     <button style={{ border: 0, background: "none" }} type="button">
@@ -48,7 +60,7 @@ const ImageUploader = () => {
         onChange={handleChange}
         onRemove={onRemove}
       >
-        {fileList.length >= 8 ? null : uploadButton}
+        {fileList.length >= 1 ? null : uploadButton}
       </Upload>
     </>
   );

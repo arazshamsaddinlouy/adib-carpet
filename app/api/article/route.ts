@@ -40,20 +40,26 @@ export async function DELETE(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const session = await getServerSession();
   if (session) {
-    let errors = [];
     const body = await req.json();
     const validationSchema = Yup.object().shape({
-      name: Yup.string()
+      title: Yup.string()
         .trim()
-        .required("نام اجباری است")
-        .matches(/^[a-zA-Z\s]+$/i, "کلید صحیح نمیباشد"),
-      password: Yup.string()
+        .required("عنوان اجباری است")
+        .min(3, "حداقل کاراکتر عنوان ۳ میباشد")
+        .max(60, "حداکثر کاراکتر عنوان ۶۰ میباشد.")
+        .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i, "عنوان صحیح نمیباشد"),
+      brief: Yup.string()
         .trim()
-        .matches(/^[a-zA-Z0-9_]{6,22}$/i, "رمز عبور صحیح نمیباشد")
-        .min(6, "رمز عبور باید حداقل ۶ کاراکتر باشد")
-        .max(22, "رمز عبور حداکثر ۲۲ کاراکتر است")
-        .required("رمز عبور اجباری است"),
-      email: Yup.string().email("ایمیل صحیح نیست").required("ایمیل اجباری است"),
+        .required("خلاصه اجباری است")
+        .min(20, "حداقل کاراکتر خلاصه ۲۰ میباشد")
+        .max(200, "حداکثر کاراکتر خلاصه ۲۰۰ میباشد.")
+        .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i, "خلاصه صحیح نمیباشد"),
+      content: Yup.string()
+        .trim()
+        .required("توضیحات اجباری است")
+        .min(20, "حداقل کاراکتر توضیحات ۲۰ میباشد")
+        .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i, "توضیحات صحیح نمیباشد"),
+      image: Yup.string().trim().required("تصویر"),
     });
     try {
       await validationSchema.validate(body);
@@ -61,17 +67,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: e.message }, { status: 400 });
     }
     try {
-      const userExists = await prisma.user.findFirstOrThrow({
-        where: { email: body.email },
-      });
-      if (userExists) {
-        errors.push("کاربری با این ایمیل موجود است.");
-        return NextResponse.json({ errors }, { status: 400 });
-      }
-    } catch (e: any) {}
-    try {
-      const user = await prisma.user.create({
-        data: { ...body, password: bcrypt.hashSync(body.password, 10) },
+      const user = await prisma.article.create({
+        data: { ...body },
       });
       return NextResponse.json({ user }, { status: 201 });
     } catch (e) {

@@ -32,6 +32,7 @@ import { Article } from "@prisma/client";
 import CustomInput from "@/app/components/custom-input/custom-input";
 import CustomTextArea from "@/app/components/custom-textarea/custom-textarea";
 import ImageUploader from "@/app/components/image-uploader/image-uploader";
+import Image from "next/image";
 
 export default function AdminArticles() {
   const { register, handleSubmit, getValues, formState, setValue } =
@@ -158,7 +159,7 @@ export default function AdminArticles() {
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsEditAdminModalOpen(false);
-          showToast.success("مقاله با موفیت ویرایش شد.");
+          showToast.success("مقاله با موفقیت ویرایش شد.");
           fetchAdmin();
         } else {
           showToast.error(data.data.message);
@@ -172,6 +173,9 @@ export default function AdminArticles() {
             : e.response.data.message
         );
       });
+  };
+  const fileUploaded = (fileName: string) => {
+    setValue("image", fileName);
   };
   const fetchAdmin = () => {
     setLoading(true);
@@ -194,6 +198,17 @@ export default function AdminArticles() {
       title: "عکس",
       dataIndex: "image",
       key: "image",
+      render: (text: string, record: Article) => {
+        return (
+          <Image
+            src={`/uploads/${record.image}`}
+            alt={record.title}
+            width={75}
+            height={75}
+            className={styles.imageTableRow}
+          />
+        );
+      },
     },
     {
       title: "عنوان",
@@ -253,7 +268,7 @@ export default function AdminArticles() {
         >
           <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
             <div>
-              <ImageUploader />
+              <ImageUploader fileUploaded={fileUploaded} />
             </div>
             <div>
               <CustomInput
@@ -318,7 +333,7 @@ export default function AdminArticles() {
                   },
                   pattern: {
                     value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
-                    message: "عنوان صحیح نمیباشد",
+                    message: "توضیحات صحیح نمیباشد",
                   },
                 }}
               />
