@@ -48,7 +48,7 @@ export default function AdminArticles() {
     deleteArticle(id)
       .then((data) => {
         if (data.status === 200 || data.status === 201) {
-          fetchAdmin();
+          fetchArticle();
           showToast.success("مقاله حذف شد");
         } else {
           showToast.error(data.data.message);
@@ -125,8 +125,12 @@ export default function AdminArticles() {
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsAddAdminModalOpen(false);
-          showToast.success("مقاله با موفیت اضافه شد.");
-          fetchAdmin();
+          setValue("title", "");
+          setValue("brief", "");
+          setValue("content", "");
+          setValue("image", "");
+          showToast.success("مقاله با موفقیت اضافه شد.");
+          fetchArticle();
         } else {
           showToast.error(data.data.message);
         }
@@ -160,7 +164,7 @@ export default function AdminArticles() {
           isSubmitLoading(false);
           setIsEditAdminModalOpen(false);
           showToast.success("مقاله با موفقیت ویرایش شد.");
-          fetchAdmin();
+          fetchArticle();
         } else {
           showToast.error(data.data.message);
         }
@@ -177,7 +181,7 @@ export default function AdminArticles() {
   const fileUploaded = (fileName: string) => {
     setValue("image", fileName);
   };
-  const fetchAdmin = () => {
+  const fetchArticle = () => {
     setLoading(true);
     getArticles(page)
       .then(({ data }: { data: { data: Article[] } }) => {
@@ -190,7 +194,7 @@ export default function AdminArticles() {
       });
   };
   useEffect(() => {
-    fetchAdmin();
+    fetchArticle();
   }, [page]);
 
   const columns = [
@@ -365,56 +369,72 @@ export default function AdminArticles() {
             onSubmit={handleSubmit(onEditSubmit)}
           >
             <div>
+              <ImageUploader fileUploaded={fileUploaded} />
+            </div>
+            <div>
               <CustomInput
                 icon={<UserOutlined />}
-                placeholder="نام"
-                name={"name"}
+                placeholder="عنوان"
+                name={"title"}
                 formState={formState}
                 register={register}
                 validations={{
-                  required: "نام اجباری است",
+                  required: "عنوان اجباری است",
                   minLength: {
                     value: 3,
-                    message: "حداقل طول نام ۳ کاراکتر است",
+                    message: "حداقل طول عنوان ۳ کاراکتر است",
                   },
-                  pattern: {
-                    value: /^[a-zA-Z\s]+$/i,
-                    message: "نام فقط کاراکتر های انگلیسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<MailOutlined />}
-                placeholder="ایمیل"
-                name={"email"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "ایمیل اجباری است",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "ایمیل معتبر نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockOutlined />}
-                placeholder="رمز عبور"
-                name={"password"}
-                formState={formState}
-                register={register}
-                validations={{
                   maxLength: {
-                    value: 22,
-                    message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                    value: 60,
+                    message: "حداقل طول عنوان ۶۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z0-9_]{0,22}$/i,
-                    message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                    message: "عنوان صحیح نمیباشد",
+                  },
+                }}
+              />
+            </div>
+            <div>
+              <CustomTextArea
+                icon={<MailOutlined />}
+                placeholder="خلاصه"
+                name={"brief"}
+                formState={formState}
+                register={register}
+                validations={{
+                  required: "خلاصه اجباری است",
+                  minLength: {
+                    value: 20,
+                    message: "حداقل طول خلاصه ۲۰ کاراکتر است",
+                  },
+                  maxLength: {
+                    value: 200,
+                    message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
+                  },
+                  pattern: {
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
+                    message: "عنوان صحیح نمیباشد",
+                  },
+                }}
+              />
+            </div>
+            <div>
+              <CustomTextArea
+                icon={<MailOutlined />}
+                placeholder="توضیحات"
+                name={"content"}
+                formState={formState}
+                register={register}
+                validations={{
+                  required: "توضیحات اجباری است",
+                  minLength: {
+                    value: 20,
+                    message: "حداقل طول توضیحات ۲۰ کاراکتر است",
+                  },
+                  pattern: {
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
+                    message: "توضیحات صحیح نمیباشد",
                   },
                 }}
               />
@@ -430,7 +450,7 @@ export default function AdminArticles() {
                 !formState.isDirty || !formState.isValid || submitLoading
               }
             >
-              ویرایش
+              ثبت
             </Button>
           </form>
         </Modal>

@@ -121,7 +121,7 @@ export default function AdminUsers() {
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsAddAdminModalOpen(false);
-          showToast.success("ادمین با موفیت اضافه شد.");
+          showToast.success("ادمین با موفقیت اضافه شد.");
           fetchAdmin();
         } else {
           showToast.error(data.data.message);
@@ -156,7 +156,7 @@ export default function AdminUsers() {
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsEditAdminModalOpen(false);
-          showToast.success("ادمین با موفیت ویرایش شد.");
+          showToast.success("ادمین با موفقیت ویرایش شد.");
           fetchAdmin();
         } else {
           showToast.error(data.data.message);
