@@ -15,7 +15,13 @@ const getBase64 = (file: FileType): Promise<string> =>
     reader.onerror = (error) => reject(error);
   });
 
-const ImageUploader = ({ fileUploaded }: { fileUploaded: Function }) => {
+const ImageUploader = ({
+  fileUploaded,
+  prefix,
+}: {
+  fileUploaded: Function;
+  prefix?: string;
+}) => {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
   const [fileList, setFileList] = useState<UploadFile[]>([]);
@@ -54,7 +60,7 @@ const ImageUploader = ({ fileUploaded }: { fileUploaded: Function }) => {
   return (
     <>
       <Upload
-        action="/api/upload"
+        action={`/api/${prefix}/upload`}
         listType="picture-card"
         onPreview={handlePreview}
         onChange={handleChange}

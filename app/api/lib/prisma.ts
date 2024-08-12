@@ -7,6 +7,9 @@ const prisma = new PrismaClient().$extends({
     user: {
       paginate,
     },
+    gallery: {
+      paginate,
+    },
     article: {
       paginate,
     },

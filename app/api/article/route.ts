@@ -1,15 +1,11 @@
 import { prisma } from "../lib/prisma";
 import * as Yup from "yup";
-import { SHA256 as sha256 } from "crypto-js";
 import { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import path from "path";
 import { unlink } from "fs/promises";
 
-export const hashPassword = (password: string) => {
-  return sha256(password).toString();
-};
 export async function DELETE(req: NextRequest) {
   const body = await req.json();
   const errors = [];
@@ -42,7 +38,9 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ errors }, { status: 400 });
   }
   try {
-    unlink(path.join(process.cwd(), "public/uploads/" + article.image));
+    unlink(
+      path.join(process.cwd(), "public/uploads/articles/" + article.image)
+    );
   } catch (e) {}
   const deleteArticles = await prisma.article.deleteMany({
     where: { id: body.id },
@@ -146,7 +144,9 @@ export async function PATCH(req: NextRequest) {
       );
     }
     try {
-      unlink(path.join(process.cwd(), "public/uploads/" + article.image));
+      unlink(
+        path.join(process.cwd(), "public/uploads/articles/" + article.image)
+      );
     } catch (e) {}
     try {
       const article = await prisma.article.updateMany({

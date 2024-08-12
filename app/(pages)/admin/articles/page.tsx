@@ -205,7 +205,7 @@ export default function AdminArticles() {
       render: (text: string, record: Article) => {
         return (
           <Image
-            src={`/uploads/${record.image}`}
+            src={`/uploads/articles/${record.image}`}
             alt={record.title}
             width={75}
             height={75}
@@ -272,7 +272,7 @@ export default function AdminArticles() {
         >
           <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
             <div>
-              <ImageUploader fileUploaded={fileUploaded} />
+              <ImageUploader fileUploaded={fileUploaded} prefix="article" />
             </div>
             <div>
               <CustomInput
@@ -369,7 +369,7 @@ export default function AdminArticles() {
             onSubmit={handleSubmit(onEditSubmit)}
           >
             <div>
-              <ImageUploader fileUploaded={fileUploaded} />
+              <ImageUploader fileUploaded={fileUploaded} prefix="article" />
             </div>
             <div>
               <CustomInput
