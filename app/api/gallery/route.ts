@@ -39,7 +39,7 @@ export async function DELETE(req: NextRequest) {
   }
   try {
     unlink(
-      path.join(process.cwd(), "public/uploads/gallerys/" + gallery.image)
+      path.join(process.cwd(), "public/uploads/galleries/" + gallery.image)
     );
   } catch (e) {}
   const deletegallerys = await prisma.gallery.deleteMany({
@@ -123,7 +123,7 @@ export async function PATCH(req: NextRequest) {
     }
     try {
       unlink(
-        path.join(process.cwd(), "public/uploads/gallerys/" + gallery.image)
+        path.join(process.cwd(), "public/uploads/galleries/" + gallery.image)
       );
     } catch (e) {}
     try {

@@ -97,8 +97,6 @@ export default function AdminGalleries() {
 
   const showAddAdminModal = () => {
     setValue("title", "");
-    setValue("brief", "");
-    setValue("content", "");
     setValue("image", "");
     setIsAddAdminModalOpen(true);
   };
@@ -119,8 +117,6 @@ export default function AdminGalleries() {
           isSubmitLoading(false);
           setIsAddAdminModalOpen(false);
           setValue("title", "");
-          setValue("brief", "");
-          setValue("content", "");
           setValue("image", "");
           showToast.success("گالری با موفقیت اضافه شد.");
           fetchGalleries();
@@ -236,8 +232,6 @@ export default function AdminGalleries() {
             type="primary"
             onClick={() => {
               setValue("title", record.title);
-              setValue("brief", record.brief);
-              setValue("content", record.content);
               setValue("image", record.image);
               setEditId(record.id);
               showEditAdminModal();
@@ -263,7 +257,7 @@ export default function AdminGalleries() {
         >
           <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
             <div>
-              <ImageUploader fileUploaded={fileUploaded} prefix="galleries" />
+              <ImageUploader fileUploaded={fileUploaded} prefix="gallery" />
             </div>
             <div>
               <CustomInput
@@ -285,50 +279,6 @@ export default function AdminGalleries() {
                   pattern: {
                     value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
                     message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="خلاصه"
-                name={"brief"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "خلاصه اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول خلاصه ۲۰ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 200,
-                    message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
-                    message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="توضیحات"
-                name={"content"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "توضیحات اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول توضیحات ۲۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
-                    message: "توضیحات صحیح نمیباشد",
                   },
                 }}
               />
@@ -360,7 +310,7 @@ export default function AdminGalleries() {
             onSubmit={handleSubmit(onEditSubmit)}
           >
             <div>
-              <ImageUploader fileUploaded={fileUploaded} prefix="galleries" />
+              <ImageUploader fileUploaded={fileUploaded} prefix="gallery" />
             </div>
             <div>
               <CustomInput
@@ -382,50 +332,6 @@ export default function AdminGalleries() {
                   pattern: {
                     value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
                     message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="خلاصه"
-                name={"brief"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "خلاصه اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول خلاصه ۲۰ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 200,
-                    message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
-                    message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="توضیحات"
-                name={"content"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "توضیحات اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول توضیحات ۲۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
-                    message: "توضیحات صحیح نمیباشد",
                   },
                 }}
               />
