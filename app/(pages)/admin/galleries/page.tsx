@@ -12,44 +12,39 @@ import {
   faFileAlt,
   faPlus,
 } from "@fortawesome/free-solid-svg-icons";
-import {
-  UserOutlined,
-  MailOutlined,
-  LockOutlined,
-  SendOutlined,
-} from "@ant-design/icons";
+import { UserOutlined, MailOutlined, SendOutlined } from "@ant-design/icons";
 
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useEffect, useState } from "react";
-import {
-  createArticle,
-  deleteArticle,
-  getArticles,
-  updateArticle,
-} from "../services/article";
 import { showToast } from "react-next-toast";
-import { Article } from "@prisma/client";
+import { Gallery } from "@prisma/client";
 import CustomInput from "@/app/components/custom-input/custom-input";
 import CustomTextArea from "@/app/components/custom-textarea/custom-textarea";
 import ImageUploader from "@/app/components/image-uploader/image-uploader";
 import Image from "next/image";
+import {
+  createGallery,
+  deleteGallery,
+  getGalleries,
+  updateGallery,
+} from "../services/gallery";
 
 export default function AdminGalleries() {
   const { register, handleSubmit, getValues, formState, setValue } =
-    useForm<Article>({
+    useForm<Gallery>({
       mode: "onChange",
     });
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
   const [editId, setEditId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
-  const [dataSource, setDataSource] = useState<Article[]>([]);
-  const deleteArticleAccount = (id: string) => {
-    deleteArticle(id)
+  const [dataSource, setDataSource] = useState<Gallery[]>([]);
+  const deleteGalleryRow = (id: string) => {
+    deleteGallery(id)
       .then((data) => {
         if (data.status === 200 || data.status === 201) {
-          fetchArticle();
-          showToast.success("مقاله حذف شد");
+          fetchGalleries();
+          showToast.success("گالری حذف شد");
         } else {
           showToast.error(data.data.message);
         }
@@ -65,9 +60,9 @@ export default function AdminGalleries() {
   const content = (id: string) => {
     return (
       <div>
-        آیا از حذف این مقاله اطمینان دارید؟
+        آیا از حذف این گالری اطمینان دارید؟
         <div className={styles.removeRowBtn}>
-          <Button type="primary" onClick={() => deleteArticleAccount(id)}>
+          <Button type="primary" onClick={() => deleteGalleryRow(id)}>
             بله
           </Button>
           <Button>خیر</Button>
@@ -107,19 +102,17 @@ export default function AdminGalleries() {
     setValue("image", "");
     setIsAddAdminModalOpen(true);
   };
-  const onSubmit: SubmitHandler<Article> = (data) => {
+  const onSubmit: SubmitHandler<Gallery> = (data) => {
     const formValues = getValues();
     isSubmitLoading(true);
-    const article: Article = {
+    const gallery: Gallery = {
       id: uuidv4(),
       title: formValues.title,
-      brief: formValues.brief,
-      content: formValues.content,
       image: formValues.image,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
-    createArticle(article)
+    createGallery(gallery)
       .then((data) => {
         isSubmitLoading(false);
         if (data.status === 200 || data.status === 201) {
@@ -129,8 +122,8 @@ export default function AdminGalleries() {
           setValue("brief", "");
           setValue("content", "");
           setValue("image", "");
-          showToast.success("مقاله با موفقیت اضافه شد.");
-          fetchArticle();
+          showToast.success("گالری با موفقیت اضافه شد.");
+          fetchGalleries();
         } else {
           showToast.error(data.data.message);
         }
@@ -144,27 +137,25 @@ export default function AdminGalleries() {
         );
       });
   };
-  const onEditSubmit: SubmitHandler<Article> = (data) => {
+  const onEditSubmit: SubmitHandler<Gallery> = (data) => {
     const formValues = getValues();
     isSubmitLoading(true);
     const id = editId;
-    const article: Article = {
+    const gallery: Gallery = {
       id: id + "",
       title: formValues.title,
-      brief: formValues.brief,
-      content: formValues.content,
       image: formValues.image,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
-    updateArticle(article)
+    updateGallery(gallery)
       .then((data) => {
         isSubmitLoading(false);
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsEditAdminModalOpen(false);
-          showToast.success("مقاله با موفقیت ویرایش شد.");
-          fetchArticle();
+          showToast.success("گالری با موفقیت ویرایش شد.");
+          fetchGalleries();
         } else {
           showToast.error(data.data.message);
         }
@@ -181,10 +172,10 @@ export default function AdminGalleries() {
   const fileUploaded = (fileName: string) => {
     setValue("image", fileName);
   };
-  const fetchArticle = () => {
+  const fetchGalleries = () => {
     setLoading(true);
-    getArticles(page)
-      .then(({ data }: { data: { data: Article[] } }) => {
+    getGalleries(page)
+      .then(({ data }: { data: { data: Gallery[] } }) => {
         setDataSource(data.data);
         setLoading(false);
       })
@@ -194,7 +185,7 @@ export default function AdminGalleries() {
       });
   };
   useEffect(() => {
-    fetchArticle();
+    fetchGalleries();
   }, [page]);
 
   const columns = [
@@ -202,7 +193,7 @@ export default function AdminGalleries() {
       title: "عکس",
       dataIndex: "image",
       key: "image",
-      render: (text: string, record: Article) => {
+      render: (text: string, record: Gallery) => {
         return (
           <Image
             src={`/uploads/galleries/${record.image}`}
@@ -228,11 +219,11 @@ export default function AdminGalleries() {
       title: "Actions",
       dataIndex: "actions",
       key: "actions",
-      render: (text: string, record: Article) => (
+      render: (text: string, record: Gallery) => (
         <div className={styles.btnsWrapper}>
           <Popover
             content={() => content(record.id)}
-            title="حذف مقاله"
+            title="حذف گالری"
             trigger="click"
           >
             <Button className={styles.deleteBtn} type="dashed">
@@ -262,9 +253,9 @@ export default function AdminGalleries() {
 
   return (
     <OtherPageLayout>
-      <AdminLayout activeMenu={"articles"}>
+      <AdminLayout activeMenu={"galleries"}>
         <Modal
-          title="افزودن مقاله"
+          title="افزودن گالری"
           open={isAddAdminModalOpen}
           onOk={handleAddAdminOk}
           onCancel={handleAddAdminCancel}
@@ -358,7 +349,7 @@ export default function AdminGalleries() {
           </form>
         </Modal>
         <Modal
-          title="ویرایش مقاله"
+          title="ویرایش گالری"
           open={isEditAdminModalOpen}
           onOk={handleEditAdminOk}
           onCancel={handleEditAdminCancel}
@@ -456,13 +447,13 @@ export default function AdminGalleries() {
         </Modal>
         <div className={styles.headerContent}>
           <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faFileAlt} /> لیست مقالات
+            <FontAwesomeIcon icon={faFileAlt} /> لیست گالری
           </div>
         </div>
         <div className={styles.addRow}>
           <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
             <FontAwesomeIcon icon={faPlus} />
-            افزودن مقاله
+            افزودن گالری
           </Button>
         </div>
         <Table

@@ -28,24 +28,24 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ errors }, { status: 400 });
   }
 
-  const article = await prisma.article.findUnique({
+  const gallery = await prisma.gallery.findUnique({
     where: {
       id: body.id,
     },
   });
-  if (!article) {
+  if (!gallery) {
     errors.push("مقاله یافت نشد");
     return NextResponse.json({ errors }, { status: 400 });
   }
   try {
     unlink(
-      path.join(process.cwd(), "public/uploads/articles/" + article.image)
+      path.join(process.cwd(), "public/uploads/gallerys/" + gallery.image)
     );
   } catch (e) {}
-  const deleteArticles = await prisma.article.deleteMany({
+  const deletegallerys = await prisma.gallery.deleteMany({
     where: { id: body.id },
   });
-  return NextResponse.json({ deleteArticles }, { status: 200 });
+  return NextResponse.json({ deletegallerys }, { status: 200 });
 }
 // function to create user in our database
 export async function POST(req: NextRequest) {
@@ -108,25 +108,14 @@ export async function PATCH(req: NextRequest) {
         .min(3, "حداقل کاراکتر عنوان ۳ میباشد")
         .max(60, "حداکثر کاراکتر عنوان ۶۰ میباشد.")
         .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i, "عنوان صحیح نمیباشد"),
-      brief: Yup.string()
-        .trim()
-        .required("خلاصه اجباری است")
-        .min(20, "حداقل کاراکتر خلاصه ۲۰ میباشد")
-        .max(200, "حداکثر کاراکتر خلاصه ۲۰۰ میباشد.")
-        .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i, "خلاصه صحیح نمیباشد"),
-      content: Yup.string()
-        .trim()
-        .required("توضیحات اجباری است")
-        .min(20, "حداقل کاراکتر توضیحات ۲۰ میباشد")
-        .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i, "توضیحات صحیح نمیباشد"),
     });
     try {
       await validationSchema.validate(body);
     } catch (e: any) {
       return NextResponse.json({ message: e.message }, { status: 400 });
     }
-    const article = await prisma.article.findUnique({ where: { id: body.id } });
-    if (!article) {
+    const gallery = await prisma.gallery.findUnique({ where: { id: body.id } });
+    if (!gallery) {
       return NextResponse.json(
         { message: "مقاله مورد نظر یافت نشد" },
         { status: 400 }
@@ -134,15 +123,15 @@ export async function PATCH(req: NextRequest) {
     }
     try {
       unlink(
-        path.join(process.cwd(), "public/uploads/articles/" + article.image)
+        path.join(process.cwd(), "public/uploads/gallerys/" + gallery.image)
       );
     } catch (e) {}
     try {
-      const article = await prisma.article.updateMany({
+      const gallery = await prisma.gallery.updateMany({
         where: { id: body.id },
         data: { ...body },
       });
-      return NextResponse.json({ article }, { status: 201 });
+      return NextResponse.json({ gallery }, { status: 201 });
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError) {
         if (e.code === "P2002") {
@@ -180,13 +169,11 @@ export async function GET(req: NextRequest) {
       if (page && !isNaN(Number(page + ""))) {
         currentPage = Number(page);
       }
-      const [articles, meta] = await prisma.article
+      const [gallerys, meta] = await prisma.gallery
         .paginate({
           select: {
             id: true,
             title: true,
-            brief: true,
-            content: true,
             createdAt: true,
             updatedAt: false,
             image: true,
@@ -198,7 +185,7 @@ export async function GET(req: NextRequest) {
           includePageCount: true,
         });
       return NextResponse.json(
-        { success: true, data: articles, meta: meta },
+        { success: true, data: gallerys, meta: meta },
         { status: 200 }
       );
     } catch (e: any) {

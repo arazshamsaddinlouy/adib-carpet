@@ -16,7 +16,7 @@ export const POST = async (req: NextRequest, res: NextResponse) => {
       Date.now() + "_" + (file as File).name.replaceAll(" ", "_");
     try {
       await writeFile(
-        path.join(process.cwd(), "public/uploads/articles/" + filename),
+        path.join(process.cwd(), "public/uploads/galleries/" + filename),
         buffer
       );
       return NextResponse.json({
@@ -47,7 +47,7 @@ export const DELETE = async (req: NextRequest, res: NextResponse) => {
     }
     try {
       const filename = body.filename;
-      unlink(path.join(process.cwd(), "public/uploads/articles/" + filename));
+      unlink(path.join(process.cwd(), "public/uploads/galleries/" + filename));
       return NextResponse.json({
         Message: "حذف شد",
         status: 200,
