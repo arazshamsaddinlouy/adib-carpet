@@ -9,7 +9,7 @@ import {
   faImages,
   faList,
   faUsers,
-  faGears,
+  faMoneyCheck,
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { ConfigProvider } from "antd";
@@ -56,10 +56,10 @@ export default function AdminLayout({
                   </Link>
                 </li>
                 <li
-                  className={activeMenu === "settings" ? styles.activeMenu : ""}
+                  className={activeMenu === "prices" ? styles.activeMenu : ""}
                 >
-                  <Link href={"/admin/settings"}>
-                    <FontAwesomeIcon icon={faGears} /> تنظیمات
+                  <Link href={"/admin/prices"}>
+                    <FontAwesomeIcon icon={faMoneyCheck} /> قیمت گذاری ها
                   </Link>
                 </li>
                 <li

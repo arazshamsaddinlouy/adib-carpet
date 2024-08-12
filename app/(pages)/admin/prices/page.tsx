@@ -4,7 +4,6 @@ import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import OtherPageLayout from "../../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
-import styles from "./admin-settings.module.scss";
 import { Button, Modal, Popover, Spin, Table } from "antd";
 import {
   faEdit,
@@ -29,6 +28,7 @@ import {
 } from "../services/admin";
 import { showToast } from "react-next-toast";
 import { User } from "@prisma/client";
+import styles from "./admin-prices.module.scss";
 import CustomInput from "@/app/components/custom-input/custom-input";
 
 export default function AdminSettings() {
