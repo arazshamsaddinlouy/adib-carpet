@@ -26,19 +26,19 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ errors }, { status: 400 });
   }
 
-  const price = await prisma.price.findUnique({
+  const price = await prisma.setting.findUnique({
     where: {
       id: body.id,
     },
   });
   if (!price) {
-    errors.push("قیمت یافت نشد");
+    errors.push("تنظیمات یافت نشد");
     return NextResponse.json({ errors }, { status: 400 });
   }
-  const deletePrices = await prisma.price.deleteMany({
+  const deleteSettings = await prisma.setting.deleteMany({
     where: { id: body.id },
   });
-  return NextResponse.json({ deletePrices }, { status: 200 });
+  return NextResponse.json({ deleteSettings }, { status: 200 });
 }
 // function to create user in our database
 export async function POST(req: NextRequest) {
@@ -46,18 +46,26 @@ export async function POST(req: NextRequest) {
   if (session) {
     const body = await req.json();
     const validationSchema = Yup.object().shape({
-      name: Yup.string()
+      phone: Yup.string()
         .trim()
-        .required("عنوان اجباری است")
-        .min(3, "حداقل کاراکتر عنوان ۳ میباشد")
-        .max(60, "حداکثر کاراکتر عنوان ۶۰ میباشد.")
-        .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i, "عنوان صحیح نمیباشد"),
-      price: Yup.string()
+        .max(13, "حداکثر کاراکتر تلفن ۱۳ میباشد.")
+        .matches(/^$|[0-9]$/, "تلفن صحیح نمیباشد"),
+      address: Yup.string()
         .trim()
-        .required("قیمت اجباری است")
-        .min(3, "حداقل کاراکتر خلاصه ۲۰ میباشد")
-        .max(13, "حداکثر کاراکتر خلاصه ۲۰۰ میباشد.")
-        .matches(/^[0-9]{3,13}$/i, "قیمت باید عدد و انگلیسی صحیح نمیباشد"),
+        .max(300, "حداکثر کاراکتر آدرس ۳۰۰ میباشد.")
+        .matches(/^$|[\u0600-\u06FFa-zA-Z0-9\s]$/, "آدرس معتبر نمیباشد"),
+      workingHours: Yup.string()
+        .trim()
+        .max(200, "حداکثر کاراکتر ساعات کاری ۲۰۰ میباشد.")
+        .matches(/^$|[\u0600-\u06FFa-zA-Z0-9\s]$/, "ساعات کاری معتبر نمیباشد"),
+      email: Yup.string()
+        .trim()
+        .email("ایمیل معتبر نمیباشد")
+        .max(200, "حداکثر کاراکتر ایمیل ۳۰۰ میباشد."),
+      smsNumber: Yup.string()
+        .trim()
+        .max(200, "حداکثر کاراکتر آدرس ۲۰۰ میباشد.")
+        .matches(/^$|[0-9-]$/, "شماره پیامکی معتبر نمیباشد"),
     });
     try {
       await validationSchema.validate(body);
@@ -65,10 +73,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: e.message }, { status: 400 });
     }
     try {
-      const price = await prisma.price.create({
-        data: { ...body, price: parseInt(body.price) },
+      const setting = await prisma.setting.create({
+        data: { ...body },
       });
-      return NextResponse.json({ price }, { status: 201 });
+      return NextResponse.json({ setting }, { status: 201 });
     } catch (e: any) {
       if (e instanceof Prisma.PrismaClientKnownRequestError) {
         if (e.code === "P2002") {
@@ -105,25 +113,33 @@ export async function PATCH(req: NextRequest) {
   if (session) {
     const body = await req.json();
     const validationSchema = Yup.object().shape({
-      name: Yup.string()
+      phone: Yup.string()
         .trim()
-        .required("عنوان اجباری است")
-        .min(3, "حداقل کاراکتر عنوان ۳ میباشد")
-        .max(60, "حداکثر کاراکتر عنوان ۶۰ میباشد.")
-        .matches(/^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i, "عنوان صحیح نمیباشد"),
-      price: Yup.string()
+        .max(13, "حداکثر کاراکتر تلفن ۱۳ میباشد.")
+        .matches(/^$|[0-9]$/, "تلفن صحیح نمیباشد"),
+      address: Yup.string()
         .trim()
-        .required("قیمت اجباری است")
-        .min(3, "حداقل کاراکتر خلاصه ۲۰ میباشد")
-        .max(13, "حداکثر کاراکتر خلاصه ۲۰۰ میباشد.")
-        .matches(/^[0-9]{3,13}$/i, "قیمت باید عدد و انگلیسی صحیح نمیباشد"),
+        .max(300, "حداکثر کاراکتر آدرس ۳۰۰ میباشد.")
+        .matches(/^$|[\u0600-\u06FFa-zA-Z0-9\s]$/, "آدرس معتبر نمیباشد"),
+      workingHours: Yup.string()
+        .trim()
+        .max(200, "حداکثر کاراکتر ساعات کاری ۲۰۰ میباشد.")
+        .matches(/^$|[\u0600-\u06FFa-zA-Z0-9\s]$/, "ساعات کاری معتبر نمیباشد"),
+      email: Yup.string()
+        .trim()
+        .email("ایمیل معتبر نمیباشد")
+        .max(200, "حداکثر کاراکتر ایمیل ۳۰۰ میباشد."),
+      smsNumber: Yup.string()
+        .trim()
+        .max(200, "حداکثر کاراکتر آدرس ۲۰۰ میباشد.")
+        .matches(/^$|[0-9-]$/, "شماره پیامکی معتبر نمیباشد"),
     });
     try {
       await validationSchema.validate(body);
     } catch (e: any) {
       return NextResponse.json({ message: e.message }, { status: 400 });
     }
-    const price = await prisma.price.findUnique({ where: { id: body.id } });
+    const price = await prisma.setting.findUnique({ where: { id: body.id } });
     if (!price) {
       return NextResponse.json(
         { message: "مقاله مورد نظر یافت نشد" },
@@ -131,9 +147,9 @@ export async function PATCH(req: NextRequest) {
       );
     }
     try {
-      const price = await prisma.price.updateMany({
+      const price = await prisma.setting.updateMany({
         where: { id: body.id },
-        data: { ...body, price: parseInt(body.price) },
+        data: { ...body },
       });
       return NextResponse.json({ price }, { status: 201 });
     } catch (e) {
@@ -173,12 +189,15 @@ export async function GET(req: NextRequest) {
       if (page && !isNaN(Number(page + ""))) {
         currentPage = Number(page);
       }
-      const [prices, meta] = await prisma.price
+      const [prices, meta] = await prisma.setting
         .paginate({
           select: {
             id: true,
-            name: true,
-            price: true,
+            phone: true,
+            email: true,
+            address: true,
+            smsNumber: true,
+            workingHours: true,
             createdAt: true,
             updatedAt: false,
           },

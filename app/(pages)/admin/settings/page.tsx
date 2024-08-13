@@ -278,8 +278,8 @@ export default function AdminSettings() {
                     message: "حداکثر طول تلفن ۱۳ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[0-9]$/i,
-                    message: "تلفن فقط کاراکتر های انگلیسی باشد",
+                    value: /^$|[0-9-]$/i,
+                    message: "تلفن فقط عدد مجاز باشد",
                   },
                 }}
               />
@@ -297,8 +297,8 @@ export default function AdminSettings() {
                     message: "حداکثر طول آدرس ۳۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
-                    message: "آدرس فقط کاراکتر های انگلیسی باشد",
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
+                    message: "آدرس فقط کاراکتر های فارسی باشد",
                   },
                 }}
               />
@@ -316,7 +316,7 @@ export default function AdminSettings() {
                     message: "حداکثر طول ساعات کاری ۲۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
                     message: "ساعات کاری معتبر نیست",
                   },
                 }}
@@ -335,7 +335,7 @@ export default function AdminSettings() {
                     message: "حداکثر طول ایمیل ۲۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]$/i,
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
                     message: "ایمیل معتبر نیست",
                   },
                 }}
@@ -354,7 +354,7 @@ export default function AdminSettings() {
                     message: "حداکثر طول سامانه پیامکی ۲۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[0-9]$/i,
+                    value: /^$|[0-9-]$/i,
                     message: "سامانه پیامکی معتبر نیست",
                   },
                 }}
@@ -399,8 +399,8 @@ export default function AdminSettings() {
                     message: "حداکثر طول تلفن ۱۳ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[0-9]$/i,
-                    message: "تلفن فقط کاراکتر های انگلیسی باشد",
+                    value: /^$|[0-9-]$/i,
+                    message: "تلفن فقط عدد مجاز باشد",
                   },
                 }}
               />
@@ -418,8 +418,8 @@ export default function AdminSettings() {
                     message: "حداکثر طول آدرس ۳۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
-                    message: "آدرس فقط کاراکتر های انگلیسی باشد",
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
+                    message: "آدرس فقط کاراکتر های فارسی باشد",
                   },
                 }}
               />
@@ -437,7 +437,7 @@ export default function AdminSettings() {
                     message: "حداکثر طول ساعات کاری ۲۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
                     message: "ساعات کاری معتبر نیست",
                   },
                 }}
@@ -456,7 +456,7 @@ export default function AdminSettings() {
                     message: "حداکثر طول ایمیل ۲۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]$/i,
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
                     message: "ایمیل معتبر نیست",
                   },
                 }}
@@ -475,7 +475,7 @@ export default function AdminSettings() {
                     message: "حداکثر طول سامانه پیامکی ۲۰۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[0-9]$/i,
+                    value: /^$|[0-9-]$/i,
                     message: "سامانه پیامکی معتبر نیست",
                   },
                 }}
@@ -492,13 +492,13 @@ export default function AdminSettings() {
                 !formState.isDirty || !formState.isValid || submitLoading
               }
             >
-              ویرایش
+              ثبت
             </Button>
           </form>
         </Modal>
         <div className={styles.headerContent}>
           <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faUser} /> لیست تنظیماتان
+            <FontAwesomeIcon icon={faUser} /> لیست تنظیمات
           </div>
         </div>
         <div className={styles.addRow}>

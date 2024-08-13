@@ -15,7 +15,7 @@ import { showToast } from "react-next-toast";
 import { Button } from "antd";
 import { SendOutlined } from "@ant-design/icons";
 
-export default function order() {
+export default function QuickOrder() {
   const { register, handleSubmit, getValues, formState, setValue } =
     useForm<Order>({
       mode: "onChange",
