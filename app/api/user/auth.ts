@@ -3,7 +3,7 @@ import { SHA256 as sha256 } from "crypto-js";
 import { prisma } from "../lib/prisma";
 import { NextApiRequest, NextApiResponse } from "next";
 
-export const hashPassword = (password: string) => {
+export const hashPassword = (password: string): string => {
   return sha256(password).toString();
 };
 export default async function handle(

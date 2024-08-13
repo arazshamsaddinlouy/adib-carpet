@@ -13,40 +13,39 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import {
   UserOutlined,
-  MailOutlined,
-  LockOutlined,
   SendOutlined,
+  PayCircleOutlined,
 } from "@ant-design/icons";
 
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useEffect, useState } from "react";
-import {
-  createAdmins,
-  deleteUser,
-  getAdmins,
-  updateAdmins,
-} from "../services/admin";
 import { showToast } from "react-next-toast";
-import { User } from "@prisma/client";
+import { Price } from "@prisma/client";
 import styles from "./admin-prices.module.scss";
 import CustomInput from "@/app/components/custom-input/custom-input";
+import {
+  createPrice,
+  deletePrice,
+  getPrices,
+  updatePrice,
+} from "../services/prices";
 
-export default function AdminSettings() {
+export default function AdminPrices() {
   const { register, handleSubmit, getValues, formState, setValue, resetField } =
-    useForm<User>({
+    useForm<Price>({
       mode: "onChange",
     });
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
   const [editId, setEditId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
-  const [dataSource, setDataSource] = useState<User[]>([]);
-  const deleteUserAccount = (id: string) => {
-    deleteUser(id)
+  const [dataSource, setDataSource] = useState<Price[]>([]);
+  const deletePriceRow = (id: string) => {
+    deletePrice(id)
       .then((data) => {
         if (data.status === 200 || data.status === 201) {
-          fetchAdmin();
-          showToast.success("مدیر حذف شد");
+          fetchPricesList();
+          showToast.success("قیمت حذف شد");
         } else {
           showToast.error(data.data.message);
         }
@@ -62,9 +61,9 @@ export default function AdminSettings() {
   const content = (id: string) => {
     return (
       <div>
-        آیا از حذف این مدیر اطمینان دارید؟
+        آیا از حذف این قیمت اطمینان دارید؟
         <div className={styles.removeRowBtn}>
-          <Button type="primary" onClick={() => deleteUserAccount(id)}>
+          <Button type="primary" onClick={() => deletePriceRow(id)}>
             بله
           </Button>
           <Button>خیر</Button>
@@ -99,30 +98,27 @@ export default function AdminSettings() {
 
   const showAddAdminModal = () => {
     setValue("name", "");
-    setValue("email", "");
+    setValue("price", 0);
     setIsAddAdminModalOpen(true);
   };
-  const onSubmit: SubmitHandler<User> = (data) => {
+  const onSubmit: SubmitHandler<Price> = (data) => {
     const formValues = getValues();
     isSubmitLoading(true);
-    const user: User = {
+    const price: Price = {
       id: uuidv4(),
       name: formValues.name,
-      email: formValues.email,
-      password: formValues.password,
-      emailVerified: new Date(),
-      image: "",
+      price: formValues.price,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
-    createAdmins(user)
+    createPrice(price)
       .then((data) => {
         isSubmitLoading(false);
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsAddAdminModalOpen(false);
-          showToast.success("ادمین با موفقیت اضافه شد.");
-          fetchAdmin();
+          showToast.success("قیمت با موفقیت اضافه شد.");
+          fetchPricesList();
         } else {
           showToast.error(data.data.message);
         }
@@ -136,28 +132,25 @@ export default function AdminSettings() {
         );
       });
   };
-  const onEditSubmit: SubmitHandler<User> = (data) => {
+  const onEditSubmit: SubmitHandler<Price> = (data) => {
     const formValues = getValues();
     isSubmitLoading(true);
     const id = editId;
-    const user: User = {
+    const price: Price = {
       id: id + "",
       name: formValues.name,
-      email: formValues.email,
-      password: formValues.password,
-      emailVerified: new Date(),
-      image: "",
+      price: formValues.price as number,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
-    updateAdmins(user)
+    updatePrice(price)
       .then((data) => {
         isSubmitLoading(false);
         if (data.status === 200 || data.status === 201) {
           isSubmitLoading(false);
           setIsEditAdminModalOpen(false);
-          showToast.success("ادمین با موفقیت ویرایش شد.");
-          fetchAdmin();
+          showToast.success("قیمت با موفقیت ویرایش شد.");
+          fetchPricesList();
         } else {
           showToast.error(data.data.message);
         }
@@ -171,10 +164,10 @@ export default function AdminSettings() {
         );
       });
   };
-  const fetchAdmin = () => {
+  const fetchPricesList = () => {
     setLoading(true);
-    getAdmins(page)
-      .then(({ data }: { data: { data: User[] } }) => {
+    getPrices(page)
+      .then(({ data }: { data: { data: Price[] } }) => {
         setDataSource(data.data);
         setLoading(false);
       })
@@ -184,7 +177,7 @@ export default function AdminSettings() {
       });
   };
   useEffect(() => {
-    fetchAdmin();
+    fetchPricesList();
   }, [page]);
 
   const columns = [
@@ -194,19 +187,19 @@ export default function AdminSettings() {
       key: "name",
     },
     {
-      title: "پست الکترونیک",
-      dataIndex: "email",
-      key: "email",
+      title: "قیمت",
+      dataIndex: "price",
+      key: "price",
     },
     {
       title: "عملیات",
       dataIndex: "actions",
       key: "actions",
-      render: (text: string, record: User) => (
+      render: (text: string, record: Price) => (
         <div className={styles.btnsWrapper}>
           <Popover
             content={() => content(record.id)}
-            title="حذف مدیر"
+            title="حذف قیمت"
             trigger="click"
           >
             <Button className={styles.deleteBtn} type="dashed">
@@ -218,10 +211,9 @@ export default function AdminSettings() {
             className={styles.editBtn}
             type="primary"
             onClick={() => {
-              setValue("name", record.name);
-              setValue("email", record.email);
+              setValue("name", record.name + "");
+              setValue("price", record.price as number);
               setEditId(record.id);
-              resetField("password");
               showEditAdminModal();
             }}
           >
@@ -235,9 +227,9 @@ export default function AdminSettings() {
 
   return (
     <OtherPageLayout>
-      <AdminLayout activeMenu={"users"}>
+      <AdminLayout activeMenu={"prices"}>
         <Modal
-          title="افزودن مدیر"
+          title="افزودن قیمت"
           open={isAddAdminModalOpen}
           onOk={handleAddAdminOk}
           onCancel={handleAddAdminCancel}
@@ -247,59 +239,47 @@ export default function AdminSettings() {
             <div>
               <CustomInput
                 icon={<UserOutlined />}
-                placeholder="نام"
+                placeholder="خدمات"
                 name={"name"}
                 formState={formState}
                 register={register}
                 validations={{
-                  required: "نام اجباری است",
+                  required: "خدمات اجباری است",
                   minLength: {
                     value: 3,
-                    message: "حداقل طول نام ۳ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /@"^([\u0600-\u06FF]+\s?)+$"/,
-                    message: "نام فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<MailOutlined />}
-                placeholder="ایمیل"
-                name={"email"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "ایمیل اجباری است",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "ایمیل معتبر نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockOutlined />}
-                placeholder="رمز عبور"
-                name={"password"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "رمز عبور اجباری است",
-                  minLength: {
-                    value: 6,
-                    message: "حداقل طول رمز عبور ۶ کاراکتر است",
+                    message: "حداقل طول خدمات ۳ کاراکتر است",
                   },
                   maxLength: {
-                    value: 22,
-                    message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                    value: 60,
+                    message: "حداکثر طول خدمات ۶۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z0-9_]{6,22}$/i,
-                    message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                    message: "خدمات فقط کاراکتر های فارسی باشد",
+                  },
+                }}
+              />
+            </div>
+            <div>
+              <CustomInput
+                icon={<PayCircleOutlined />}
+                placeholder="قیمت"
+                name={"price"}
+                formState={formState}
+                register={register}
+                validations={{
+                  required: "قیمت اجباری است",
+                  minLength: {
+                    value: 3,
+                    message: "حداقل طول قیمت ۳ کاراکتر است",
+                  },
+                  maxLength: {
+                    value: 13,
+                    message: "حداکثر طول قیمت ۱۳ کاراکتر است",
+                  },
+                  pattern: {
+                    value: /^[0-9]{3,13}$/i,
+                    message: "قیمت فقط عدد با کاراکتر های فارسی باشد.",
                   },
                 }}
               />
@@ -320,7 +300,7 @@ export default function AdminSettings() {
           </form>
         </Modal>
         <Modal
-          title="ویرایش مدیر"
+          title="ویرایش قیمت"
           open={isEditAdminModalOpen}
           onOk={handleEditAdminOk}
           onCancel={handleEditAdminCancel}
@@ -333,54 +313,47 @@ export default function AdminSettings() {
             <div>
               <CustomInput
                 icon={<UserOutlined />}
-                placeholder="نام"
+                placeholder="خدمات"
                 name={"name"}
                 formState={formState}
                 register={register}
                 validations={{
-                  required: "نام اجباری است",
+                  required: "خدمات اجباری است",
                   minLength: {
                     value: 3,
-                    message: "حداقل طول نام ۳ کاراکتر است",
+                    message: "حداقل طول خدمات ۳ کاراکتر است",
                   },
-                  pattern: {
-                    value: /@"^([\u0600-\u06FF]+\s?)+$"/,
-                    message: "نام فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<MailOutlined />}
-                placeholder="ایمیل"
-                name={"email"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "ایمیل اجباری است",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "ایمیل معتبر نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockOutlined />}
-                placeholder="رمز عبور"
-                name={"password"}
-                formState={formState}
-                register={register}
-                validations={{
                   maxLength: {
-                    value: 22,
-                    message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                    value: 60,
+                    message: "حداکثر طول خدمات ۶۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[a-zA-Z0-9_]{0,22}$/i,
-                    message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                    message: "خدمات فقط کاراکتر های فارسی باشد",
+                  },
+                }}
+              />
+            </div>
+            <div>
+              <CustomInput
+                icon={<PayCircleOutlined />}
+                placeholder="قیمت"
+                name={"price"}
+                formState={formState}
+                register={register}
+                validations={{
+                  required: "قیمت اجباری است",
+                  minLength: {
+                    value: 3,
+                    message: "حداقل طول قیمت ۳ کاراکتر است",
+                  },
+                  maxLength: {
+                    value: 13,
+                    message: "حداکثر طول قیمت ۱۳ کاراکتر است",
+                  },
+                  pattern: {
+                    value: /^[0-9]{3,13}$/i,
+                    message: "قیمت فقط عدد با کاراکتر های فارسی باشد.",
                   },
                 }}
               />
@@ -396,19 +369,19 @@ export default function AdminSettings() {
                 !formState.isDirty || !formState.isValid || submitLoading
               }
             >
-              ویرایش
+              ثبت
             </Button>
           </form>
         </Modal>
         <div className={styles.headerContent}>
           <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faUser} /> لیست مدیران
+            <FontAwesomeIcon icon={faUser} /> لیست قیمت
           </div>
         </div>
         <div className={styles.addRow}>
           <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
             <FontAwesomeIcon icon={faPlus} />
-            افزودن مدیر
+            افزودن قیمت
           </Button>
         </div>
         <Table

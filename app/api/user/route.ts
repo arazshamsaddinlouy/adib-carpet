@@ -1,14 +1,10 @@
 import { prisma } from "../lib/prisma";
 import * as Yup from "yup";
-import { SHA256 as sha256 } from "crypto-js";
 import { Prisma } from "@prisma/client";
 import bcrypt from "bcrypt";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-// We hash the user entered password using crypto.js
-export const hashPassword = (password: string) => {
-  return sha256(password).toString();
-};
+
 export async function DELETE(req: NextRequest) {
   const body = await req.json();
   const errors = [];
