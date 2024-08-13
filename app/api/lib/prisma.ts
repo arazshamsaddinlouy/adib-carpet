@@ -19,6 +19,9 @@ const prisma = new PrismaClient().$extends({
     price: {
       paginate,
     },
+    setting: {
+      paginate,
+    },
   },
 });
 export { prisma };

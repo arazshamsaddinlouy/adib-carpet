@@ -31,7 +31,7 @@ import { showToast } from "react-next-toast";
 import { User } from "@prisma/client";
 import CustomInput from "@/app/components/custom-input/custom-input";
 
-export default function AdminUsers() {
+export default function AdminSettings() {
   const { register, handleSubmit, getValues, formState, setValue, resetField } =
     useForm<User>({
       mode: "onChange",
