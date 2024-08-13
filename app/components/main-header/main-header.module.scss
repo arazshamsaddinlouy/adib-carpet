@@ -8,7 +8,20 @@
   @media (max-width: 990px) {
     height: 1000px;
   }
-
+  .formFieldRow {
+    position: relative;
+  }
+  .error {
+    font-size: 12px;
+    color: rgb(218, 56, 56);
+    direction: rtl;
+    text-align: right;
+    display: block;
+    margin-top: 5px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
   .rowHeaderReverse {
     flex-direction: row-reverse;
   }
@@ -41,6 +54,9 @@
         line-height: 40px !important;
       }
     }
+  }
+  button:disabled {
+    opacity: 0.4;
   }
   .personInfo {
     width: 300px;

@@ -13,6 +13,9 @@ const prisma = new PrismaClient().$extends({
     article: {
       paginate,
     },
+    order: {
+      paginate,
+    },
   },
 });
 export { prisma };

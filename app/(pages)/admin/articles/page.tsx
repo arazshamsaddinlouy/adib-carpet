@@ -289,7 +289,7 @@ export default function AdminArticles() {
                   },
                   maxLength: {
                     value: 60,
-                    message: "حداقل طول عنوان ۶۰ کاراکتر است",
+                    message: "حداکثر طول عنوان ۶۰ کاراکتر است",
                   },
                   pattern: {
                     value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
