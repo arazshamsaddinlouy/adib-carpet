@@ -1,4 +1,3 @@
-"use client";
 import MainHeader from "./components/main-header/MainHeader";
 import Navbar from "./components/navbar";
 import styles from "./page.module.scss";
@@ -9,16 +8,22 @@ import HomeFeatures from "./components/home-services/home-features";
 import HomePrices from "./components/home-prices/home-prices";
 import HomeGallery from "./components/home-gallery/home-gallery";
 
-export default function Home() {
+export default async function Home() {
+  const prices = await fetch(`${process.env.BASE_URL}/api/client/prices`).then(
+    (res) => res.json()
+  );
+  const settings = await fetch(
+    `${process.env.BASE_URL}/api/client/settings`
+  ).then((res) => res.json());
   return (
     <>
       <main className={styles.main}>
-        <Navbar />
+        <Navbar settings={settings?.data} />
         <MainHeader />
         <HomeIntro />
         <HomeServices />
         <HomeFeatures />
-        <HomePrices />
+        <HomePrices prices={prices?.data} />
         <HomeGallery />
       </main>
       <Footer />

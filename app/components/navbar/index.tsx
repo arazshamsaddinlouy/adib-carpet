@@ -13,8 +13,9 @@ import Link from "next/link";
 import Drawer from "react-modern-drawer";
 import "react-modern-drawer/dist/index.css";
 import { useState } from "react";
+import { Setting } from "@prisma/client";
 
-export default function Navbar() {
+export default function Navbar({ settings }: { settings: Setting[] }) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const toggleDrawer = () => {
     setIsOpen((prevState) => !prevState);
@@ -55,7 +56,11 @@ export default function Navbar() {
                 <div className={styles.topSupportTitle}>
                   تماس با پشتیبانی روژین
                 </div>
-                <div className={styles.supportPhone}>2704 - 021</div>
+                <div className={styles.supportPhone}>
+                  {Array.isArray(settings) && settings.length > 0
+                    ? settings[settings.length - 1].phone
+                    : ""}
+                </div>
               </div>
             </div>
           </li>

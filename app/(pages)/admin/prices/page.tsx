@@ -98,7 +98,7 @@ export default function AdminPrices() {
 
   const showAddAdminModal = () => {
     setValue("name", "");
-    setValue("price", 0);
+    setValue("price", "");
     setIsAddAdminModalOpen(true);
   };
   const onSubmit: SubmitHandler<Price> = (data) => {
@@ -139,7 +139,7 @@ export default function AdminPrices() {
     const price: Price = {
       id: id + "",
       name: formValues.name,
-      price: formValues.price as number,
+      price: formValues.price,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -212,7 +212,7 @@ export default function AdminPrices() {
             type="primary"
             onClick={() => {
               setValue("name", record.name + "");
-              setValue("price", record.price as number);
+              setValue("price", record.price);
               setEditId(record.id);
               showEditAdminModal();
             }}
@@ -254,7 +254,7 @@ export default function AdminPrices() {
                     message: "حداکثر طول خدمات ۶۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
                     message: "خدمات فقط کاراکتر های فارسی باشد",
                   },
                 }}
@@ -274,11 +274,11 @@ export default function AdminPrices() {
                     message: "حداقل طول قیمت ۳ کاراکتر است",
                   },
                   maxLength: {
-                    value: 13,
-                    message: "حداکثر طول قیمت ۱۳ کاراکتر است",
+                    value: 40,
+                    message: "حداکثر طول قیمت ۴۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[0-9]{3,13}$/i,
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
                     message: "قیمت فقط عدد با کاراکتر های فارسی باشد.",
                   },
                 }}
@@ -348,11 +348,11 @@ export default function AdminPrices() {
                     message: "حداقل طول قیمت ۳ کاراکتر است",
                   },
                   maxLength: {
-                    value: 13,
-                    message: "حداکثر طول قیمت ۱۳ کاراکتر است",
+                    value: 40,
+                    message: "حداکثر طول قیمت ۴۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[0-9]{3,13}$/i,
+                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
                     message: "قیمت فقط عدد با کاراکتر های فارسی باشد.",
                   },
                 }}

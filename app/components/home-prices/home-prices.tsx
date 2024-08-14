@@ -1,8 +1,9 @@
 import { Container } from "react-bootstrap";
 import Header from "../header/header";
 import styles from "./home-prices.module.scss";
+import { Price } from "@prisma/client";
 
-export default function HomePrices() {
+export default function HomePrices({ prices }: { prices: Price[] }) {
   return (
     <Container>
       <Header headerTitle="قیمت خدمات" />
@@ -16,36 +17,13 @@ export default function HomePrices() {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>۱</td>
-            <td>شستشوی عادی فرش ماشینی </td>
-            <td>متری ۳۰,۰۰۰</td>
-          </tr>
-          <tr>
-            <td>۲</td>
-            <td>شستشوی های درجه یک، اعلاشویی و لکبرداری فرش ماشینی </td>
-            <td>بازدید با توافق طرفین طبق قرارداد فی مابین</td>
-          </tr>
-          <tr>
-            <td>۳</td>
-            <td>شستشوی عادی فرش ماشینی </td>
-            <td>متری ۳۰,۰۰۰</td>
-          </tr>
-          <tr>
-            <td>۴</td>
-            <td>شستشوی معمولی فرش دستباف </td>
-            <td>متری ۴۴,۰۰۰</td>
-          </tr>
-          <tr>
-            <td>۵</td>
-            <td>شستشوی های درجه یک، اعلاشویی و لکبرداری فرش دستباف </td>
-            <td>بازدید با توافق طرفین طبق قرارداد فی مابین</td>
-          </tr>{" "}
-          <tr>
-            <td>۶</td>
-            <td>شستشوی معمولی موکت (جدا از زمین) </td>
-            <td>متری ۲۵,۰۰۰</td>
-          </tr>
+          {prices.map((item: Price, index: number) => (
+            <tr key={item.id}>
+              <td>{index + 1}</td>
+              <td>{item.name}</td>
+              <td>{item.price}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </Container>

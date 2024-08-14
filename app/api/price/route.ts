@@ -55,9 +55,9 @@ export async function POST(req: NextRequest) {
       price: Yup.string()
         .trim()
         .required("قیمت اجباری است")
-        .min(3, "حداقل کاراکتر خلاصه ۲۰ میباشد")
-        .max(13, "حداکثر کاراکتر خلاصه ۲۰۰ میباشد.")
-        .matches(/^[0-9]{3,13}$/i, "قیمت باید عدد و انگلیسی صحیح نمیباشد"),
+        .min(3, "حداقل کاراکتر خلاصه ۳ میباشد")
+        .max(40, "حداکثر کاراکتر خلاصه ۴۰ میباشد.")
+        .matches(/^$|[\u0600-\u06FFa-zA-Z0-9\s]$/, "قیمت صحیح نمیباشد"),
     });
     try {
       await validationSchema.validate(body);
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     }
     try {
       const price = await prisma.price.create({
-        data: { ...body, price: parseInt(body.price) },
+        data: { ...body },
       });
       return NextResponse.json({ price }, { status: 201 });
     } catch (e: any) {
@@ -114,9 +114,10 @@ export async function PATCH(req: NextRequest) {
       price: Yup.string()
         .trim()
         .required("قیمت اجباری است")
-        .min(3, "حداقل کاراکتر خلاصه ۲۰ میباشد")
-        .max(13, "حداکثر کاراکتر خلاصه ۲۰۰ میباشد.")
-        .matches(/^[0-9]{3,13}$/i, "قیمت باید عدد و انگلیسی صحیح نمیباشد"),
+        .required("قیمت اجباری است")
+        .min(3, "حداقل کاراکتر خلاصه ۳ میباشد")
+        .max(40, "حداکثر کاراکتر خلاصه ۴۰ میباشد.")
+        .matches(/^$|[\u0600-\u06FFa-zA-Z0-9\s]$/, "قیمت صحیح نمیباشد"),
     });
     try {
       await validationSchema.validate(body);
@@ -133,7 +134,7 @@ export async function PATCH(req: NextRequest) {
     try {
       const price = await prisma.price.updateMany({
         where: { id: body.id },
-        data: { ...body, price: parseInt(body.price) },
+        data: { ...body },
       });
       return NextResponse.json({ price }, { status: 201 });
     } catch (e) {
