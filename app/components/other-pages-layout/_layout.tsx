@@ -22,7 +22,7 @@ export default function OtherPageLayout({ children }: { children: ReactNode }) {
     <>
       <SessionProvider>
         <div className={styles.headerLayout}>
-          <Navbar settings={settings} />
+          <Navbar />
         </div>
         <main>{children}</main>
         <Footer />
