@@ -12,12 +12,7 @@ import {
   faFileAlt,
   faPlus,
 } from "@fortawesome/free-solid-svg-icons";
-import {
-  UserOutlined,
-  MailOutlined,
-  LockOutlined,
-  SendOutlined,
-} from "@ant-design/icons";
+import { UserOutlined, MailOutlined, SendOutlined } from "@ant-design/icons";
 
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useEffect, useState } from "react";

@@ -1,19 +1,21 @@
-"use client";
-
 import { Col, Container, Row } from "react-bootstrap";
 import Header from "../../components/header/header";
 import OtherPageLayout from "../../components/other-pages-layout/_layout";
 import ArticleCard from "../../components/article-card";
-
-export default function articles() {
+import { Article } from "@prisma/client";
+import styles from "./articles.module.scss";
+export default async function articles() {
+  const articles = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/articles`
+  ).then((res) => res.json());
   return (
     <OtherPageLayout>
       <Header headerTitle="مقالات" />
       <Container>
-        <Row>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((item) => (
-            <Col xs={6} md={4} lg={3} key={`article-${item}`}>
-              <ArticleCard />
+        <Row className={styles.rtl}>
+          {(articles?.data || []).map((item: Article) => (
+            <Col xs={6} md={4} lg={3} key={`article-${item.id}`}>
+              <ArticleCard article={item} />
             </Col>
           ))}
         </Row>

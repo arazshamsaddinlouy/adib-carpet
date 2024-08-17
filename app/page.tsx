@@ -9,11 +9,11 @@ import HomePrices from "./components/home-prices/home-prices";
 import HomeGallery from "./components/home-gallery/home-gallery";
 
 export default async function Home() {
-  const prices = await fetch(`${process.env.BASE_URL}/api/client/prices`).then(
-    (res) => res.json()
-  );
+  const prices = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/prices`
+  ).then((res) => res.json());
   const settings = await fetch(
-    `${process.env.BASE_URL}/api/client/settings`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/settings`
   ).then((res) => res.json());
   return (
     <>

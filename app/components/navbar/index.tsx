@@ -1,4 +1,5 @@
 "use client";
+
 import styles from "./navbar.module.scss";
 import Image from "next/image";
 import supportImage from "../../assets/images/support.svg";
