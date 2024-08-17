@@ -2,7 +2,6 @@
 
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import OtherPageLayout from "../../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
 import styles from "./admin-users.module.scss";
 import { Button, Modal, Popover, Spin, Table } from "antd";
@@ -255,272 +254,266 @@ export default function AdminSettings() {
   ];
 
   return (
-    <OtherPageLayout>
-      <AdminLayout activeMenu={"settings"}>
-        <Modal
-          title="افزودن تنظیمات"
-          open={isAddAdminModalOpen}
-          onOk={handleAddAdminOk}
-          onCancel={handleAddAdminCancel}
-          footer={null}
-        >
-          <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="تلفن تماس"
-                name={"phone"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 13,
-                    message: "حداکثر طول تلفن ۱۳ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[0-9-]$/i,
-                    message: "تلفن فقط عدد مجاز باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockFilled />}
-                placeholder="آدرس"
-                name={"address"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 300,
-                    message: "حداکثر طول آدرس ۳۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
-                    message: "آدرس فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockFilled />}
-                placeholder="ساعات کاری"
-                name={"workingHours"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 200,
-                    message: "حداکثر طول ساعات کاری ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
-                    message: "ساعات کاری معتبر نیست",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<MailOutlined />}
-                placeholder="ایمیل"
-                name={"email"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 200,
-                    message: "حداکثر طول ایمیل ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "ایمیل معتبر نیست",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<FileTextOutlined />}
-                placeholder="سامانه پیامکی"
-                name={"smsNumber"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 200,
-                    message: "حداکثر طول سامانه پیامکی ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[0-9-]$/i,
-                    message: "سامانه پیامکی معتبر نیست",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ثبت
-            </Button>
-          </form>
-        </Modal>
-        <Modal
-          title="ویرایش تنظیمات"
-          open={isEditAdminModalOpen}
-          onOk={handleEditAdminOk}
-          onCancel={handleEditAdminCancel}
-          footer={null}
-        >
-          <form
-            className={styles.loginForm}
-            onSubmit={handleSubmit(onEditSubmit)}
-          >
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="تلفن تماس"
-                name={"phone"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 13,
-                    message: "حداکثر طول تلفن ۱۳ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[0-9-]$/i,
-                    message: "تلفن فقط عدد مجاز باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockFilled />}
-                placeholder="آدرس"
-                name={"address"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 300,
-                    message: "حداکثر طول آدرس ۳۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
-                    message: "آدرس فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockFilled />}
-                placeholder="ساعات کاری"
-                name={"workingHours"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 200,
-                    message: "حداکثر طول ساعات کاری ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
-                    message: "ساعات کاری معتبر نیست",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<MailOutlined />}
-                placeholder="ایمیل"
-                name={"email"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 200,
-                    message: "حداکثر طول ایمیل ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "ایمیل معتبر نیست",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<FileTextOutlined />}
-                placeholder="سامانه پیامکی"
-                name={"smsNumber"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 200,
-                    message: "حداکثر طول سامانه پیامکی ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[0-9-]$/i,
-                    message: "سامانه پیامکی معتبر نیست",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ثبت
-            </Button>
-          </form>
-        </Modal>
-        <div className={styles.headerContent}>
-          <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faUser} /> لیست تنظیمات
+    <AdminLayout activeMenu={"settings"}>
+      <Modal
+        title="افزودن تنظیمات"
+        open={isAddAdminModalOpen}
+        onOk={handleAddAdminOk}
+        onCancel={handleAddAdminCancel}
+        footer={null}
+      >
+        <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="تلفن تماس"
+              name={"phone"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 13,
+                  message: "حداکثر طول تلفن ۱۳ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[0-9-]$/i,
+                  message: "تلفن فقط عدد مجاز باشد",
+                },
+              }}
+            />
           </div>
-        </div>
-        <div className={styles.addRow}>
-          <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
-            <FontAwesomeIcon icon={faPlus} />
-            افزودن تنظیمات
+          <div>
+            <CustomInput
+              icon={<LockFilled />}
+              placeholder="آدرس"
+              name={"address"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 300,
+                  message: "حداکثر طول آدرس ۳۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
+                  message: "آدرس فقط کاراکتر های فارسی باشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<LockFilled />}
+              placeholder="ساعات کاری"
+              name={"workingHours"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 200,
+                  message: "حداکثر طول ساعات کاری ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
+                  message: "ساعات کاری معتبر نیست",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<MailOutlined />}
+              placeholder="ایمیل"
+              name={"email"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 200,
+                  message: "حداکثر طول ایمیل ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: "ایمیل معتبر نیست",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<FileTextOutlined />}
+              placeholder="سامانه پیامکی"
+              name={"smsNumber"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 200,
+                  message: "حداکثر طول سامانه پیامکی ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[0-9-]$/i,
+                  message: "سامانه پیامکی معتبر نیست",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ثبت
           </Button>
+        </form>
+      </Modal>
+      <Modal
+        title="ویرایش تنظیمات"
+        open={isEditAdminModalOpen}
+        onOk={handleEditAdminOk}
+        onCancel={handleEditAdminCancel}
+        footer={null}
+      >
+        <form
+          className={styles.loginForm}
+          onSubmit={handleSubmit(onEditSubmit)}
+        >
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="تلفن تماس"
+              name={"phone"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 13,
+                  message: "حداکثر طول تلفن ۱۳ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[0-9-]$/i,
+                  message: "تلفن فقط عدد مجاز باشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<LockFilled />}
+              placeholder="آدرس"
+              name={"address"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 300,
+                  message: "حداکثر طول آدرس ۳۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
+                  message: "آدرس فقط کاراکتر های فارسی باشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<LockFilled />}
+              placeholder="ساعات کاری"
+              name={"workingHours"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 200,
+                  message: "حداکثر طول ساعات کاری ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/,
+                  message: "ساعات کاری معتبر نیست",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<MailOutlined />}
+              placeholder="ایمیل"
+              name={"email"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 200,
+                  message: "حداکثر طول ایمیل ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: "ایمیل معتبر نیست",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<FileTextOutlined />}
+              placeholder="سامانه پیامکی"
+              name={"smsNumber"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 200,
+                  message: "حداکثر طول سامانه پیامکی ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[0-9-]$/i,
+                  message: "سامانه پیامکی معتبر نیست",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ثبت
+          </Button>
+        </form>
+      </Modal>
+      <div className={styles.headerContent}>
+        <div className={styles.tableTitle}>
+          <FontAwesomeIcon icon={faUser} /> لیست تنظیمات
         </div>
-        <Table
-          dataSource={dataSource}
-          columns={columns}
-          loading={{
-            indicator: (
-              <div>
-                <Spin />
-              </div>
-            ),
-            spinning: loading,
-          }}
-          className={styles.table}
-        />
-      </AdminLayout>
-    </OtherPageLayout>
+      </div>
+      <div className={styles.addRow}>
+        <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
+          <FontAwesomeIcon icon={faPlus} />
+          افزودن تنظیمات
+        </Button>
+      </div>
+      <Table
+        dataSource={dataSource}
+        columns={columns}
+        loading={{
+          indicator: (
+            <div>
+              <Spin />
+            </div>
+          ),
+          spinning: loading,
+        }}
+        className={styles.table}
+      />
+    </AdminLayout>
   );
 }

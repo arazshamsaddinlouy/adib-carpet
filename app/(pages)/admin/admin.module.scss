@@ -1,3 +1,5 @@
+@import "../../assets/styles/variables";
+
 .adminMainInfo {
   height: 500px;
   display: flex;
@@ -19,4 +21,10 @@
     line-height: 25px;
     width: 400px;
   }
+}
+
+.headerLayout {
+  height: 80px;
+  background-color: $headerPurple;
+  margin-bottom: 60px;
 }

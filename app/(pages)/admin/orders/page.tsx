@@ -111,27 +111,25 @@ export default function AdminOrders() {
   ];
 
   return (
-    <OtherPageLayout>
-      <AdminLayout activeMenu={"سفارشات"}>
-        <div className={styles.headerContent}>
-          <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faFileAlt} /> لیست سفارشات
-          </div>
+    <AdminLayout activeMenu={"سفارشات"}>
+      <div className={styles.headerContent}>
+        <div className={styles.tableTitle}>
+          <FontAwesomeIcon icon={faFileAlt} /> لیست سفارشات
         </div>
-        <Table
-          dataSource={dataSource}
-          columns={columns}
-          loading={{
-            indicator: (
-              <div>
-                <Spin />
-              </div>
-            ),
-            spinning: loading,
-          }}
-          className={styles.table}
-        />
-      </AdminLayout>
-    </OtherPageLayout>
+      </div>
+      <Table
+        dataSource={dataSource}
+        columns={columns}
+        loading={{
+          indicator: (
+            <div>
+              <Spin />
+            </div>
+          ),
+          spinning: loading,
+        }}
+        className={styles.table}
+      />
+    </AdminLayout>
   );
 }

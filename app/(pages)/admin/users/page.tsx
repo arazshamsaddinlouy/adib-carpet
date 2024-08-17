@@ -2,10 +2,9 @@
 
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import OtherPageLayout from "../../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
 import styles from "./admin-users.module.scss";
-import { Button, Input, Modal, Popover, Spin, Table } from "antd";
+import { Button, Modal, Popover, Spin, Table } from "antd";
 import {
   faEdit,
   faRemove,
@@ -234,197 +233,191 @@ export default function AdminSettings() {
   ];
 
   return (
-    <OtherPageLayout>
-      <AdminLayout activeMenu={"users"}>
-        <Modal
-          title="افزودن مدیر"
-          open={isAddAdminModalOpen}
-          onOk={handleAddAdminOk}
-          onCancel={handleAddAdminCancel}
-          footer={null}
-        >
-          <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="نام"
-                name={"name"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "نام اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول نام ۳ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /@"^([\u0600-\u06FF]+\s?)+$"/,
-                    message: "نام فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<MailOutlined />}
-                placeholder="ایمیل"
-                name={"email"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "ایمیل اجباری است",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "ایمیل معتبر نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockOutlined />}
-                placeholder="رمز عبور"
-                name={"password"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "رمز عبور اجباری است",
-                  minLength: {
-                    value: 6,
-                    message: "حداقل طول رمز عبور ۶ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 22,
-                    message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[a-zA-Z0-9_]{6,22}$/i,
-                    message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ثبت
-            </Button>
-          </form>
-        </Modal>
-        <Modal
-          title="ویرایش مدیر"
-          open={isEditAdminModalOpen}
-          onOk={handleEditAdminOk}
-          onCancel={handleEditAdminCancel}
-          footer={null}
-        >
-          <form
-            className={styles.loginForm}
-            onSubmit={handleSubmit(onEditSubmit)}
-          >
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="نام"
-                name={"name"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "نام اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول نام ۳ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /@"^([\u0600-\u06FF]+\s?)+$"/,
-                    message: "نام فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<MailOutlined />}
-                placeholder="ایمیل"
-                name={"email"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "ایمیل اجباری است",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "ایمیل معتبر نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<LockOutlined />}
-                placeholder="رمز عبور"
-                name={"password"}
-                formState={formState}
-                register={register}
-                validations={{
-                  maxLength: {
-                    value: 22,
-                    message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[a-zA-Z0-9_]{0,22}$/i,
-                    message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ویرایش
-            </Button>
-          </form>
-        </Modal>
-        <div className={styles.headerContent}>
-          <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faUser} /> لیست مدیران
+    <AdminLayout activeMenu={"users"}>
+      <Modal
+        title="افزودن مدیر"
+        open={isAddAdminModalOpen}
+        onOk={handleAddAdminOk}
+        onCancel={handleAddAdminCancel}
+        footer={null}
+      >
+        <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="نام"
+              name={"name"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "نام اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول نام ۳ کاراکتر است",
+                },
+                pattern: {
+                  value: /@"^([\u0600-\u06FF]+\s?)+$"/,
+                  message: "نام فقط کاراکتر های فارسی باشد",
+                },
+              }}
+            />
           </div>
-        </div>
-        <div className={styles.addRow}>
-          <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
-            <FontAwesomeIcon icon={faPlus} />
-            افزودن مدیر
+          <div>
+            <CustomInput
+              icon={<MailOutlined />}
+              placeholder="ایمیل"
+              name={"email"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "ایمیل اجباری است",
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: "ایمیل معتبر نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<LockOutlined />}
+              placeholder="رمز عبور"
+              name={"password"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "رمز عبور اجباری است",
+                minLength: {
+                  value: 6,
+                  message: "حداقل طول رمز عبور ۶ کاراکتر است",
+                },
+                maxLength: {
+                  value: 22,
+                  message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[a-zA-Z0-9_]{6,22}$/i,
+                  message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ثبت
           </Button>
+        </form>
+      </Modal>
+      <Modal
+        title="ویرایش مدیر"
+        open={isEditAdminModalOpen}
+        onOk={handleEditAdminOk}
+        onCancel={handleEditAdminCancel}
+        footer={null}
+      >
+        <form
+          className={styles.loginForm}
+          onSubmit={handleSubmit(onEditSubmit)}
+        >
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="نام"
+              name={"name"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "نام اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول نام ۳ کاراکتر است",
+                },
+                pattern: {
+                  value: /@"^([\u0600-\u06FF]+\s?)+$"/,
+                  message: "نام فقط کاراکتر های فارسی باشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<MailOutlined />}
+              placeholder="ایمیل"
+              name={"email"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "ایمیل اجباری است",
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: "ایمیل معتبر نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<LockOutlined />}
+              placeholder="رمز عبور"
+              name={"password"}
+              formState={formState}
+              register={register}
+              validations={{
+                maxLength: {
+                  value: 22,
+                  message: "حداکثر طول رمز عبور ۲۲ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[a-zA-Z0-9_]{0,22}$/i,
+                  message: "رمز عبور فقط کاراکتر های انگلیسی باشد",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ویرایش
+          </Button>
+        </form>
+      </Modal>
+      <div className={styles.headerContent}>
+        <div className={styles.tableTitle}>
+          <FontAwesomeIcon icon={faUser} /> لیست مدیران
         </div>
-        <Table
-          dataSource={dataSource}
-          columns={columns}
-          loading={{
-            indicator: (
-              <div>
-                <Spin />
-              </div>
-            ),
-            spinning: loading,
-          }}
-          className={styles.table}
-        />
-      </AdminLayout>
-    </OtherPageLayout>
+      </div>
+      <div className={styles.addRow}>
+        <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
+          <FontAwesomeIcon icon={faPlus} />
+          افزودن مدیر
+        </Button>
+      </div>
+      <Table
+        dataSource={dataSource}
+        columns={columns}
+        loading={{
+          indicator: (
+            <div>
+              <Spin />
+            </div>
+          ),
+          spinning: loading,
+        }}
+        className={styles.table}
+      />
+    </AdminLayout>
   );
 }

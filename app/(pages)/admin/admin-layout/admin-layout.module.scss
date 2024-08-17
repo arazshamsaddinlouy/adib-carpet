@@ -8,6 +8,11 @@
   outline: none;
   border-radius: 4px;
 }
+.headerLayout {
+  height: 80px;
+  background-color: $headerPurple;
+  margin-bottom: 60px;
+}
 
 .addRow {
   direction: rtl;

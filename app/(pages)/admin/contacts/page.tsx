@@ -2,7 +2,6 @@
 
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import OtherPageLayout from "../../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
 import { Button, Modal, Popover, Spin, Table } from "antd";
 import {
@@ -222,178 +221,172 @@ export default function AdminContacts() {
   ];
 
   return (
-    <OtherPageLayout>
-      <AdminLayout activeMenu={"contacts"}>
-        <Modal
-          title="افزودن تماس"
-          open={isAddAdminModalOpen}
-          onOk={handleAddAdminOk}
-          onCancel={handleAddAdminCancel}
-          footer={null}
-        >
-          <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="نام یا سمت"
-                name={"name"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "نام یا سمت اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول نام یا سمت ۳ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 60,
-                    message: "حداکثر طول نام یا سمت ۶۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/i,
-                    message: "نام یا سمت فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<PhoneOutlined />}
-                placeholder="تلفن"
-                name={"phone"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "تلفن اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول تلفن ۳ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 40,
-                    message: "حداکثر طول تلفن ۴۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[0-9-\s]$/i,
-                    message: "تلفن فقط عدد با کاراکتر های فارسی باشد.",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ثبت
-            </Button>
-          </form>
-        </Modal>
-        <Modal
-          title="ویرایش تماس"
-          open={isEditAdminModalOpen}
-          onOk={handleEditAdminOk}
-          onCancel={handleEditAdminCancel}
-          footer={null}
-        >
-          <form
-            className={styles.loginForm}
-            onSubmit={handleSubmit(onEditSubmit)}
-          >
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="نام یا سمت"
-                name={"name"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "نام یا سمت اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول نام یا سمت ۳ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 60,
-                    message: "حداکثر طول نام یا سمت ۶۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[0-9-\s]{3,60}$/i,
-                    message: "نام یا سمت فقط کاراکتر های فارسی باشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomInput
-                icon={<PhoneOutlined />}
-                placeholder="تلفن"
-                name={"phone"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "تلفن اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول تلفن ۳ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 40,
-                    message: "حداکثر طول تلفن ۴۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^$|[A-Z0-9-\s]{3,40}$/i,
-                    message: "تلفن فقط عدد با کاراکتر های فارسی باشد.",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ثبت
-            </Button>
-          </form>
-        </Modal>
-        <div className={styles.headerContent}>
-          <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faUser} /> لیست تماس ها
+    <AdminLayout activeMenu={"contacts"}>
+      <Modal
+        title="افزودن تماس"
+        open={isAddAdminModalOpen}
+        onOk={handleAddAdminOk}
+        onCancel={handleAddAdminCancel}
+        footer={null}
+      >
+        <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="نام یا سمت"
+              name={"name"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "نام یا سمت اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول نام یا سمت ۳ کاراکتر است",
+                },
+                maxLength: {
+                  value: 60,
+                  message: "حداکثر طول نام یا سمت ۶۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/i,
+                  message: "نام یا سمت فقط کاراکتر های فارسی باشد",
+                },
+              }}
+            />
           </div>
-        </div>
-        <div className={styles.addRow}>
-          <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
-            <FontAwesomeIcon icon={faPlus} />
-            افزودن تماس
+          <div>
+            <CustomInput
+              icon={<PhoneOutlined />}
+              placeholder="تلفن"
+              name={"phone"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "تلفن اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول تلفن ۳ کاراکتر است",
+                },
+                maxLength: {
+                  value: 40,
+                  message: "حداکثر طول تلفن ۴۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[0-9-\s]$/i,
+                  message: "تلفن فقط عدد با کاراکتر های فارسی باشد.",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ثبت
           </Button>
+        </form>
+      </Modal>
+      <Modal
+        title="ویرایش تماس"
+        open={isEditAdminModalOpen}
+        onOk={handleEditAdminOk}
+        onCancel={handleEditAdminCancel}
+        footer={null}
+      >
+        <form
+          className={styles.loginForm}
+          onSubmit={handleSubmit(onEditSubmit)}
+        >
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="نام یا سمت"
+              name={"name"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "نام یا سمت اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول نام یا سمت ۳ کاراکتر است",
+                },
+                maxLength: {
+                  value: 60,
+                  message: "حداکثر طول نام یا سمت ۶۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[0-9-\s]{3,60}$/i,
+                  message: "نام یا سمت فقط کاراکتر های فارسی باشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomInput
+              icon={<PhoneOutlined />}
+              placeholder="تلفن"
+              name={"phone"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "تلفن اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول تلفن ۳ کاراکتر است",
+                },
+                maxLength: {
+                  value: 40,
+                  message: "حداکثر طول تلفن ۴۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^$|[A-Z0-9-\s]{3,40}$/i,
+                  message: "تلفن فقط عدد با کاراکتر های فارسی باشد.",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ثبت
+          </Button>
+        </form>
+      </Modal>
+      <div className={styles.headerContent}>
+        <div className={styles.tableTitle}>
+          <FontAwesomeIcon icon={faUser} /> لیست تماس ها
         </div>
-        <Table
-          dataSource={dataSource}
-          columns={columns}
-          loading={{
-            indicator: (
-              <div>
-                <Spin />
-              </div>
-            ),
-            spinning: loading,
-          }}
-          className={styles.table}
-        />
-      </AdminLayout>
-    </OtherPageLayout>
+      </div>
+      <div className={styles.addRow}>
+        <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
+          <FontAwesomeIcon icon={faPlus} />
+          افزودن تماس
+        </Button>
+      </div>
+      <Table
+        dataSource={dataSource}
+        columns={columns}
+        loading={{
+          indicator: (
+            <div>
+              <Spin />
+            </div>
+          ),
+          spinning: loading,
+        }}
+        className={styles.table}
+      />
+    </AdminLayout>
   );
 }

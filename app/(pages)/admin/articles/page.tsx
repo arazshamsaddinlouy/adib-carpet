@@ -2,7 +2,6 @@
 
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import OtherPageLayout from "../../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
 import styles from "./admin-articles.module.scss";
 import { Button, Modal, Popover, Spin, Table } from "antd";
@@ -256,224 +255,218 @@ export default function AdminArticles() {
   ];
 
   return (
-    <OtherPageLayout>
-      <AdminLayout activeMenu={"articles"}>
-        <Modal
-          title="افزودن مقاله"
-          open={isAddAdminModalOpen}
-          onOk={handleAddAdminOk}
-          onCancel={handleAddAdminCancel}
-          footer={null}
-        >
-          <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
-            <div>
-              <ImageUploader fileUploaded={fileUploaded} prefix="article" />
-            </div>
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="عنوان"
-                name={"title"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "عنوان اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول عنوان ۳ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 60,
-                    message: "حداکثر طول عنوان ۶۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
-                    message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="خلاصه"
-                name={"brief"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "خلاصه اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول خلاصه ۲۰ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 200,
-                    message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
-                    message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="توضیحات"
-                name={"content"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "توضیحات اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول توضیحات ۲۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
-                    message: "توضیحات صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ثبت
-            </Button>
-          </form>
-        </Modal>
-        <Modal
-          title="ویرایش مقاله"
-          open={isEditAdminModalOpen}
-          onOk={handleEditAdminOk}
-          onCancel={handleEditAdminCancel}
-          footer={null}
-        >
-          <form
-            className={styles.loginForm}
-            onSubmit={handleSubmit(onEditSubmit)}
-          >
-            <div>
-              <ImageUploader fileUploaded={fileUploaded} prefix="article" />
-            </div>
-            <div>
-              <CustomInput
-                icon={<UserOutlined />}
-                placeholder="عنوان"
-                name={"title"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "عنوان اجباری است",
-                  minLength: {
-                    value: 3,
-                    message: "حداقل طول عنوان ۳ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 60,
-                    message: "حداقل طول عنوان ۶۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
-                    message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="خلاصه"
-                name={"brief"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "خلاصه اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول خلاصه ۲۰ کاراکتر است",
-                  },
-                  maxLength: {
-                    value: 200,
-                    message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
-                    message: "عنوان صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <div>
-              <CustomTextArea
-                icon={<MailOutlined />}
-                placeholder="توضیحات"
-                name={"content"}
-                formState={formState}
-                register={register}
-                validations={{
-                  required: "توضیحات اجباری است",
-                  minLength: {
-                    value: 20,
-                    message: "حداقل طول توضیحات ۲۰ کاراکتر است",
-                  },
-                  pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
-                    message: "توضیحات صحیح نمیباشد",
-                  },
-                }}
-              />
-            </div>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={submitLoading}
-              className={styles.submitBtn}
-              icon={<SendOutlined />}
-              disabled={
-                !formState.isDirty || !formState.isValid || submitLoading
-              }
-            >
-              ثبت
-            </Button>
-          </form>
-        </Modal>
-        <div className={styles.headerContent}>
-          <div className={styles.tableTitle}>
-            <FontAwesomeIcon icon={faFileAlt} /> لیست مقالات
+    <AdminLayout activeMenu={"articles"}>
+      <Modal
+        title="افزودن مقاله"
+        open={isAddAdminModalOpen}
+        onOk={handleAddAdminOk}
+        onCancel={handleAddAdminCancel}
+        footer={null}
+      >
+        <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
+          <div>
+            <ImageUploader fileUploaded={fileUploaded} prefix="article" />
           </div>
-        </div>
-        <div className={styles.addRow}>
-          <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
-            <FontAwesomeIcon icon={faPlus} />
-            افزودن مقاله
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="عنوان"
+              name={"title"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "عنوان اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول عنوان ۳ کاراکتر است",
+                },
+                maxLength: {
+                  value: 60,
+                  message: "حداکثر طول عنوان ۶۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                  message: "عنوان صحیح نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomTextArea
+              icon={<MailOutlined />}
+              placeholder="خلاصه"
+              name={"brief"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "خلاصه اجباری است",
+                minLength: {
+                  value: 20,
+                  message: "حداقل طول خلاصه ۲۰ کاراکتر است",
+                },
+                maxLength: {
+                  value: 200,
+                  message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
+                  message: "عنوان صحیح نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomTextArea
+              icon={<MailOutlined />}
+              placeholder="توضیحات"
+              name={"content"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "توضیحات اجباری است",
+                minLength: {
+                  value: 20,
+                  message: "حداقل طول توضیحات ۲۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
+                  message: "توضیحات صحیح نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ثبت
           </Button>
+        </form>
+      </Modal>
+      <Modal
+        title="ویرایش مقاله"
+        open={isEditAdminModalOpen}
+        onOk={handleEditAdminOk}
+        onCancel={handleEditAdminCancel}
+        footer={null}
+      >
+        <form
+          className={styles.loginForm}
+          onSubmit={handleSubmit(onEditSubmit)}
+        >
+          <div>
+            <ImageUploader fileUploaded={fileUploaded} prefix="article" />
+          </div>
+          <div>
+            <CustomInput
+              icon={<UserOutlined />}
+              placeholder="عنوان"
+              name={"title"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "عنوان اجباری است",
+                minLength: {
+                  value: 3,
+                  message: "حداقل طول عنوان ۳ کاراکتر است",
+                },
+                maxLength: {
+                  value: 60,
+                  message: "حداقل طول عنوان ۶۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                  message: "عنوان صحیح نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomTextArea
+              icon={<MailOutlined />}
+              placeholder="خلاصه"
+              name={"brief"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "خلاصه اجباری است",
+                minLength: {
+                  value: 20,
+                  message: "حداقل طول خلاصه ۲۰ کاراکتر است",
+                },
+                maxLength: {
+                  value: 200,
+                  message: "حداقل طول خلاصه ۲۰۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,200}$/i,
+                  message: "عنوان صحیح نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <div>
+            <CustomTextArea
+              icon={<MailOutlined />}
+              placeholder="توضیحات"
+              name={"content"}
+              formState={formState}
+              register={register}
+              validations={{
+                required: "توضیحات اجباری است",
+                minLength: {
+                  value: 20,
+                  message: "حداقل طول توضیحات ۲۰ کاراکتر است",
+                },
+                pattern: {
+                  value: /^[\u0600-\u06FFa-zA-Z0-9\s]{20,}$/i,
+                  message: "توضیحات صحیح نمیباشد",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={submitLoading}
+            className={styles.submitBtn}
+            icon={<SendOutlined />}
+            disabled={!formState.isDirty || !formState.isValid || submitLoading}
+          >
+            ثبت
+          </Button>
+        </form>
+      </Modal>
+      <div className={styles.headerContent}>
+        <div className={styles.tableTitle}>
+          <FontAwesomeIcon icon={faFileAlt} /> لیست مقالات
         </div>
-        <Table
-          dataSource={dataSource}
-          columns={columns}
-          loading={{
-            indicator: (
-              <div>
-                <Spin />
-              </div>
-            ),
-            spinning: loading,
-          }}
-          className={styles.table}
-        />
-      </AdminLayout>
-    </OtherPageLayout>
+      </div>
+      <div className={styles.addRow}>
+        <Button onClick={showAddAdminModal} className={styles.addAdminBtn}>
+          <FontAwesomeIcon icon={faPlus} />
+          افزودن مقاله
+        </Button>
+      </div>
+      <Table
+        dataSource={dataSource}
+        columns={columns}
+        loading={{
+          indicator: (
+            <div>
+              <Spin />
+            </div>
+          ),
+          spinning: loading,
+        }}
+        className={styles.table}
+      />
+    </AdminLayout>
   );
 }
