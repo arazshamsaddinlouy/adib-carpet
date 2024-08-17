@@ -9,9 +9,6 @@ import HomePrices from "./components/home-prices/home-prices";
 import HomeGallery from "./components/home-gallery/home-gallery";
 
 export default async function Home() {
-  const settings = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/settings`
-  ).then((res) => res.json());
   return (
     <>
       <main className={styles.main}>
