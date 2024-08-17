@@ -1,3 +1,5 @@
+"use client";
+
 import { Col, Container, Row } from "react-bootstrap";
 import styles from "./footer.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,11 +11,19 @@ import {
   faSms,
   faCircle,
 } from "@fortawesome/free-solid-svg-icons";
+import { Setting } from "@prisma/client";
+import { useEffect, useState } from "react";
 
-export default async function Footer() {
-  const settings = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/settings`
-  ).then((res) => res.json());
+export default function Footer() {
+  const [settings, setSettings] = useState<Setting[]>([]);
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/client/settings`)
+      .then((res) => res.json())
+      .then(({ data }: { data: Setting[] }) => {
+        setSettings(data);
+      });
+  }, []);
+
   return (
     <div className={styles.footer}>
       <div className={styles.footerWrapper}>
@@ -28,51 +38,45 @@ export default async function Footer() {
                   <FontAwesomeIcon icon={faPhone} />{" "}
                   <span className={styles.footerContent}>
                     شماره تماس :
-                    {Array.isArray(settings?.data) &&
-                      settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].phone}</>
-                      )}
+                    {Array.isArray(settings) && settings.length > 0 && (
+                      <>{settings[settings.length - 1].phone}</>
+                    )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faEnvelope} />{" "}
                   <span className={styles.footerContent}>
                     پست الکترونیک :{" "}
-                    {Array.isArray(settings?.data) &&
-                      settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].email}</>
-                      )}
+                    {Array.isArray(settings) && settings.length > 0 && (
+                      <>{settings[settings.length - 1].email}</>
+                    )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faClock} />{" "}
                   <span className={styles.footerContent}>
                     ساعات کاری:
-                    {Array.isArray(settings?.data) &&
-                      settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].workingHours}</>
-                      )}
+                    {Array.isArray(settings) && settings.length > 0 && (
+                      <>{settings[settings.length - 1].workingHours}</>
+                    )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faLocation} />{" "}
                   <span className={styles.footerContent}>
-                    {Array.isArray(settings?.data) &&
-                      settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].address}</>
-                      )}
+                    {Array.isArray(settings) && settings.length > 0 && (
+                      <>{settings[settings.length - 1].address}</>
+                    )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faSms} />{" "}
                   <span className={styles.footerContent}>
-                    {Array.isArray(settings?.data) &&
-                      settings.data.length > 0 && (
-                        <>
-                          شماره پیامک :{" "}
-                          {settings[settings.length - 1].smsNumber}
-                        </>
-                      )}
+                    {Array.isArray(settings) && settings.length > 0 && (
+                      <>
+                        شماره پیامک : {settings[settings.length - 1].smsNumber}
+                      </>
+                    )}
                   </span>
                 </li>
               </ul>
