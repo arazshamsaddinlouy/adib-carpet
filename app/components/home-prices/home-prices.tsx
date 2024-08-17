@@ -3,7 +3,10 @@ import Header from "../header/header";
 import styles from "./home-prices.module.scss";
 import { Price } from "@prisma/client";
 
-export default function HomePrices({ prices }: { prices: Price[] }) {
+export default async function HomePrices() {
+  const { data: prices } = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/prices`
+  ).then((res) => res.json());
   return (
     <Container>
       <Header headerTitle="قیمت خدمات" />

@@ -1,15 +1,13 @@
 import styles from "./branches-card.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
-export default function BranchesCard() {
+import { Contact } from "@prisma/client";
+export default function BranchesCard({ contact }: { contact: Contact }) {
   return (
     <div className={styles.branchesWrapper}>
-      <div className={styles.branchesTitle}>شعبه تجریش</div>
+      <div className={styles.branchesTitle}>{contact.name}</div>
       <div className={styles.branchesSubTitle}>
-        <FontAwesomeIcon icon={faPhone} /> ۰۲۱-۲۲۵۶۳۴۴۴
-      </div>
-      <div className={styles.branchesSubTitle}>
-        <FontAwesomeIcon icon={faPhone} /> ۰۲۱-۲۲۵۶۳۴۴۴
+        <FontAwesomeIcon icon={faPhone} /> {contact.phone}
       </div>
     </div>
   );

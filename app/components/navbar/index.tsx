@@ -13,14 +13,25 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import Drawer from "react-modern-drawer";
 import "react-modern-drawer/dist/index.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Setting } from "@prisma/client";
 
-export default function Navbar({ settings }: { settings: Setting[] }) {
+export default function Navbar() {
+  const [settings, setSettings] = useState<Setting[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const toggleDrawer = () => {
     setIsOpen((prevState) => !prevState);
   };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const { data } = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/settings`
+      ).then((res) => res.json());
+      setSettings(data);
+    };
+    fetchData();
+  }, []);
   return (
     <>
       <div className={styles.navbarWrapper}>

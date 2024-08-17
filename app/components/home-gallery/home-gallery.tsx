@@ -3,25 +3,35 @@ import { Col, Container, Row } from "react-bootstrap";
 import styles from "./home-gallery.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
-import gallery from "../../assets/images/gallery.jpg";
 import galleryIcon from "../../assets/images/gallery-icon.png";
 import Link from "next/link";
-export default function HomeGallery() {
+import { Gallery } from "@prisma/client";
+export default async function HomeGallery() {
+  const { data: galleries } = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/galleries`
+  ).then((res) => res.json());
   return (
     <Container>
       <div className={styles.carouselWrapper}>
         <Row>
           <Col xs={12} md={9}>
-            <Row>
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
-                <Col xs={6} md={3} key={`gallery-${item}`}>
-                  <div className={styles.imageGallery} key={`gallery-${item}`}>
-                    <div className={styles.overlayIcon}>قالی شویی مشتری</div>
-                    <Image src={gallery} alt={"قالی شویی روژین"} />
-                  </div>
-                </Col>
-              ))}
-            </Row>
+            <div className={styles.rtl}>
+              <Row>
+                {(galleries || []).map((item: Gallery) => (
+                  <Col xs={6} md={3} key={`gallery-${item.id}`}>
+                    <div className={styles.imageGallery}>
+                      <div className={styles.overlayIcon}>{item.title}</div>
+                      <Image
+                        src={`/uploads/galleries/${item.image}`}
+                        width={200}
+                        height={200}
+                        alt={"قالی شویی روژین"}
+                      />
+                    </div>
+                  </Col>
+                ))}
+              </Row>
+            </div>
           </Col>
           <Col xs={12} md={3}>
             <div className={styles.galleryLabel}>

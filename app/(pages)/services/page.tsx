@@ -6,7 +6,7 @@ import HomeFeatures from "../../components/home-services/home-features";
 import HomeServices from "../../components/home-services/home-services";
 import OtherPageLayout from "../../components/other-pages-layout/_layout";
 
-export default function services() {
+export default async function services() {
   return (
     <OtherPageLayout>
       <Container>

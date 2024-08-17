@@ -1,13 +1,14 @@
-"use client";
-
 import { Col, Container, Row } from "react-bootstrap";
 import Header from "../../components/header/header";
 import OtherPageLayout from "../../components/other-pages-layout/_layout";
 import styles from "./branches.module.scss";
 import BranchesCard from "../../components/branches-card";
-import { Metadata } from "next";
+import { Contact } from "@prisma/client";
 
-export default function branches() {
+export default async function branches() {
+  const branches = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/branches`
+  ).then((res) => res.json());
   return (
     <OtherPageLayout>
       <Container>
@@ -25,11 +26,13 @@ export default function branches() {
             تهران، البرز (کرج) و تبریز، با پوشش سراسری از غرب تا شرق در خدمت
             شماست.
           </div>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((item) => (
-            <Col xs={6} md={4} lg={3} key={`branch-${item}`}>
-              <BranchesCard />
-            </Col>
-          ))}
+          <div className={styles.rtl}>
+            {(branches?.data || []).map((item: Contact) => (
+              <Col xs={6} md={4} lg={3} key={`branch-${item.id}`}>
+                <BranchesCard contact={item} />
+              </Col>
+            ))}
+          </div>
         </Row>
         <div className={styles.subtitle}>
           قالیشویی روژین در سراسر تهران و حومه آماده خدمات رسانی می باشد. اگر
