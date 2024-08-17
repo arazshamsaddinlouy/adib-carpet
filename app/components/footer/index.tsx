@@ -10,7 +10,10 @@ import {
   faCircle,
 } from "@fortawesome/free-solid-svg-icons";
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/settings`
+  ).then((res) => res.json());
   return (
     <div className={styles.footer}>
       <div className={styles.footerWrapper}>
@@ -24,33 +27,52 @@ export default function Footer() {
                 <li>
                   <FontAwesomeIcon icon={faPhone} />{" "}
                   <span className={styles.footerContent}>
-                    شماره تماس : 021 - 3322
+                    شماره تماس :
+                    {Array.isArray(settings?.data) &&
+                      settings.data.length > 0 && (
+                        <>{settings[settings.length - 1].phone}</>
+                      )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faEnvelope} />{" "}
                   <span className={styles.footerContent}>
-                    پست الکترونیک : araz.shamsaddin@gmail.com
+                    پست الکترونیک :{" "}
+                    {Array.isArray(settings?.data) &&
+                      settings.data.length > 0 && (
+                        <>{settings[settings.length - 1].email}</>
+                      )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faClock} />{" "}
                   <span className={styles.footerContent}>
                     ساعات کاری:
-                    <span>شنبه تا ۵ شنبه ۷ الی ۲۳</span> ::
-                    <span> جمعه ها ۷ الی ۲۱:۳۰ </span>
+                    {Array.isArray(settings?.data) &&
+                      settings.data.length > 0 && (
+                        <>{settings[settings.length - 1].workingHours}</>
+                      )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faLocation} />{" "}
                   <span className={styles.footerContent}>
-                    آدرس : شهریار - خیابان فلان - نبش فلان
+                    {Array.isArray(settings?.data) &&
+                      settings.data.length > 0 && (
+                        <>{settings[settings.length - 1].address}</>
+                      )}
                   </span>
                 </li>
                 <li>
                   <FontAwesomeIcon icon={faSms} />{" "}
                   <span className={styles.footerContent}>
-                    شماره پیامک : ۲۲۱۲۳
+                    {Array.isArray(settings?.data) &&
+                      settings.data.length > 0 && (
+                        <>
+                          شماره پیامک :{" "}
+                          {settings[settings.length - 1].smsNumber}
+                        </>
+                      )}
                   </span>
                 </li>
               </ul>
