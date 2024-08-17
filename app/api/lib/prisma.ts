@@ -22,6 +22,9 @@ const prisma = new PrismaClient().$extends({
     setting: {
       paginate,
     },
+    contact: {
+      paginate,
+    },
   },
 });
 export { prisma };

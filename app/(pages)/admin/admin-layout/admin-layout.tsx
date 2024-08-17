@@ -11,6 +11,7 @@ import {
   faUsers,
   faMoneyCheck,
   faGears,
+  faPhone,
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { ConfigProvider } from "antd";
@@ -75,6 +76,13 @@ export default function AdminLayout({
                 >
                   <Link href={"/admin/articles"}>
                     <FontAwesomeIcon icon={faNewspaper} /> مقالات
+                  </Link>
+                </li>
+                <li
+                  className={activeMenu === "contacts" ? styles.activeMenu : ""}
+                >
+                  <Link href={"/admin/contacts"}>
+                    <FontAwesomeIcon icon={faPhone} /> تلفن های تماس
                   </Link>
                 </li>
                 <li

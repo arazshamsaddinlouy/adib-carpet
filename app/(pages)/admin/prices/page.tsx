@@ -254,7 +254,7 @@ export default function AdminPrices() {
                     message: "حداکثر طول خدمات ۶۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/i,
                     message: "خدمات فقط کاراکتر های فارسی باشد",
                   },
                 }}
@@ -278,7 +278,7 @@ export default function AdminPrices() {
                     message: "حداکثر طول قیمت ۴۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]$/i,
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/i,
                     message: "قیمت فقط عدد با کاراکتر های فارسی باشد.",
                   },
                 }}
@@ -328,7 +328,7 @@ export default function AdminPrices() {
                     message: "حداکثر طول خدمات ۶۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
                     message: "خدمات فقط کاراکتر های فارسی باشد",
                   },
                 }}
@@ -352,7 +352,7 @@ export default function AdminPrices() {
                     message: "حداکثر طول قیمت ۴۰ کاراکتر است",
                   },
                   pattern: {
-                    value: /^[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
+                    value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]{3,60}$/i,
                     message: "قیمت فقط عدد با کاراکتر های فارسی باشد.",
                   },
                 }}
