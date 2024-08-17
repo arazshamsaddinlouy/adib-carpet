@@ -30,7 +30,7 @@ export default async function Footer() {
                     شماره تماس :
                     {Array.isArray(settings?.data) &&
                       settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].phone}</>
+                        <>{settings.data[settings.data.length - 1].phone}</>
                       )}
                   </span>
                 </li>
@@ -40,7 +40,7 @@ export default async function Footer() {
                     پست الکترونیک :{" "}
                     {Array.isArray(settings?.data) &&
                       settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].email}</>
+                        <>{settings.data[settings.data.length - 1].email}</>
                       )}
                   </span>
                 </li>
@@ -50,7 +50,9 @@ export default async function Footer() {
                     ساعات کاری:
                     {Array.isArray(settings?.data) &&
                       settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].workingHours}</>
+                        <>
+                          {settings.data[settings.data.length - 1].workingHours}
+                        </>
                       )}
                   </span>
                 </li>
@@ -59,7 +61,7 @@ export default async function Footer() {
                   <span className={styles.footerContent}>
                     {Array.isArray(settings?.data) &&
                       settings.data.length > 0 && (
-                        <>{settings[settings.length - 1].address}</>
+                        <>{settings.data[settings.data.length - 1].address}</>
                       )}
                   </span>
                 </li>
@@ -70,7 +72,7 @@ export default async function Footer() {
                       settings.data.length > 0 && (
                         <>
                           شماره پیامک :{" "}
-                          {settings[settings.length - 1].smsNumber}
+                          {settings.data[settings.data.length - 1].smsNumber}
                         </>
                       )}
                   </span>
