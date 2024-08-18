@@ -4,3 +4,8 @@
   background-color: $headerPurple;
   margin-bottom: 60px;
 }
+@media (max-width: 768px) {
+  .headerLayout {
+    height: 70px;
+  }
+}

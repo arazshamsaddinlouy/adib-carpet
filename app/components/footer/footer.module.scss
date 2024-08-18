@@ -18,6 +18,52 @@
     margin-left: -147vw;
     direction: rtl;
 
+    .socialNetworkList {
+      color: #fff;
+      font-size: 16px;
+    }
+    .telegramImage {
+      height: 20px !important;
+      width: unset !important;
+      filter: grayscale(1);
+      transition: all 0.2s linear;
+
+      &:hover {
+        filter: grayscale(0);
+      }
+    }
+    .largerTelegramImage {
+      height: 26px !important;
+      width: unset !important;
+      filter: grayscale(1);
+      transition: all 0.2s linear;
+
+      &:hover {
+        filter: grayscale(0);
+      }
+    }
+    .socialList {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      padding-right: 0;
+      direction: rtl;
+      font-size: 20px;
+      list-style: none;
+
+      li {
+        width: 30px;
+        text-align: center;
+      }
+      a {
+        color: #ccc !important;
+        transition: all 0.2s linear;
+
+        &:hover {
+          color: #fff !important;
+        }
+      }
+    }
     @media (max-width: 990px) {
       width: 100%;
       min-height: unset;

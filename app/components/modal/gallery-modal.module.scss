@@ -1,0 +1,70 @@
+.lightbox {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  background-color: #fff;
+  border-radius: 8px;
+}
+.closeBtn {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  background-color: transparent;
+  color: #333;
+  outline: none;
+  border: none;
+}
+.backdrop {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 20;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+.prevBtn {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  background-color: #ccc;
+  color: #333;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  outline: none;
+  border: none;
+  line-height: 40px;
+}
+.nextBtn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  background-color: #ccc;
+  color: #333;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  outline: none;
+  border: none;
+  line-height: 40px;
+}
+.caption {
+  padding: 10px;
+  box-sizing: border-box;
+  position: absolute;
+  bottom: 25px;
+  width: calc(100% - 96px);
+  left: 48px;
+  right: 48px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  direction: rtl;
+  font-size: 12px;
+}

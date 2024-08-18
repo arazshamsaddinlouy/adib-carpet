@@ -49,3 +49,8 @@
     }
   }
 }
+@media (max-width: 990px) {
+  .reverseOnXs {
+    flex-direction: column-reverse;
+  }
+}

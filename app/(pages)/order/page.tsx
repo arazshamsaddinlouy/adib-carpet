@@ -17,8 +17,8 @@ export default async function QuickOrder() {
     <OtherPageLayout>
       <Container>
         <Header headerTitle="سفارش آنلاین" />
-        <Row>
-          <Col xs={6}>
+        <Row className={styles.reverseOnXs}>
+          <Col xs={12} md={6}>
             <div className={styles.listOfOrder}>
               <b>نحوه سفارش قالیشویی</b>
               <ul>
@@ -61,7 +61,7 @@ export default async function QuickOrder() {
               </div>
             </div>
           </Col>
-          <Col xs={6}>
+          <Col xs={12} md={6}>
             <OrderForm />
           </Col>
         </Row>

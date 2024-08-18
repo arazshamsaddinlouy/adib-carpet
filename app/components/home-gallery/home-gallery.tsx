@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { Col, Container, Row } from "react-bootstrap";
 import styles from "./home-gallery.module.scss";
@@ -6,10 +8,42 @@ import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 import galleryIcon from "../../assets/images/gallery-icon.png";
 import Link from "next/link";
 import { Gallery } from "@prisma/client";
-export default async function HomeGallery() {
-  const { data: galleries } = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/galleries`
-  ).then((res) => res.json());
+import { useEffect, useState } from "react";
+import ModalComponent from "../modal/gallery-modal";
+export default function HomeGallery() {
+  const [selectedImage, setSelectedImage] = useState<Gallery | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const [images, setImages] = useState<Gallery[]>([]);
+
+  useEffect(() => {
+    async function fetchData() {
+      const { data: galleries } = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/galleries`
+      ).then((res) => res.json());
+      setImages(galleries);
+    }
+    fetchData();
+  }, []);
+  const handleCloseModal = () => {
+    setSelectedImage(null);
+  };
+  const handleNext = () => {
+    const nextIndex =
+      selectedIndex === images.length - 1 ? 0 : selectedIndex + 1;
+    setSelectedImage(images[nextIndex]);
+    setSelectedIndex(nextIndex);
+  };
+
+  const handlePrev = () => {
+    const prevIndex =
+      selectedIndex === 0 ? images.length - 1 : selectedIndex - 1;
+    setSelectedImage(images[prevIndex]);
+    setSelectedIndex(prevIndex);
+  };
+  const handleOnClicked = (item: Gallery, index: number) => {
+    setSelectedImage(item);
+    setSelectedIndex(index);
+  };
   return (
     <Container>
       <div className={styles.carouselWrapper}>
@@ -17,9 +51,12 @@ export default async function HomeGallery() {
           <Col xs={12} md={9}>
             <div className={styles.rtl}>
               <Row>
-                {(galleries || []).map((item: Gallery) => (
+                {(images || []).map((item: Gallery, index: number) => (
                   <Col xs={6} md={3} key={`gallery-${item.id}`}>
-                    <div className={styles.imageGallery}>
+                    <div
+                      className={styles.imageGallery}
+                      onClick={() => handleOnClicked(item, index)}
+                    >
                       <div className={styles.overlayIcon}>{item.title}</div>
                       <Image
                         src={`/uploads/galleries/${item.image}`}
@@ -40,16 +77,21 @@ export default async function HomeGallery() {
                   <Image src={galleryIcon} alt={"ایکن گالری"} width={150} />
                 </div>
                 <div className={styles.galleryText}>گالری تصاویر</div>
-                <div className={styles.allImages}>
-                  <Link href={"/"}>
-                    آرشیو <FontAwesomeIcon icon={faArrowLeftLong} />
-                  </Link>
-                </div>
               </div>
             </div>
           </Col>
         </Row>
-      </div>
+      </div>{" "}
+      {selectedImage && (
+        <ModalComponent
+          images={images}
+          selectedImage={selectedImage}
+          onClose={handleCloseModal}
+          onNext={handleNext}
+          onPrev={handlePrev}
+          selectedIndex={selectedIndex}
+        />
+      )}
     </Container>
   );
 }

@@ -10,6 +10,12 @@ import {
   faCircle,
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
+import WhatsappOutlined from "../../assets/images/whatsapp.png";
+import InstagramOutlined from "../../assets/images/instagram.png";
+import TelegramOutlined from "../../assets/images/telegram.png";
+import RubikaOutlined from "../../assets/images/rubika.png";
+import BaleOutlined from "../../assets/images/bale.png";
+import Image from "next/image";
 
 export default async function Footer() {
   const settings = await fetch(
@@ -112,7 +118,70 @@ export default async function Footer() {
                 </li>
               </ul>
             </Col>
-            <Col xs={12} md={4}></Col>
+            <Col xs={12} md={4}>
+              <div>
+                <div className={styles.socialNetworkList}>
+                  لیست شبکه های اجتماعی
+                </div>
+                <ul className={styles.socialList}>
+                  <li>
+                    <Link href="/">
+                      <Image
+                        className={styles.telegramImage}
+                        src={WhatsappOutlined}
+                        width={20}
+                        height={20}
+                        alt={"واتس اپ"}
+                      />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/">
+                      <Image
+                        className={styles.largerTelegramImage}
+                        src={InstagramOutlined}
+                        width={24}
+                        height={24}
+                        alt={"اینستاگرام"}
+                      />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/">
+                      <Image
+                        className={styles.largerTelegramImage}
+                        src={TelegramOutlined}
+                        width={24}
+                        height={24}
+                        alt={"تلگرام"}
+                      />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/">
+                      <Image
+                        className={styles.telegramImage}
+                        src={RubikaOutlined}
+                        width={20}
+                        height={20}
+                        alt={"روبیکا"}
+                      />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/">
+                      <Image
+                        className={styles.telegramImage}
+                        src={BaleOutlined}
+                        width={20}
+                        height={20}
+                        alt={"روبیکا"}
+                      />
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </Col>
           </Row>
         </Container>
       </div>

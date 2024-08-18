@@ -82,9 +82,6 @@ export default function Navbar() {
               <FontAwesomeIcon icon={faArrowLeftLong} />
             </Link>
           </li>
-          <li className={styles.searchMenuIcon}>
-            <FontAwesomeIcon icon={faSearchPlus} />
-          </li>
         </ul>
       </div>
       <Drawer
@@ -114,10 +111,6 @@ export default function Navbar() {
               <FontAwesomeIcon icon={faArrowLeftLong} />
             </Link>
           </div>
-        </div>
-        <div className="search-drawer-input">
-          <input type={"search"} placeholder="جستجو" />
-          <FontAwesomeIcon icon={faSearch} />
         </div>
       </Drawer>
     </>

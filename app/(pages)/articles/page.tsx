@@ -20,7 +20,7 @@ export default async function articles() {
       <Container>
         <Row className={styles.rtl}>
           {(articles?.data || []).map((item: Article) => (
-            <Col xs={6} md={4} lg={3} key={`article-${item.id}`}>
+            <Col xs={12} md={4} lg={3} key={`article-${item.id}`}>
               <ArticleCard article={item} />
             </Col>
           ))}
