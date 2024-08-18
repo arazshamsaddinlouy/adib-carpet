@@ -60,6 +60,14 @@
             display: inline-block;
             margin-right: 5px;
           }
+          a {
+            color: #ccc !important;
+            text-decoration: none !important;
+            transition: all 0.2s linear;
+            &:hover {
+              color: #eee !important;
+            }
+          }
         }
       }
     }

@@ -1,10 +1,13 @@
-"use client";
-
 import { Container, Row } from "react-bootstrap";
 import Header from "../../components/header/header";
 import OtherPageLayout from "../../components/other-pages-layout/_layout";
 import styles from "./about.module.scss";
 import HomeGallery from "../../components/home-gallery/home-gallery";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "درباره ما - قالی شویی روژین",
+};
 
 export default function about() {
   return (

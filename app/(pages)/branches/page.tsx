@@ -4,7 +4,11 @@ import OtherPageLayout from "../../components/other-pages-layout/_layout";
 import styles from "./branches.module.scss";
 import BranchesCard from "../../components/branches-card";
 import { Contact } from "@prisma/client";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "شعبات - قالی شویی روژین",
+};
 export default async function branches() {
   const branches = await fetch(
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/branches`

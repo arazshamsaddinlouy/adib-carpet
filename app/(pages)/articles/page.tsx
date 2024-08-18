@@ -4,6 +4,12 @@ import OtherPageLayout from "../../components/other-pages-layout/_layout";
 import ArticleCard from "../../components/article-card";
 import { Article } from "@prisma/client";
 import styles from "./articles.module.scss";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "مقالات - قالی شویی روژین",
+};
+
 export default async function articles() {
   const articles = await fetch(
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/articles`

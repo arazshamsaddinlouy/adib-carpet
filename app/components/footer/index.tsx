@@ -9,6 +9,7 @@ import {
   faSms,
   faCircle,
 } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 
 export default async function Footer() {
   const settings = await fetch(
@@ -86,20 +87,28 @@ export default async function Footer() {
               </div>
               <ul className={styles.footerList}>
                 <li>
-                  <FontAwesomeIcon icon={faCircle} />{" "}
-                  <span className={styles.footerContent}>درباره کارخانه</span>
+                  <Link href={"/about"}>
+                    <FontAwesomeIcon icon={faCircle} />{" "}
+                    <span className={styles.footerContent}>درباره کارخانه</span>
+                  </Link>
                 </li>
                 <li>
-                  <FontAwesomeIcon icon={faCircle} />{" "}
-                  <span className={styles.footerContent}>ثبت سفارش</span>
+                  <Link href={"/order"}>
+                    <FontAwesomeIcon icon={faCircle} />{" "}
+                    <span className={styles.footerContent}>ثبت سفارش</span>
+                  </Link>
                 </li>
                 <li>
-                  <FontAwesomeIcon icon={faCircle} />{" "}
-                  <span className={styles.footerContent}>خدمات</span>
+                  <Link href={"/services"}>
+                    <FontAwesomeIcon icon={faCircle} />{" "}
+                    <span className={styles.footerContent}>خدمات</span>
+                  </Link>
                 </li>
                 <li>
-                  <FontAwesomeIcon icon={faCircle} />{" "}
-                  <span className={styles.footerContent}>مقالات</span>
+                  <Link href={"/articles"}>
+                    <FontAwesomeIcon icon={faCircle} />{" "}
+                    <span className={styles.footerContent}>مقالات</span>
+                  </Link>
                 </li>
               </ul>
             </Col>
