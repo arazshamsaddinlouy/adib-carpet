@@ -3,10 +3,7 @@
 import Image from "next/image";
 import { Col, Container, Row } from "react-bootstrap";
 import styles from "./home-gallery.module.scss";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 import galleryIcon from "../../assets/images/gallery-icon.png";
-import Link from "next/link";
 import { Gallery } from "@prisma/client";
 import { useEffect, useState } from "react";
 import ModalComponent from "../modal/gallery-modal";
@@ -58,12 +55,26 @@ export default function HomeGallery() {
                       onClick={() => handleOnClicked(item, index)}
                     >
                       <div className={styles.overlayIcon}>{item.title}</div>
-                      <Image
-                        src={`/uploads/galleries/${item.image}`}
-                        width={200}
-                        height={200}
-                        alt={"قالی شویی روژین"}
-                      />
+                      {item.image.indexOf(".mp4") >= 0 ? (
+                        <video
+                          width="203"
+                          height="178"
+                          controls
+                          className={styles.bgColorVideo}
+                        >
+                          <source
+                            src={`/uploads/galleries/${item.image}`}
+                            type="video/mp4"
+                          />
+                        </video>
+                      ) : (
+                        <Image
+                          src={`/uploads/galleries/${item.image}`}
+                          width={200}
+                          height={200}
+                          alt={"قالی شویی روژین"}
+                        />
+                      )}
                     </div>
                   </Col>
                 ))}

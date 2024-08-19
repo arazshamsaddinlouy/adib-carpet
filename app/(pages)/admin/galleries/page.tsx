@@ -190,7 +190,9 @@ export default function AdminGalleries() {
       dataIndex: "image",
       key: "image",
       render: (text: string, record: Gallery) => {
-        return (
+        return record.image.indexOf(".mp4") >= 0 ? (
+          <div className={styles.videoBox}>ویدئو</div>
+        ) : (
           <Image
             src={`/uploads/galleries/${record.image}`}
             alt={record.title}

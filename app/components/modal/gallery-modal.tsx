@@ -45,13 +45,26 @@ export default function ModalComponent({
                 </button>
 
                 <div className={styles.caption}>{selectedImage.title}</div>
-
-                <Image
-                  src={`/uploads/galleries/${selectedImage.image}`}
-                  alt="Selected Image"
-                  width={660}
-                  height={600}
-                />
+                {selectedImage.image.indexOf(".mp4") >= 0 ? (
+                  <video
+                    width="600"
+                    height="600"
+                    controls
+                    className={styles.bgColorVideo}
+                  >
+                    <source
+                      src={`/uploads/galleries/${selectedImage.image}`}
+                      type="video/mp4"
+                    />
+                  </video>
+                ) : (
+                  <Image
+                    src={`/uploads/galleries/${selectedImage.image}`}
+                    alt="Selected Image"
+                    width={660}
+                    height={600}
+                  />
+                )}
               </div>
             </div>
           </div>
