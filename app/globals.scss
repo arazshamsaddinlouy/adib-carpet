@@ -72,6 +72,14 @@ body {
 .order-carpet-wash-wrapper {
   padding: 0 15px;
 }
+.data-toast-container {
+  max-height: 100px !important;
+  position: relative !important;
+
+  > * {
+    max-height: 100px !important;
+  }
+}
 .order-carpet-wash {
   background-color: $headerPurple;
   padding: 7px 24px;
