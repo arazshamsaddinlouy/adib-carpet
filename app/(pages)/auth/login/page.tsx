@@ -1,7 +1,7 @@
 "use client";
 
+import Navbar from "@/app/components/navbar";
 import styles from "./page.module.scss";
-import OtherPageLayout from "@/app/components/other-pages-layout/_layout";
 import { signIn, SignInResponse } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
@@ -35,7 +35,10 @@ export default function LoginPage() {
   };
 
   return (
-    <OtherPageLayout>
+    <>
+      <div className={styles.headerLayout}>
+        <Navbar />
+      </div>
       <div className={styles.loginContainer}>
         <div className={styles.title}>ورود به پنل ادمین</div>
         <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>
@@ -96,6 +99,6 @@ export default function LoginPage() {
           </button>
         </form>
       </div>
-    </OtherPageLayout>
+    </>
   );
 }
