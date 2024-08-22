@@ -2,8 +2,9 @@
 
 import AdminLayout from "./admin-layout/admin-layout";
 import styles from "./admin.module.scss";
-import { ReactNode } from "react";
 
+export const runtime = "edge";
+export const dynamic = "force-dynamic";
 export default function Admin() {
   return (
     <AdminLayout>

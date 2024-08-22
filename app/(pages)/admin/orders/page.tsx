@@ -11,6 +11,8 @@ import { showToast } from "react-next-toast";
 import { Order } from "@prisma/client";
 import { deleteOrders, getOrders } from "../services/order";
 
+export const runtime = "edge";
+export const dynamic = "force-dynamic";
 export default function AdminOrders() {
   const [page, setPage] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(true);

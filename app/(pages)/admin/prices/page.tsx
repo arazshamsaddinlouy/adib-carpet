@@ -28,7 +28,8 @@ import {
   getPrices,
   updatePrice,
 } from "../services/prices";
-
+export const runtime = "edge";
+export const dynamic = "force-dynamic";
 export default function AdminPrices() {
   const { register, handleSubmit, getValues, formState, setValue, resetField } =
     useForm<Price>({

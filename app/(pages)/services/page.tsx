@@ -7,6 +7,8 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "خدمات - قالی شویی روژین",
 };
+
+export const dynamic = "force-dynamic";
 export default async function services() {
   return (
     <OtherPageLayout>

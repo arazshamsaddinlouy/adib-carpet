@@ -9,9 +9,11 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "ثبت سفارش - قالی شویی روژین",
 };
+
+export const dynamic = "force-dynamic";
 export default async function QuickOrder() {
   const settings = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/settings`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/settings`
   ).then((res) => res.json());
   return (
     <OtherPageLayout>

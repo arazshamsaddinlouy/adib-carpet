@@ -25,16 +25,18 @@ export default function sendRequest(
   params?: any
 ) {
   if (method === RequestMethods.POST) {
-    return axios.post(`${process.env.BASE_API_URL}${url}`, params);
+    return axios.post(`${process.env.NEXT_PUBLIC_BASE_URL}${url}`, params);
   } else if (method === RequestMethods.PUT) {
-    return axios.put(`${process.env.BASE_API_URL}${url}`, params);
+    return axios.put(`${process.env.NEXT_PUBLIC_BASE_URL}${url}`, params);
   } else if (method === RequestMethods.PATCH) {
-    return axios.patch(`${process.env.BASE_API_URL}${url}`, params);
+    return axios.patch(`${process.env.NEXT_PUBLIC_BASE_URL}${url}`, params);
   } else if (method === RequestMethods.DELETE) {
-    return axios.delete(`${process.env.BASE_API_URL}${url}`, { data: params });
+    return axios.delete(`${process.env.NEXT_PUBLIC_BASE_URL}${url}`, {
+      data: params,
+    });
   } else {
     return axios.get(
-      `${process.env.BASE_API_URL}${url}${
+      `${process.env.NEXT_PUBLIC_BASE_URL}${url}${
         params ? objectToQueryString(params) : ""
       }`
     );

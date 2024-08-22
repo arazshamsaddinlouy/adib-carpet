@@ -1,4 +1,5 @@
-import { SessionProvider, signOut, useSession } from "next-auth/react";
+"use client";
+import { signOut, useSession } from "next-auth/react";
 import styles from "./admin-layout.module.scss";
 import { ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -17,6 +18,8 @@ import Link from "next/link";
 import { ConfigProvider } from "antd";
 import faIR from "antd/locale/fa_IR";
 import Navbar from "@/app/components/navbar";
+import { NextAuthProvider } from "@/app/components/next-auth-provider";
+export const dynamic = "force-dynamic";
 
 export default function AdminLayout({
   children,
@@ -27,7 +30,7 @@ export default function AdminLayout({
 }) {
   const { data: session } = useSession();
   return (
-    <SessionProvider>
+    <NextAuthProvider>
       <ConfigProvider locale={faIR} direction="rtl">
         <div className={styles.headerLayout}>
           <Navbar />
@@ -118,6 +121,6 @@ export default function AdminLayout({
           </div>
         </div>
       </ConfigProvider>
-    </SessionProvider>
+    </NextAuthProvider>
   );
 }

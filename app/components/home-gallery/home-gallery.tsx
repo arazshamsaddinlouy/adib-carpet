@@ -15,7 +15,7 @@ export default function HomeGallery() {
   useEffect(() => {
     async function fetchData() {
       const { data: galleries } = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/galleries`
+        `${process.env.NEXT_PUBLIC_BASE_URL}/client/galleries`
       ).then((res) => res.json());
       setImages(galleries);
     }

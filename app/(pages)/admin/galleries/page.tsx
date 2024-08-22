@@ -19,7 +19,6 @@ import { useEffect, useState } from "react";
 import { showToast } from "react-next-toast";
 import { Gallery } from "@prisma/client";
 import CustomInput from "@/app/components/custom-input/custom-input";
-import CustomTextArea from "@/app/components/custom-textarea/custom-textarea";
 import ImageUploader from "@/app/components/image-uploader/image-uploader";
 import Image from "next/image";
 import {
@@ -29,6 +28,8 @@ import {
   updateGallery,
 } from "../services/gallery";
 
+export const runtime = "edge";
+export const dynamic = "force-dynamic";
 export default function AdminGalleries() {
   const { register, handleSubmit, getValues, formState, setValue } =
     useForm<Gallery>({

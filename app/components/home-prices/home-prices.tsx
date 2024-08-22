@@ -5,7 +5,7 @@ import { Price } from "@prisma/client";
 
 export default async function HomePrices() {
   const { data: prices } = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/prices`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/prices`
   ).then((res) => res.json());
   return (
     <Container>

@@ -6,13 +6,14 @@ import { Article } from "@prisma/client";
 import styles from "./articles.module.scss";
 import { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "مقالات - قالی شویی روژین",
 };
 
 export default async function articles() {
   const articles = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/articles`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/articles`
   ).then((res) => res.json());
   return (
     <OtherPageLayout>

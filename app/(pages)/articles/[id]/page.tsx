@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendar, faEye } from "@fortawesome/free-solid-svg-icons";
 import type { Metadata, ResolvingMetadata } from "next";
 
+export const dynamic = "force-dynamic";
 type Props = {
   params: { id: string };
   searchParams: { [key: string]: string | string[] | undefined };
@@ -21,7 +22,7 @@ export async function generateMetadata(
 
   // fetch data
   const { data: article } = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/articles`,
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/articles`,
     {
       method: "POST",
       headers: {
@@ -44,7 +45,7 @@ export default async function ArticleDetails({
 }) {
   const { id } = params;
   const { data: article } = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/client/articles`,
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/articles`,
     {
       method: "POST",
       headers: {

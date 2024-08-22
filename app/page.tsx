@@ -8,6 +8,7 @@ import HomeFeatures from "./components/home-services/home-features";
 import HomePrices from "./components/home-prices/home-prices";
 import HomeGallery from "./components/home-gallery/home-gallery";
 
+export const dynamic = "force-dynamic";
 export default async function Home() {
   return (
     <>

@@ -5,6 +5,7 @@ import styles from "./about.module.scss";
 import HomeGallery from "../../components/home-gallery/home-gallery";
 import { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "درباره ما - قالی شویی روژین",
 };

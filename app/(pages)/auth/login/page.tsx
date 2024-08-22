@@ -7,6 +7,8 @@ import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { showToast } from "react-next-toast";
 
+export const runtime = "edge";
+export const dynamic = "force-dynamic";
 type formInputs = {
   email: string;
   password: string;

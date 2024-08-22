@@ -28,6 +28,8 @@ import CustomTextArea from "@/app/components/custom-textarea/custom-textarea";
 import ImageUploader from "@/app/components/image-uploader/image-uploader";
 import Image from "next/image";
 
+export const runtime = "edge";
+export const dynamic = "force-dynamic";
 export default function AdminArticles() {
   const { register, handleSubmit, getValues, formState, setValue } =
     useForm<Article>({

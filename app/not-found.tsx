@@ -4,6 +4,8 @@ import Image from "next/image";
 import styles from "./page.module.scss";
 import Link from "next/link";
 import { ArrowLeftOutlined } from "@ant-design/icons";
+
+export const dynamic = "force-dynamic";
 export default function Custom404() {
   return (
     <OtherPageLayout>
