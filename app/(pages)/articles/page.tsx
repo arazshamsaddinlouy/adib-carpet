@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 
 export default async function articles() {
   const articles = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/client/articles`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/articles`,
+    { next: { revalidate: 1 } }
   ).then((res) => res.json());
   return (
     <OtherPageLayout>

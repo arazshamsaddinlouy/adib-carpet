@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 };
 export default async function branches() {
   const branches = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/client/branches`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/branches`,
+    { next: { revalidate: 1 } }
   ).then((res) => res.json());
   return (
     <OtherPageLayout>

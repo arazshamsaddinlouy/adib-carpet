@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 export default async function QuickOrder() {
   const settings = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/client/settings`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/settings`,
+    { next: { revalidate: 1 } }
   ).then((res) => res.json());
   return (
     <OtherPageLayout>

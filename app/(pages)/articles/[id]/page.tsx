@@ -24,6 +24,7 @@ export async function generateMetadata(
   const { data: article } = await fetch(
     `${process.env.NEXT_PUBLIC_BASE_URL}/client/articles`,
     {
+      next: { revalidate: 1 },
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -47,6 +48,7 @@ export default async function ArticleDetails({
   const { data: article } = await fetch(
     `${process.env.NEXT_PUBLIC_BASE_URL}/client/articles`,
     {
+      next: { revalidate: 1 },
       method: "POST",
       headers: {
         Accept: "application/json",

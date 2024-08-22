@@ -19,7 +19,8 @@ import Image from "next/image";
 
 export default async function Footer() {
   const settings = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/client/settings`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/client/settings`,
+    { next: { revalidate: 1 } }
   ).then((res) => res.json());
   return (
     <div className={styles.footer}>
