@@ -33,11 +33,13 @@ export default async function branches() {
             شماست.
           </div>
           <div className={styles.rtl}>
-            {(branches?.data || []).map((item: Contact) => (
-              <Col xs={6} md={4} lg={3} key={`branch-${item.id}`}>
-                <BranchesCard contact={item} />
-              </Col>
-            ))}
+            <Row>
+              {(branches?.data || []).map((item: Contact) => (
+                <Col xs={6} md={4} lg={3} key={`branch-${item.id}`}>
+                  <BranchesCard contact={item} />
+                </Col>
+              ))}
+            </Row>
           </div>
         </Row>
         <div className={styles.subtitle}>
