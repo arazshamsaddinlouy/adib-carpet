@@ -322,7 +322,7 @@ export default function AdminContacts() {
                   message: "حداکثر طول نام یا سمت ۶۰ کاراکتر است",
                 },
                 pattern: {
-                  value: /^$|[0-9-\s]{3,60}$/i,
+                  value: /^$|[\u0600-\u06FFa-zA-Z0-9\s]$/i,
                   message: "نام یا سمت فقط کاراکتر های فارسی باشد",
                 },
               }}
@@ -346,7 +346,7 @@ export default function AdminContacts() {
                   message: "حداکثر طول تلفن ۴۰ کاراکتر است",
                 },
                 pattern: {
-                  value: /^$|[A-Z0-9-\s]{3,40}$/i,
+                  value: /^$|[0-9-\s]$/i,
                   message: "تلفن فقط عدد با کاراکتر های فارسی باشد.",
                 },
               }}

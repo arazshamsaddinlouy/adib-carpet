@@ -7,6 +7,14 @@ import NextTopLoader from "nextjs-toploader";
 export const metadata: Metadata = {
   title: "قالی شویی روژین",
   description: "قالی شویی روژین",
+  keywords:
+    "قالی شویی پونک, قالی شویی ونک, قالی شویی نزدیک, قالی شویی تهران پارس,قالی شویی پاسداران, قالی شویی انقلاب, قالی شویی ولیعصر, قالی شویی تهران",
+  openGraph: {
+    title: "قالی شویی روژین",
+    locale: "fa_IR",
+    type: "website",
+  },
+  robots: "index, follow",
 };
 
 export default function RootLayout({
@@ -15,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="fa">
       <body>
         <NextAuthProvider>
           <ReduxProviders>
