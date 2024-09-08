@@ -198,7 +198,7 @@ export default function AdminGalleries() {
           <div className={styles.videoBox}>ویدئو</div>
         ) : (
           <Image
-            src={`/uploads/galleries/${record.image}`}
+            src={`${process.env.NEXT_PUBLIC_IMAGE}/uploads/galleries/${record.image}`}
             alt={record.title}
             width={75}
             height={75}

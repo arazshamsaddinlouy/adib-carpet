@@ -66,13 +66,13 @@ export default function HomeGallery() {
                             className={styles.bgColorVideo}
                           >
                             <source
-                              src={`/uploads/galleries/${item.image}`}
+                              src={`${process.env.NEXT_PUBLIC_IMAGE}/uploads/galleries/${item.image}`}
                               type="video/mp4"
                             />
                           </video>
                         ) : (
                           <Image
-                            src={`/uploads/galleries/${item.image}`}
+                            src={`${process.env.NEXT_PUBLIC_IMAGE}/uploads/galleries/${item.image}`}
                             width={200}
                             height={200}
                             alt={"قالی شویی روژین"}

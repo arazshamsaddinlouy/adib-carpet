@@ -34,7 +34,7 @@ export default async function Galleries() {
                           {item.image.indexOf(".mp4") >= 0 ? (
                             <video controls className={styles.bgColorVideo}>
                               <source
-                                src={`/uploads/galleries/${item.image}`}
+                                src={`${process.env.NEXT_PUBLIC_IMAGE}/uploads/galleries/${item.image}`}
                                 type="video/mp4"
                               />
                             </video>
