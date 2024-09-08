@@ -1,0 +1,49 @@
+.imageGallery {
+  position: relative;
+  height: 0;
+  padding-bottom: 80% !important;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-left: 10px;
+  margin-right: 10px;
+  margin-bottom: 30px;
+
+  img {
+    position: absolute;
+    border-radius: 8px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+  }
+
+  .overlayIcon {
+    position: absolute;
+    background-color: rgba(69, 26, 155, 0.8);
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.2s linear;
+  }
+
+  &:hover {
+    .overlayIcon {
+      opacity: 0;
+    }
+  }
+}
+.rtl {
+  direction: rtl;
+}
+.bgColorVideo {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}

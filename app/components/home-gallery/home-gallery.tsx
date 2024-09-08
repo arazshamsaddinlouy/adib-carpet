@@ -7,6 +7,7 @@ import galleryIcon from "../../assets/images/gallery-icon.png";
 import { Gallery } from "@prisma/client";
 import { useEffect, useState } from "react";
 import ModalComponent from "../modal/gallery-modal";
+import Link from "next/link";
 export default function HomeGallery() {
   const [selectedImage, setSelectedImage] = useState<Gallery | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
@@ -49,36 +50,38 @@ export default function HomeGallery() {
           <Col xs={12} md={9}>
             <div className={styles.rtl}>
               <Row>
-                {(images || []).map((item: Gallery, index: number) => (
-                  <Col xs={6} md={3} key={`gallery-${item.id}`}>
-                    <div
-                      className={styles.imageGallery}
-                      onClick={() => handleOnClicked(item, index)}
-                    >
-                      <div className={styles.overlayIcon}>{item.title}</div>
-                      {item.image.indexOf(".mp4") >= 0 ? (
-                        <video
-                          width="203"
-                          height="178"
-                          controls
-                          className={styles.bgColorVideo}
-                        >
-                          <source
+                {(images.slice(0, 8) || []).map(
+                  (item: Gallery, index: number) => (
+                    <Col xs={6} md={3} key={`gallery-${item.id}`}>
+                      <div
+                        className={styles.imageGallery}
+                        onClick={() => handleOnClicked(item, index)}
+                      >
+                        <div className={styles.overlayIcon}>{item.title}</div>
+                        {item.image.indexOf(".mp4") >= 0 ? (
+                          <video
+                            width="203"
+                            height="178"
+                            controls
+                            className={styles.bgColorVideo}
+                          >
+                            <source
+                              src={`/uploads/galleries/${item.image}`}
+                              type="video/mp4"
+                            />
+                          </video>
+                        ) : (
+                          <Image
                             src={`/uploads/galleries/${item.image}`}
-                            type="video/mp4"
+                            width={200}
+                            height={200}
+                            alt={"قالی شویی روژین"}
                           />
-                        </video>
-                      ) : (
-                        <Image
-                          src={`/uploads/galleries/${item.image}`}
-                          width={200}
-                          height={200}
-                          alt={"قالی شویی روژین"}
-                        />
-                      )}
-                    </div>
-                  </Col>
-                ))}
+                        )}
+                      </div>
+                    </Col>
+                  )
+                )}
               </Row>
             </div>
           </Col>
@@ -89,6 +92,9 @@ export default function HomeGallery() {
                   <Image src={galleryIcon} alt={"ایکن گالری"} width={150} />
                 </div>
                 <div className={styles.galleryText}>گالری تصاویر</div>
+                <div className={styles.allImages}>
+                  <Link href={"/galleries"}>همه تصاویر</Link>
+                </div>
               </div>
             </div>
           </Col>
