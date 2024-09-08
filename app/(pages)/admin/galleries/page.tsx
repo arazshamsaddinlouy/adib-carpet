@@ -27,6 +27,7 @@ import {
   getGalleries,
   updateGallery,
 } from "../services/gallery";
+import Pagination from "@/app/components/pagination/Pagination";
 
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
@@ -37,6 +38,7 @@ export default function AdminGalleries() {
     });
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
+  const [meta, setMeta] = useState<any>();
   const [editId, setEditId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const [dataSource, setDataSource] = useState<Gallery[]>([]);
@@ -172,8 +174,9 @@ export default function AdminGalleries() {
   const fetchGalleries = () => {
     setLoading(true);
     getGalleries(page)
-      .then(({ data }: { data: { data: Gallery[] } }) => {
+      .then(({ data }: { data: { data: Gallery[]; meta: any } }) => {
         setDataSource(data.data);
+        setMeta(data.meta);
         setLoading(false);
       })
       .catch((e) => {
@@ -371,7 +374,12 @@ export default function AdminGalleries() {
           ),
           spinning: loading,
         }}
+        pagination={false}
         className={styles.table}
+      />
+      <Pagination
+        pageCount={meta?.pageCount || 1}
+        handlePage={(p: number) => setPage(p)}
       />
     </AdminLayout>
   );

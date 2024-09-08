@@ -121,6 +121,9 @@ export async function GET(req: NextRequest) {
             updatedAt: false,
             description: true,
           },
+          orderBy: {
+            id: "desc",
+          },
         })
         .withPages({
           limit: 10,

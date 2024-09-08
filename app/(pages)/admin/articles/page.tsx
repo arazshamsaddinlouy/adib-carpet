@@ -27,6 +27,7 @@ import CustomInput from "@/app/components/custom-input/custom-input";
 import CustomTextArea from "@/app/components/custom-textarea/custom-textarea";
 import ImageUploader from "@/app/components/image-uploader/image-uploader";
 import Image from "next/image";
+import Pagination from "@/app/components/pagination/Pagination";
 
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
@@ -37,6 +38,7 @@ export default function AdminArticles() {
     });
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
+  const [meta, setMeta] = useState<any>(null);
   const [editId, setEditId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const [dataSource, setDataSource] = useState<Article[]>([]);
@@ -180,8 +182,9 @@ export default function AdminArticles() {
   const fetchArticle = () => {
     setLoading(true);
     getArticles(page)
-      .then(({ data }: { data: { data: Article[] } }) => {
+      .then(({ data }: { data: { data: Article[]; meta: any } }) => {
         setDataSource(data.data);
+        setMeta(data.meta);
         setLoading(false);
       })
       .catch((e) => {
@@ -467,7 +470,12 @@ export default function AdminArticles() {
           ),
           spinning: loading,
         }}
+        pagination={false}
         className={styles.table}
+      />
+      <Pagination
+        pageCount={meta?.pageCount || 1}
+        handlePage={(p: number) => setPage(p)}
       />
     </AdminLayout>
   );

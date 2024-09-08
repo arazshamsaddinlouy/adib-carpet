@@ -1,7 +1,6 @@
 "use client";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import OtherPageLayout from "../../../components/other-pages-layout/_layout";
 import AdminLayout from "../admin-layout/admin-layout";
 import styles from "./admin-orders.module.scss";
 import { Button, Popover, Spin, Table } from "antd";
@@ -10,11 +9,13 @@ import { useEffect, useState } from "react";
 import { showToast } from "react-next-toast";
 import { Order } from "@prisma/client";
 import { deleteOrders, getOrders } from "../services/order";
+import Pagination from "@/app/components/pagination/Pagination";
 
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
 export default function AdminOrders() {
   const [page, setPage] = useState<number>(1);
+  const [meta, setMeta] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [dataSource, setDataSource] = useState<Order[]>([]);
   const deleteOrderRow = (id: string) => {
@@ -52,8 +53,9 @@ export default function AdminOrders() {
   const fetchOrders = () => {
     setLoading(true);
     getOrders(page)
-      .then(({ data }: { data: { data: Order[] } }) => {
+      .then(({ data }: { data: { data: Order[]; meta: any } }) => {
         setDataSource(data.data);
+        setMeta(data.meta);
         setLoading(false);
       })
       .catch((e) => {
@@ -130,7 +132,12 @@ export default function AdminOrders() {
           ),
           spinning: loading,
         }}
+        pagination={false}
         className={styles.table}
+      />
+      <Pagination
+        pageCount={meta?.pageCount || 1}
+        handlePage={(p: number) => setPage(p)}
       />
     </AdminLayout>
   );

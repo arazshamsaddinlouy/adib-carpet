@@ -104,6 +104,9 @@ export default function Navbar() {
           <li>
             <Link href={"/branches"}>شماره تلفن شعب</Link>
           </li>
+          <li>
+            <Link href={"/about"}>درباره ما</Link>
+          </li>
         </ul>
         <div className="order-carpet-wash-wrapper">
           <div className={"order-carpet-wash"}>

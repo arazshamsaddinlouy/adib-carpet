@@ -6,18 +6,29 @@ export enum RequestMethods {
   PUT = "put",
   PATCH = "patch",
 }
-export const objectToQueryString = (queryParameters: any) => {
-  return queryParameters
-    ? Object.entries(queryParameters).reduce(
-        (queryString, [key, val], index) => {
-          const symbol = queryString.length === 0 ? "?" : "&";
-          queryString +=
-            typeof val === "string" ? `${symbol}${key}=${val}` : "";
-          return queryString;
-        },
-        ""
-      )
-    : "";
+export const objectToQueryString = (json: any): string => {
+  let queryString = "";
+
+  Object.keys(json).map((key, index) => {
+    if (index === 0) {
+      queryString += `${key}=`;
+    } else {
+      queryString += `&${key}=`;
+    }
+
+    if (Array.isArray(json[key])) {
+      json[key].map((value: any, i: number, arr: any[]) => {
+        if (i === arr.length - 1) {
+          queryString += `${value}`;
+        } else {
+          queryString += `${value},`;
+        }
+      });
+    } else {
+      queryString += `${json[key]}`;
+    }
+  });
+  return queryString;
 };
 export default function sendRequest(
   url: string,
@@ -37,7 +48,7 @@ export default function sendRequest(
   } else {
     return axios.get(
       `${process.env.NEXT_PUBLIC_BASE_URL}${url}${
-        params ? objectToQueryString(params) : ""
+        params ? "?" + objectToQueryString(params) : ""
       }`
     );
   }

@@ -1,0 +1,24 @@
+@import "../../assets/styles/variables";
+
+.paginationWrapper {
+  margin: 30px auto;
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  flex-direction: row-reverse;
+  li {
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    background-color: $headerPurple;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    line-height: 30px;
+  }
+}

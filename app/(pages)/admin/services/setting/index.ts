@@ -2,7 +2,7 @@ import { Setting } from "@prisma/client";
 import sendRequest, { RequestMethods } from "../base";
 
 export const getSettings = (page: number) => {
-  return sendRequest("/settings", RequestMethods.GET, { page: 1 });
+  return sendRequest("/settings", RequestMethods.GET, { page: page });
 };
 
 export const deleteSetting = (id: string) => {

@@ -30,6 +30,7 @@ import {
   getSettings,
   updateSetting,
 } from "../services/setting";
+import Pagination from "@/app/components/pagination/Pagination";
 
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
@@ -40,6 +41,7 @@ export default function AdminSettings() {
     });
   const [submitLoading, isSubmitLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(1);
+  const [meta, setMeta] = useState<any>();
   const [editId, setEditId] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const [dataSource, setDataSource] = useState<Setting[]>([]);
@@ -179,8 +181,9 @@ export default function AdminSettings() {
   const fetchSettings = () => {
     setLoading(true);
     getSettings(page)
-      .then(({ data }: { data: { data: Setting[] } }) => {
+      .then(({ data }: { data: { data: Setting[]; meta: any } }) => {
         setDataSource(data.data);
+        setMeta(data.meta);
         setLoading(false);
       })
       .catch((e) => {
@@ -514,7 +517,12 @@ export default function AdminSettings() {
           ),
           spinning: loading,
         }}
+        pagination={false}
         className={styles.table}
+      />
+      <Pagination
+        pageCount={meta?.pageCount || 1}
+        handlePage={(p: number) => setPage(p)}
       />
     </AdminLayout>
   );

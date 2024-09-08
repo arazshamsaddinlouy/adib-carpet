@@ -2,7 +2,7 @@ import { Price } from "@prisma/client";
 import sendRequest, { RequestMethods } from "../base";
 
 export const getPrices = (page: number) => {
-  return sendRequest("/price", RequestMethods.GET, { page: 1 });
+  return sendRequest("/price", RequestMethods.GET, { page: page });
 };
 
 export const deletePrice = (id: string) => {

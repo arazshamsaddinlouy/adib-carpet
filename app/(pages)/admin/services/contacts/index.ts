@@ -2,7 +2,7 @@ import { Contact } from "@prisma/client";
 import sendRequest, { RequestMethods } from "../base";
 
 export const getContacts = (page: number) => {
-  return sendRequest("/contact", RequestMethods.GET, { page: 1 });
+  return sendRequest("/contact", RequestMethods.GET, { page: page });
 };
 
 export const deleteContact = (id: string) => {
