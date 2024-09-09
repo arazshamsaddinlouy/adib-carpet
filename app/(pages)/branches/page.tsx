@@ -48,7 +48,7 @@ export default async function branches() {
         </Row>
         <div className={styles.subtitle}>
           قالیشویی روژین در سراسر تهران و حومه آماده خدمات رسانی می باشد. اگر
-          شعبه موردنظر خود را پیدا نکردید با شماره چهار رقمی{" "}
+          شعبه موردنظر خود را پیدا نکردید با شماره{" "}
           {Array.isArray(data) && data.length > 0
             ? data[data.length - 1].phone
             : ""}{" "}
