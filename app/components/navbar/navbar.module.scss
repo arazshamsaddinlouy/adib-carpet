@@ -10,6 +10,12 @@
   padding-right: 0;
   z-index: 20;
 
+  @media (max-width: 768px) {
+    position: fixed;
+    top: 0;
+    z-index: 300;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  }
   .navMenu {
     display: none !important;
 

@@ -2,8 +2,8 @@
 .contentForIntro {
   color: #ccc;
   text-align: center;
-  font-size: 13px;
-  line-height: 22px;
+  font-size: 15px;
+  line-height: 27px;
   max-width: 50%;
   margin: 0 auto;
 
@@ -55,6 +55,10 @@
     background-color: $menuPurple;
     filter: blur(12px);
     opacity: 0.8;
+
+    @media (max-width: 768px) {
+      z-index: -2;
+    }
   }
 
   .circleMiddleTwo {
@@ -121,6 +125,11 @@
         color: #fff;
         margin-bottom: 10px;
         line-height: 30px;
+      }
+
+      @media (max-width: 768px) {
+        padding-right: 15px !important;
+        padding-left: 0;
       }
     }
   }

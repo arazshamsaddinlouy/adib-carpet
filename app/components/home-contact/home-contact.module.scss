@@ -1,0 +1,29 @@
+@import "../../assets/styles/variables";
+
+.contactMobile {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 200;
+  padding: 20px 0;
+  text-align: center;
+  line-height: 27px;
+  display: none;
+  background-color: $yellowContrastColor;
+  box-shadow: 0 -4px 4px rgba(0, 0, 0, 0.1);
+  @media (max-width: 768px) {
+    display: block;
+
+    a {
+      color: #333 !important;
+      text-decoration: none !important;
+      display: flex;
+      width: 100%;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row-reverse;
+    }
+  }
+}
