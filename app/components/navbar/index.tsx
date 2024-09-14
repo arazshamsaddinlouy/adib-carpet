@@ -3,19 +3,14 @@
 import styles from "./navbar.module.scss";
 import Image from "next/image";
 import supportImage from "../../assets/images/support.svg";
-import {
-  faArrowLeftLong,
-  faNavicon,
-  faSearch,
-  faSearchPlus,
-} from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeftLong, faNavicon } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import Drawer from "react-modern-drawer";
 import "react-modern-drawer/dist/index.css";
 import { useEffect, useState } from "react";
 import { Setting } from "@prisma/client";
-
+import logo from "./logo.jpg";
 export default function Navbar() {
   const [settings, setSettings] = useState<Setting[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -39,8 +34,13 @@ export default function Navbar() {
         <button className={styles.navMenu} onClick={toggleDrawer}>
           <FontAwesomeIcon icon={faNavicon} />
         </button>
-
+        <div className={styles.menuLogoMobile}>
+          <Image src={logo} alt={"قالی شویی روژین"} height={120} />
+        </div>
         <ul className={styles.menuList}>
+          <li className={styles.logoMenuItem}>
+            <Image src={logo} alt={"قالی شویی روژین"} height={120} />
+          </li>
           <li>
             <Link href={"/"}>صفحه اصلی</Link>
           </li>

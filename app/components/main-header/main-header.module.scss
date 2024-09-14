@@ -5,6 +5,24 @@
   background-color: $headerPurple;
   position: relative;
 
+  .logoHeader {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    border-radius: 50px;
+    overflow: hidden;
+    margin-bottom: 30px;
+
+    img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100px;
+      height: auto !important;
+    }
+  }
+
   @media (max-width: 990px) {
     height: 1000px;
   }
