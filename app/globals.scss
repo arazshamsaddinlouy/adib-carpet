@@ -100,3 +100,7 @@ body {
     top: 2px;
   }
 }
+
+.EZDrawer__container.drawer-module-list {
+  z-index: 400 !important;
+}

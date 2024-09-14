@@ -34,6 +34,10 @@
     background-color: $menuPurple;
     filter: blur(12px);
     opacity: 0.8;
+
+    @media (max-width: 768px) {
+      z-index: -2;
+    }
   }
 
   .circleMiddleTwo {

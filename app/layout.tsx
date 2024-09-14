@@ -3,6 +3,7 @@ import "./globals.scss";
 import { NextAuthProvider } from "./components/next-auth-provider";
 import { ReduxProviders } from "./components/redux-provider";
 import NextTopLoader from "nextjs-toploader";
+import HomeContact from "./components/home-contact";
 
 export const metadata: Metadata = {
   title: "قالی شویی روژین",
@@ -52,6 +53,7 @@ export default function RootLayout({
           <ReduxProviders>
             <NextTopLoader showSpinner={false} />
             {children}
+            <HomeContact />
           </ReduxProviders>
         </NextAuthProvider>
       </body>
