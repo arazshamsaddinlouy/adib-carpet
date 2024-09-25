@@ -2,7 +2,7 @@
 
 import { SubmitHandler, useForm } from "react-hook-form";
 import { Order } from "@prisma/client";
-import { submitOrder } from "../../(pages)/admin/services/order";
+import { submitOrder } from "@/app/(pages)/admin/services/order";
 import { v4 as uuidv4 } from "uuid";
 import { useState } from "react";
 import { showToast } from "react-next-toast";

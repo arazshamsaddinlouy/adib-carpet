@@ -7,7 +7,6 @@ import HomeServices from "./components/home-services/home-services";
 import HomeFeatures from "./components/home-services/home-features";
 import HomePrices from "./components/home-prices/home-prices";
 import HomeGallery from "./components/home-gallery/home-gallery";
-import HomeArticles from "./components/home-articles";
 import HomeBranches from "./components/home-branches";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +20,6 @@ export default async function Home() {
         <HomeServices />
         <HomeFeatures />
         <HomeBranches />
-        <HomeArticles />
         <HomePrices />
         <HomeGallery />
       </main>
