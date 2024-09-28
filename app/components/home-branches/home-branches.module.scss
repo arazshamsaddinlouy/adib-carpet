@@ -1,0 +1,30 @@
+.salesBox {
+  background-color: #fff;
+  border-radius: 6px;
+  padding: 20px;
+  height: 300px;
+  text-align: center;
+
+  .specialSale {
+    font-size: 30px;
+    padding-top: 60px;
+  }
+  .specialSaleSubtitle {
+    font-size: 15px;
+    padding-top: 20px;
+    color: #444;
+  }
+  .submitOrder {
+    a {
+      padding: 5px 10px;
+      background-color: #e0e0e0;
+      text-decoration: none;
+      color: #333;
+      font-size: 12px;
+      margin: 10px auto;
+      padding: 5px 10px;
+      display: inline-block;
+      border-radius: 4px;
+    }
+  }
+}

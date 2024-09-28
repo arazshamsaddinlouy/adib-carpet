@@ -17,8 +17,10 @@ export default function HomeBranchCard({
         <Image src={image} alt={label} width={200} />
       </div>
       <div className={styles.gradient}>
-        <div>{label}</div>
-        <div>{phone}</div>
+        <div className={styles.info}>
+          <div className={styles.label}>{label}</div>
+          <div className={styles.phone}>{phone}</div>
+        </div>
       </div>
     </div>
   );
