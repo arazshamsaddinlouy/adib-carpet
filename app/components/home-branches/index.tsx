@@ -6,11 +6,13 @@ import north from "./north.webp";
 import east from "./east.jpg";
 import south from "./south.jpg";
 import west from "./west.jpg";
+import Header from "../header/header";
 
 export default function HomeBranches() {
   return (
     <div>
       <Container>
+        <Header headerTitle="شعب قالی شویی روژین" />
         <Row>
           <Col xs={12} md={9}>
             <Row>
@@ -46,7 +48,7 @@ export default function HomeBranches() {
           </Col>
           <Col xs={12} md={3}>
             <div className={styles.salesBox}>
-              <div className={styles.specialSale}>تخفیف ویژه</div>
+              <div className={styles.specialSale}>۲۰٪ تخفیف ویژه</div>
               <div className={styles.specialSaleSubtitle}>
                 برای متقاضیانی که از سایت ثبت سفارش کنند
               </div>

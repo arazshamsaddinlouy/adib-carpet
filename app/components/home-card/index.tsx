@@ -15,7 +15,7 @@ export default function HomeCard({
       <div className={styles.icon}>
         <Image src={icon} alt={title} height={100} />
       </div>
-      <div className={styles.title}>{title}</div>
+      <h2 className={styles.title}>{title}</h2>
       <div className={styles.subtitle}>{subtitle}</div>
     </div>
   );
