@@ -1,0 +1,54 @@
+.homeCardWrapper {
+  height: 300px;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+
+  .imageWrapper {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+
+    img {
+      height: 100%;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: unset !important;
+      transform: translate(-50%, -50%);
+    }
+  }
+  .gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9),
+      rgba(0, 0, 0, 0.5),
+      rgba(0, 0, 0, 0)
+    );
+    padding: 10px;
+    direction: rtl;
+    text-align: right;
+    .info {
+      position: absolute;
+      right: 15px;
+      bottom: 15px;
+      .label {
+        color: #fff;
+        font-size: 19px;
+        margin-bottom: 5px;
+      }
+      .phone {
+        font-size: 13px;
+        color: #ccc;
+      }
+    }
+  }
+}
