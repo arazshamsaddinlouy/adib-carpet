@@ -31,7 +31,7 @@
     a {
       font-size: 12px !important;
       text-decoration: none !important;
-      color: #fff !important;
+      color: #111 !important;
       svg {
         width: 20px !important;
       }
@@ -42,7 +42,7 @@
     padding-bottom: 126%;
     background-color: $headerPurple;
     border-radius: 8px;
-    color: #fff;
+    color: #111;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -80,14 +80,14 @@
 
   .overlayIcon {
     position: absolute;
-    background-color: rgba(69, 26, 155, 0.8);
+    background-color: rgba(225, 225, 225, 0.8);
     width: 100%;
     height: 100%;
     z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #fff;
+    color: #111;
     font-size: 16px;
     transition: all 0.2s linear;
   }

@@ -14,7 +14,7 @@
   margin: 60px auto;
 
   .title {
-    color: #fff;
+    color: #111;
     text-align: center;
     padding-top: 10px;
     padding-bottom: 10px;
@@ -28,7 +28,7 @@
       font-size: 20px;
       margin-top: 15px;
       margin-bottom: 15px;
-      color: #fff;
+      color: #111;
     }
     .error {
       font-size: 12px;
@@ -50,7 +50,7 @@
       font-size: 17px;
       width: 100%;
       line-height: 60px;
-      color: #fff;
+      color: #111;
 
       &::placeholder {
         color: #f0f0f0;
@@ -67,7 +67,7 @@
       margin-top: 20px;
       height: 60px;
       line-height: 60px;
-      color: #fff;
+      color: #111;
     }
   }
 }

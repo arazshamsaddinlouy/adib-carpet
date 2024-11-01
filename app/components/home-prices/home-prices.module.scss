@@ -1,6 +1,6 @@
 @import "../../assets/styles/variables";
 .contentForIntro {
-  color: #ccc;
+  color: #333;
   text-align: center;
   font-size: 13px;
   line-height: 22px;
@@ -11,7 +11,7 @@
     width: 100%;
     direction: rtl !important;
     text-align: right !important;
-    color: #fff;
+    color: #111;
     font-size: 14px;
     line-height: 35px;
   }
@@ -23,7 +23,7 @@
   margin-top: 40px;
   thead {
     height: 60px;
-    color: #fff;
+    color: #111;
     background-color: $menuPurple;
     tr {
       th {
@@ -37,7 +37,7 @@
       td {
         padding-top: 20px;
         padding-bottom: 20px;
-        color: #fff;
+        color: #111;
         font-size: 13px;
         text-align: center;
       }

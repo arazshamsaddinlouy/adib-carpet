@@ -19,7 +19,7 @@
     direction: rtl;
 
     .socialNetworkList {
-      color: #fff;
+      color: #111;
       font-size: 16px;
     }
     .telegramImage {
@@ -56,11 +56,11 @@
         text-align: center;
       }
       a {
-        color: #ccc !important;
+        color: #333 !important;
         transition: all 0.2s linear;
 
         &:hover {
-          color: #fff !important;
+          color: #111 !important;
         }
       }
     }
@@ -78,7 +78,7 @@
         padding-top: 30px;
       }
       .footerTitle {
-        color: #fff;
+        color: #111;
         margin-bottom: 15px;
         > span {
           height: 1px;
@@ -93,11 +93,11 @@
 
       .footerList {
         list-style: none;
-        color: #fff;
+        color: #111;
         padding-right: 0;
 
         li {
-          color: #ccc;
+          color: #333;
           font-size: 12px;
           padding: 7px 0;
           svg {
@@ -108,11 +108,11 @@
             margin-right: 5px;
           }
           a {
-            color: #ccc !important;
+            color: #333 !important;
             text-decoration: none !important;
             transition: all 0.2s linear;
             &:hover {
-              color: #eee !important;
+              color: #333 !important;
             }
           }
         }

@@ -22,7 +22,7 @@
 
 .addAdminBtn {
   background-color: $headerPurple;
-  color: #fff !important;
+  color: #111 !important;
   border: 1px solid $menuPurple !important;
   font-size: 12px;
   &:hover {
@@ -41,7 +41,7 @@
     padding: 10px 15px;
     box-sizing: border-box;
     border-radius: 5px;
-    color: #fff;
+    color: #111;
     direction: rtl;
     text-align: right;
     font-size: 13px;
@@ -54,7 +54,7 @@
       outline: none;
       border: none;
       padding: 4px 12px;
-      color: #fff;
+      color: #111;
       font-size: 12px;
       border-radius: 4px;
 
@@ -90,7 +90,7 @@
         margin-bottom: 10px;
         border-radius: 8px;
         direction: rtl;
-        color: #fff;
+        color: #111;
 
         svg {
           height: 18px;
@@ -116,7 +116,7 @@
           margin-bottom: 10px;
 
           a {
-            color: #fff;
+            color: #111;
             font-size: 14px;
             text-decoration: none;
 
@@ -177,7 +177,7 @@
       background: $headerPurple;
       th {
         background: $headerPurple !important;
-        color: #fff !important;
+        color: #111 !important;
         border-bottom: 1px solid $adminPurple !important;
 
         &:before {
@@ -189,11 +189,11 @@
   tbody {
     tr:nth-child(odd) {
       background-color: $menuPurple;
-      color: #fff;
+      color: #111;
     }
     tr:nth-child(even) {
       background-color: $adminPurple;
-      color: #fff;
+      color: #111;
     }
     tr {
       td {
@@ -211,16 +211,16 @@
     li {
       border: 1px solid $menuPurple !important;
       background-color: $adminPurple !important;
-      color: #fff !important;
+      color: #111 !important;
 
       svg {
-        color: #fff !important;
+        color: #111 !important;
       }
     }
   }
   .adminName {
     display: flex;
-    color: #fff;
+    color: #111;
   }
 }
 .tableTitle {
@@ -230,7 +230,7 @@
   display: flex;
   flex-direction: row-reverse;
   background-color: $adminPurple;
-  color: #fff;
+  color: #111;
   border-radius: 6px;
   align-items: center;
 
@@ -248,7 +248,7 @@
 .deleteBtn {
   background-color: $deleteRed;
   border: 1px solid $deleteRedHover;
-  color: #fff !important;
+  color: #111 !important;
   transition: all 0.2s linear;
 
   &:hover {
@@ -259,7 +259,7 @@
 .editBtn {
   background-color: $greenEdit;
   border: 1px solid $greenEditHover;
-  color: #fff !important;
+  color: #111 !important;
   transition: all 0.2s linear;
 
   &:hover {

@@ -43,7 +43,7 @@
       display: block !important;
       background-color: $headerPurple;
       padding: 5px;
-      color: #fff;
+      color: #111;
       border: none;
       width: 50px;
       height: 50px;
@@ -113,10 +113,10 @@
       padding: 10px;
       transition: all 0.2s linear;
       border-radius: 4px;
-      color: #fff;
+      color: #111;
       a {
         text-decoration: none;
-        color: #fff;
+        color: #111;
 
         @media (max-width: 990px) {
           font-size: 17px !important;
@@ -155,11 +155,11 @@
   }
   .topSupportTitle {
     font-size: 10px;
-    color: #f0f0f0;
+    color: #333;
   }
   .supportPhone {
     font-size: 14px;
-    color: #fff;
+    color: #111;
     margin-top: 5px;
   }
   .orderCarpet {
@@ -167,7 +167,7 @@
     background-color: $headerPurple;
     padding: 7px 24px;
     border-radius: 24px !important;
-    color: #fff;
+    color: #111;
     cursor: pointer;
     font-size: 12px !important;
 
