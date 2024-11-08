@@ -1,0 +1,28 @@
+.farsh {
+  position: relative;
+  background-image: url("./farsh.png");
+  height: 270px;
+}
+.mobl {
+  position: relative;
+  background-image: url("./mobl.png");
+  height: 270px;
+}
+.parde {
+  position: relative;
+  background-image: url("./parde.png");
+  height: 270px;
+}
+.moket {
+  position: relative;
+  background-image: url("./moket.png");
+  height: 270px;
+}
+.textDisplay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 22px;
+}

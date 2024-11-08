@@ -66,9 +66,7 @@ export default function MainHeader() {
                 قالی های خود را در اسرع وقت شستشو دهید!
               </span>
               <h1 className={styles.webTitleHeader}>
-                شرکت قالی شویی
-                <br />
-                <span>روژین</span> با ۲۰ سال سابقه
+                شرکت قالی شویی با ۲۰ سال سابقه
               </h1>
               <h2 className={styles.moreInfo}>
                 شرکت قالی شویی روژین با بیش از ۲۰ سال سابقه در زمینه قالیشویی و
