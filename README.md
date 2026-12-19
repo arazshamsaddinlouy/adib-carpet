@@ -2,9 +2,9 @@
 
 # Adib Carpet — Carpet Care Website
 
-### A Persian-language service website built with Next.js, TypeScript, Prisma and MySQL
+### Full-stack Next.js website for a Persian carpet-cleaning business
 
-A full-stack web project combining a public-facing business website, database-backed content models, and authentication-protected administration routes.
+A real client project developed for **Adib Carpet Cleaning (قالی‌شویی ادیب)**. I built the customer-facing frontend **and** the backend application services using Next.js and TypeScript, with Prisma and MySQL for the data layer.
 
 [**Source Code**](https://github.com/arazshamsaddinlouy/adib-carpet) · [**Developer Portfolio**](https://arazshams.vercel.app) · [**LinkedIn**](https://www.linkedin.com/in/araz-shams/)
 
@@ -14,24 +14,37 @@ A full-stack web project combining a public-facing business website, database-ba
 
 ## Overview
 
-This repository contains a Next.js application for a carpet-cleaning and carpet-care service business. It brings together service information, pricing, branches, articles, and customer contact flows in a Persian-language interface.
+**Adib Carpet Cleaning** is a Persian-language business website designed to help customers learn about the company, discover its branches, browse company news and other informational content, and find contact details. The application also contains code for content and service management.
 
-The project is an example of combining **frontend UI development** with **authentication, database modeling, and deployment configuration** in one TypeScript codebase.
+This was an **end-to-end web development engagement**: I handled the UI and frontend application structure as well as the server-side services and data integration, rather than working only on page styling.
 
-> **Project naming:** The GitHub repository is called `adib-carpet`. Some application metadata and PM2 configuration in the current source still refer to **Rozhin Carpet** (`قالی‌شویی روژین`). These historical brand references should be reviewed before using the project for a different business.
+> **Naming note:** The repository is named `adib-carpet` for the Adib project. Some legacy metadata and PM2 settings in the available source still mention **Rozhin Carpet** (`قالی‌شویی روژین`). These references have been left as historical implementation details, not presented as a separate client project.
 
-## Application areas
+## What the website includes
 
-The repository includes code for the following areas:
+- **Service information:** a Persian-language presentation of the carpet-cleaning business and its services.
+- **Branches and locations:** information for visitors looking for the company's service branches.
+- **News and articles:** content sections for company updates, carpet-care information, and related articles.
+- **Contact us:** contact details and ways for customers to reach the business.
+- **Additional business content:** pricing, image galleries, and informational sections represented in the application.
+- **Management infrastructure:** database models and protected admin routes for content, customer/order records, and site configuration.
 
-- **Service presentation:** public-facing information about carpet-care services and business features.
-- **Pricing and service locations:** sections for pricing, branches, and business contact details.
-- **Articles and galleries:** content-oriented sections and Prisma models for articles and image galleries.
-- **Customer contact workflows:** contact-related UI and data models for contacts and service orders.
-- **Admin access:** NextAuth middleware covering `/admin` and selected management routes for orders, articles, galleries, and users.
-- **Site settings:** database models for business contact details, working hours, and related information.
+> The public-facing sections above describe the client website. The management functionality is described from the codebase; running every administrative feature may require an existing database, configuration, and test data.
 
-Some routes and integrations may require an existing local database and configuration to run. This repository is presented as a code sample rather than a hosted public demo.
+## My role and engineering contributions
+
+**Full-Stack Next.js Developer — frontend and backend services**
+
+I was responsible for the implementation of the website across both sides of the application:
+
+- Designed and developed the public-facing **React/Next.js frontend**, with reusable components and Persian-language layouts.
+- Implemented **server-side application services** in the Next.js codebase to support the website and its data-driven functionality.
+- Connected the application to **MySQL through Prisma ORM**, working with models for content, business information, and other application records.
+- Integrated the branches, news/articles, contact, and other informational sections into the website experience.
+- Worked with authentication and protected administration routes using the project's NextAuth-based setup.
+- Structured the project for deployment using environment configuration and PM2 scripts.
+
+The project demonstrates ownership of a business website from **UI implementation through data-backed application services**, not just frontend markup.
 
 ## Tech stack
 
@@ -65,7 +78,7 @@ adib-carpet/
 └── package.json
 ```
 
-The homepage composes individual sections for its header, services, business features, pricing, branches, articles, and gallery. Prisma defines models for users/sessions alongside articles, galleries, orders, prices, contacts, and settings.
+The homepage composes sections for the header, services, company information, pricing, branches, articles/news, and gallery. Prisma models cover users/sessions and application entities such as articles, galleries, orders, prices, contacts, and settings.
 
 ## Run locally
 
@@ -144,11 +157,12 @@ These deployment commands expect a configured server, environment, dependencies 
 
 ## Architecture notes
 
-- The **Next.js App Router** renders a homepage assembled from smaller presentation components.
+- The **Next.js App Router** provides the website UI and organizes page-level functionality.
+- **Server-side services** live alongside frontend code in the Next.js application, supporting data-backed business features.
 - **NextAuth middleware** protects selected administration paths.
-- **Prisma** centralizes the database schema for content, customer requests and authentication entities.
+- **Prisma** centralizes the database schema for site content, customer-related records and authentication entities.
 - **Redux Toolkit and SWR** are included for frontend state/data handling.
-- The repository separates browser-facing public content from protected administrative areas and server/database concerns.
+- Public-facing content is separated from protected administration and server/database concerns.
 
 ## Security and maintenance
 
@@ -161,6 +175,6 @@ This is an older project built on Next.js 14; dependencies should be reviewed an
 
 ## Author
 
-**Araz Shamsaddinlouy** — Senior Frontend Engineer
+**Araz Shamsaddinlouy** — Senior Frontend Engineer / Full-Stack Next.js Developer on this project
 
 [Portfolio](https://arazshams.vercel.app) · [GitHub](https://github.com/arazshamsaddinlouy) · [LinkedIn](https://www.linkedin.com/in/araz-shams/)
